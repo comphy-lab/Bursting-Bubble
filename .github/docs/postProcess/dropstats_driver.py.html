@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <!-- 
+    IMPORTANT: DO NOT place empty anchor tags <a></a> in this template!
+    They cause JavaScript syntax errors when they appear inside script blocks.
+  -->
+  <!-- Eliminate FOUC (Flash of Unstyled Content) and FOUT (Flash of Incorrect Theme) -->
+  <script>
+    (function() {
+  try {
+    // Apply the theme as quickly as possible to avoid flash
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (storageError) {
+      // Handle localStorage access errors (private browsing, cookies disabled)
+      console.warn('Unable to access localStorage:', storageError);
+    }
+
+    let prefersDark = false;
+    try {
+      prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch (mediaError) {
+      // Handle matchMedia access errors (unsupported browsers)
+      console.warn('Unable to check media query:', mediaError);
+    }
+
+    const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    // Add theme class for CSS targeting
+    document.documentElement.classList.add(theme + '-theme');
+    // Mark when theme is set for CSS transitions
+    document.documentElement.classList.add('theme-set');
+  } catch (error) {
+    // Fallback for any other unexpected errors
+    console.warn('Theme initialization failed:', error);
+    // Apply default theme as fallback
+    try {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.classList.add('light-theme');
+      document.documentElement.classList.add('theme-set');
+    } catch (fallbackError) {
+      // Silent catch for extreme cases
+      console.error('Critical theme fallback failed:', fallbackError);
+    }
+  }
+})();
+  </script>
+
+
+  <!-- No-JS fallback for theme and critical theming styles -->
+  <style>
+    /* Default light theme variables */
+    :root {
+      /* Base colors */
+      --color-background: #fff;
+      --color-text: #333;
+      --color-primary: #0066cc;
+      --color-secondary: #036;
+      --color-accent: #0099ff;
+      
+      /* UI elements */
+      --color-header-bg: #f5f5f5;
+      --color-footer-bg: #2d2e33;
+      --color-border: #e0e0e0;
+      --color-input-bg: #f9f9f9;
+      
+      /* Component colors */
+      --color-preloader-bg: #ffffff;
+      --color-loader: #0066cc;
+      --color-card-bg: #ffffff;
+      --color-code-bg: #f5f5f5;
+    }
+    
+    /* Dark theme variables applied via media query when JS is disabled */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-set) {
+        /* Base colors - dark mode */
+        --color-background: #1a1a1a;
+        --color-text: #f5f5f5;
+        --color-primary: #4d9fff;
+        --color-secondary: #88ccff;
+        --color-accent: #00bfff;
+        
+        /* UI elements - dark mode */
+        --color-header-bg: #121212;
+        --color-footer-bg: #121212;
+        --color-border: #333;
+        --color-input-bg: #2d2d2d;
+        
+        /* Component colors - dark mode */
+        --color-preloader-bg: #1a1a1a;
+        --color-loader: #4d9fff;
+        --color-card-bg: #222;
+        --color-code-bg: #2d2d2d;
+      }
+    }
+    
+    /* When JS sets the theme explicitly via data attribute */
+    [data-theme="dark"] {
+      /* Base colors - dark mode */
+      --color-background: #1a1a1a;
+      --color-text: #f5f5f5;
+      --color-primary: #4d9fff;
+      --color-secondary: #88ccff;
+      --color-accent: #00bfff;
+      
+      /* UI elements - dark mode */
+      --color-header-bg: #121212;
+      --color-footer-bg: #121212;
+      --color-border: #333;
+      --color-input-bg: #2d2d2d;
+      
+      /* Component colors - dark mode */
+      --color-preloader-bg: #1a1a1a;
+      --color-loader: #4d9fff;
+      --color-card-bg: #222;
+      --color-code-bg: #2d2d2d;
+    }
+    
+    /* Prevent transition flashes during initial load */
+    html:not(.transitions-enabled) * {
+      transition: none !important;
+    }
+    
+    /* Apply theme to preloader and early elements */
+    #preloader {
+      background-color: var(--color-preloader-bg);
+      color: var(--color-text);
+    }
+    
+    #loader {
+      border-color: var(--color-loader);
+      border-top-color: transparent;
+    }
+    
+    /* Noscript warning */
+    .noscript-warning {
+      background-color: var(--color-primary);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    
+    /* Theme indicator for no-JS */
+    .theme-indicator {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background-color: var(--color-input-bg);
+      color: var(--color-text);
+      text-align: center;
+    }
+    
+    /* Hide JS-only elements when no JS */
+    .no-js .js-only {
+      display: none !important;
+    }
+    
+    /* Show no-JS alternatives */
+    .js .no-js-only {
+      display: none !important;
+    }
+  </style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-url" content="..">
+  <title>postProcess/dropstats_driver.py | Bursting Bubble Simulations</title>
+  
+  <!-- Critical CSS for fastest paint -->
+  <style>
+      .s-intro__title {
+          visibility: visible;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .s-header {
+          visibility: visible;
+      }
+      
+      /* Ensure theme toggle properly styled immediately */
+      .theme-toggle {
+          background-color: var(--color-background);
+          color: var(--color-text);
+      }
+      
+      /* Control SVG visibility based on theme */
+      [data-theme="dark"] .theme-toggle-icon.sun,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
+          display: block;
+      }
+      
+      [data-theme="dark"] .theme-toggle-icon.moon,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
+          display: none;
+      }
+  </style>
+
+  <!-- Critical Meta Tags -->
+  <meta name="description" content="dropstatsdriver.py — a case&#x27;s snapshots to a tidy, tracked drop table. getDropStats is memoryless: it reduces one snapshot and knows nothing about which frag...">
+  <meta name="author" content="CoMPhy Lab">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="_birth, _settled_pair, driver, dropstats, main, measure, run_tool, snapshots, track">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../assets/js/main.js" as="script">
+  <link rel="preload" href="../assets/css/fontello/css/fontello.css" as="style">
+  <link rel="preload" href="../assets/css/academicons-1.7.0/css/academicons.min.css" as="style">
+
+  <!-- Base stylesheets -->
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/custom_styles.css">
+  <link rel="stylesheet" href="../assets/css/command-palette.css">
+  <link rel="stylesheet" href="../assets/css/fontello/css/fontello.css">
+  <link rel="stylesheet" href="../assets/css/academicons-1.7.0/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Font optimization -->
+  <style>
+      @font-face {
+          font-display: swap;
+          font-family: 'System Font';
+          src: local('system-ui');
+      }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../assets/favicon/favicon.ico">
+  <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+  <!-- Scripts with proper loading attributes -->
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery-ui.packed.js"></script>
+  <script src="../assets/js/plots.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
+  <!-- Config script must load before other scripts -->
+  <script src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/html-sanitizer.js"></script>
+  <script defer src="../assets/js/search-helper.js"></script>
+  <script defer src="../assets/js/command-palette.js"></script>
+  <script defer src="../assets/js/command-data.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/theme-toggle.js"></script>
+  <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
+  <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
+  
+  <!-- Optimize page load performance -->
+  <script>
+    // Preconnect to critical domains
+    const preconnectDomains = [
+      'https://cdnjs.cloudflare.com',
+      'https://cdn.jsdelivr.net'
+    ];
+    
+    preconnectDomains.forEach(domain => {
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = domain;
+      link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+      
+      // Also add DNS prefetch as fallback
+      const dnsLink = document.createElement('link');
+      dnsLink.rel = 'dns-prefetch';
+      dnsLink.href = domain;
+      document.head.appendChild(dnsLink);
+    });
+    
+    // Detect when document is fully loaded to remove preloader
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 300); // Match transition duration
+      }
+    });
+  </script>
+
+  <script>
+      // Load Font Awesome with proper environment detection and fallbacks
+      function loadStylesheet(href) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.crossOrigin = 'anonymous';
+        link.onerror = (e) => {
+          console.error(`Failed to load stylesheet: `, e);
+          console.log('Trying alternative Font Awesome source...');
+        };
+        document.head.appendChild(link);
+        return link;
+      }
+      
+      // Check if we're on localhost
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        // Use hardcoded version numbers for reliable loading
+        
+        // Load Font Awesome using multiple CDNs to maximize reliability for local development
+        loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
+        // Backup CDN if the first one fails
+        loadStylesheet('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css');
+        // Final local fallback - ensures it will work on any localhost environment
+        loadStylesheet('https://use.fontawesome.com/releases/v6.7.2/css/all.css');
+      } else {
+        // Use Kit for production with defer
+        var script = document.createElement('script');
+        script.src = 'https://kit.fontawesome.com/b1cfd9ca75.js';
+        script.crossOrigin = 'anonymous';
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    </script>
+
+  <script>
+      // Mark page as JS-enabled and manage transitions
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+      
+      // Allow CSS transitions after initial load to prevent transition flashes
+      window.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+              document.documentElement.classList.add('transitions-enabled');
+          }, 100); // Short delay to ensure DOM is ready
+      });
+  </script>
+  <meta name="comphy-docs-sanitiser" content="1">
+</head>
+<body id="top">
+<script>
+window.repoName = "Bursting-Bubble";
+window.githubOrg = "comphy-lab";
+window.baseDomain = "https://comphy-lab.org/Bursting-Bubble";
+</script>
+
+
+    <!-- Preloader with theme variables applied -->
+    <div id="preloader">
+        <div id="loader"></div>
+    </div>
+
+    <noscript>
+        <div class="noscript-warning">
+            <p>This site works best with JavaScript enabled. Some features may be limited.</p>
+        </div>
+    </noscript>
+
+    <div id="page" class="s-pagewrap">
+        <header class="s-header">
+            <div class="s-header__logo">
+                <a class="logo" href="/">
+                    <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
+                </a>
+                <a class="documentation-button" href="/Bursting-Bubble">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Bursting-Bubble</span>
+                </a>
+            </div>
+            <a class="s-header__menu-toggle" href="#0">
+                <span class="s-header__menu-text">Menu</span>
+                <span class="s-header__menu-icon"></span>
+            </a>
+            <nav class="s-header__nav">
+                <a href="#0" class="s-header__nav-close-btn"><span>Close</span></a>
+                <ul class="s-header__nav-list">
+                    <li style="background: none;">
+                        <!-- JS theme toggle -->
+                        <div class="theme-toggle js-only" id="theme-toggle" aria-label="Toggle dark/light theme">
+                            <svg class="theme-toggle-icon moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                            <svg class="theme-toggle-icon sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                        </div>
+                    </li>
+                    <!-- NOTE: The following links are organization-specific. Customize for your organization. -->
+                    <li style="background: none;"><a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" style="background: none; padding: 0;" aria-label="Google Scholar Profile"><i class="ai ai-google-scholar" style="font-size: 1.75em;"></i></a></li>
+                    <li style="background: none;"><a href="https://github.com/comphy-lab" style="background: none; padding: 0;" aria-label="GitHub Organization"><i class="fa-brands fa-github" style="font-size: 1.75em"></i></a></li>
+                    <li><a href="https://comphy-lab.org/#about" class="smoothscroll">About</a></li>
+                    <li><a href="https://comphy-lab.org/team/">Team</a></li>
+                    <li><a href="https://comphy-lab.org/research">Research</a></li>
+                    <li><a href="https://comphy-lab.org/teaching">Teaching</a></li>
+                    <li><a href="https://comphy-lab.org/join">Join Us</a></li>
+                    <li><a href="https://blogs.comphy-lab.org/">Blog</a></li>
+                    <li style="background: none;"><a href="https://bsky.app/profile/comphy-lab.org" style="background: none; padding: 0;" aria-label="Bluesky Profile"><i class="fa-brands fa-bluesky" style="font-size: 1.75em; color: #0085ff;"></i></a></li>
+                    <!-- Command Palette Button (Styled like search) -->
+                    <li class="command-palette-button">
+                        <div class="command-wrapper">
+                            <button class="command-k-style-btn" id="command-palette-btn" aria-label="Open command palette">
+                                <span class="default-theme-text">ctrl K</span>
+                                <span class="mac-theme-text">⌘ K</span>
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main content -->
+        <main class="content">
+            
+            <div class="page-content">
+                
+                                <h1 class="page-title">postProcess/dropstats_driver.py</h1>
+                
+                                
+                                <div class="raw-file-button-container">
+                    <a href="https://github.com/comphy-lab/Bursting-Bubble/raw/main/postProcess/dropstats_driver.py" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i> See raw file
+                    </a>
+                </div>
+                
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#!/usr/bin/env python3</span></span></code></pre></div></div>
+<p>dropstats_driver.py — a case’s snapshots to a tidy, tracked drop
+table.</p>
+<p><code>getDropStats</code> is memoryless: it reduces one snapshot and
+knows nothing about which fragment is which. Everything that needs
+memory lives here — drop identity across snapshots, the emission index
+<code>n</code> that Fig-11-style plots are drawn against, the rule that
+decides <em>when</em> a drop’s radius and velocity are read, and the
+ascending-drop filter used for the emitted totals.</p>
+<p>The measurement rule matters more than it looks. A fragment’s volume
+is not meaningful in the snapshot where it detaches: it is still
+exchanging mass with the ligament, and the connected-component count
+flickers as the neck thins through the <code>f = 0.5</code> contour. So
+a track is only measured once its volume has settled, and never after it
+re-merges or leaves the domain.</p>
+<h2 id="usage">Usage</h2>
+<div class="code-block-container"><pre><code>dropstats_driver.py --case simulationCases/1101 \
+    --tool postProcess/getDropStats [--jobs 8] [--ztop 4.0]</code></pre></div>
+<p>Writes, inside the case directory:</p>
+<ul>
+<li><code>dropstats.csv</code> every drop sample, with a stable
+<code>track</code> and its <code>n</code></li>
+<li><code>dropstats_main.csv</code> the main body and jet tip, one row
+per snapshot</li>
+<li><code>dropstats_summary.json</code> first-drop radius and velocity,
+drop count, and the emitted surface / volume / kinetic-energy
+totals</li>
+</ul>
+<p>Radii are in <code>R_0</code>, velocities in the inertio-capillary
+<code>V_c</code>. The experimental viscous-capillary velocity is
+<code>V/V_mu = Oh * (V/V_c)</code>; <code>Oh</code> is not known to this
+script, so the conversion is left to the plotting step.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> argparse, csv, glob, json, math, os, re, subprocess, sys</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> concurrent.futures <span class="im">import</span> ThreadPoolExecutor</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>SNAP_RE <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"snapshot-</span><span class="kw">(</span><span class="pp">[0-9.]</span><span class="op">+</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># A track is continued if the candidate lies within MATCH_DZ of where the</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># previous sample would have drifted to, and its volume is within MATCH_VOL.</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Both are deliberately loose: a mismatch splits one drop into two tracks,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># which is visible in the output, whereas a too-tight tolerance silently</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># renumbers every drop and corrupts the emission index.</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>MATCH_DZ <span class="op">=</span> <span class="fl">0.25</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>MATCH_VOL <span class="op">=</span> <span class="fl">3.0</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>SETTLE_TOL <span class="op">=</span> <span class="fl">1e-2</span>       <span class="co"># |dV/dt| / V, in inverse capillary times</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>SETTLE_RUN <span class="op">=</span> <span class="dv">3</span>          <span class="co"># consecutive qualifying intervals required</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>SPHERICITY_WARN <span class="op">=</span> <span class="fl">1.15</span>  <span class="co"># Rs/Rv above this is a ligament, not a drop</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>MIN_CELLS <span class="op">=</span> <span class="fl">8.0</span>         <span class="co"># cells per drop radius below which the radius is the mesh</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> snapshots(case):</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    out <span class="op">=</span> []</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> p <span class="kw">in</span> glob.glob(os.path.join(case, <span class="st">"intermediate"</span>, <span class="st">"snapshot-*"</span>)):</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        m <span class="op">=</span> SNAP_RE.search(os.path.basename(p))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> m:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            out.append((<span class="bu">float</span>(m.group(<span class="dv">1</span>)), p))</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="bu">sorted</span>(out)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> run_tool(tool, path):</span></code></pre></div></div>
+<p>One snapshot -&gt; (main row dict, [drop row dicts]). Tool writes
+stderr.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    r <span class="op">=</span> subprocess.run([tool, path], capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># A non-zero exit means the reduction did not run: an unreadable dump, a</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># missing field, an MPI abort. Parsing its partial stderr would silently</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># drop snapshots from the tables and shift the emission index, so fail loud.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> r.returncode <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="ss">f"</span><span class="sc">{</span>tool<span class="sc">}</span><span class="ss"> failed on </span><span class="sc">{</span>path<span class="sc">}</span><span class="ss"> (exit </span><span class="sc">{</span>r<span class="sc">.</span>returncode<span class="sc">}</span><span class="ss">):</span><span class="ch">\n</span><span class="sc">{</span>r<span class="sc">.</span>stderr<span class="sc">.</span>strip()[<span class="op">-</span><span class="dv">2000</span>:]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    main, drops <span class="op">=</span> <span class="va">None</span>, []</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> line <span class="kw">in</span> r.stderr.splitlines():</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        f <span class="op">=</span> line.split()</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> f:</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">continue</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> f[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"MAIN"</span> <span class="kw">and</span> <span class="bu">len</span>(f) <span class="op">&gt;=</span> <span class="dv">19</span>:</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            main <span class="op">=</span> <span class="bu">dict</span>(t<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">1</span>]), nliq<span class="op">=</span><span class="bu">int</span>(f[<span class="dv">2</span>]), ndrop<span class="op">=</span><span class="bu">int</span>(f[<span class="dv">3</span>]),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        V<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">4</span>]), Rv<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">5</span>]), S<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">6</span>]),</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        Rs<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">7</span>]), zc<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">8</span>]), zmin<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">9</span>]),</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        zmax<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">10</span>]), rmax<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">11</span>]), vz<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">12</span>]),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        vr<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">13</span>]), Ek<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">14</span>]), ztip<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">15</span>]),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        rtip<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">16</span>]), vtip<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">17</span>]), Vtot<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">18</span>]))</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">elif</span> f[<span class="dv">0</span>] <span class="op">==</span> <span class="st">"DROP"</span> <span class="kw">and</span> <span class="bu">len</span>(f) <span class="op">&gt;=</span> <span class="dv">14</span>:</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># `dmin`/`cells` are trailing columns added later; tolerate their</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># absence so tables written by the earlier binary still parse.</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            drops.append(<span class="bu">dict</span>(t<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">1</span>]), <span class="bu">id</span><span class="op">=</span><span class="bu">int</span>(f[<span class="dv">2</span>]), V<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">3</span>]),</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              Rv<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">4</span>]), S<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">5</span>]), Rs<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">6</span>]),</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              zc<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">7</span>]), zmin<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">8</span>]), zmax<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">9</span>]),</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              rmax<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">10</span>]), vz<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">11</span>]),</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              vr<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">12</span>]), Ek<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">13</span>]),</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              dmin<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">14</span>]) <span class="cf">if</span> <span class="bu">len</span>(f) <span class="op">&gt;</span> <span class="dv">14</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              cells<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">15</span>]) <span class="cf">if</span> <span class="bu">len</span>(f) <span class="op">&gt;</span> <span class="dv">15</span> <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              <span class="co"># coarsest interfacial cell, appended later still</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              dmax_interface<span class="op">=</span><span class="bu">float</span>(f[<span class="dv">16</span>]) <span class="cf">if</span> <span class="bu">len</span>(f) <span class="op">&gt;</span> <span class="dv">16</span> <span class="cf">else</span> <span class="va">None</span>))</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># Dropping a snapshot here would splice its neighbours together with a</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># larger dt, and the tracker matches on predicted drift over dt, so the</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># link would silently break and renumber every later drop. Fail instead.</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> main <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"no MAIN row from </span><span class="sc">{</span>path<span class="sc">}</span><span class="ss">; tool wrote:</span><span class="ch">\n</span><span class="sc">{</span>r<span class="sc">.</span>stderr<span class="sc">.</span>strip()[<span class="op">-</span><span class="dv">2000</span>:]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> main, drops</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> track(frames):</span></code></pre></div></div>
+<p>Greedy nearest-neighbour linking of drops across consecutive
+frames.</p>
+<p>Component ids from <code>tag()</code> are not stable between
+snapshots — the same physical drop is routinely relabelled — so linking
+is by predicted position and volume, not by id.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tracks, live <span class="op">=</span> [], {}          <span class="co"># track index -&gt; last sample</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> (t, drops), (tprev, _) <span class="kw">in</span> <span class="bu">zip</span>(frames, [(<span class="va">None</span>, <span class="va">None</span>)] <span class="op">+</span> frames[:<span class="op">-</span><span class="dv">1</span>]):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        dt <span class="op">=</span> <span class="fl">0.0</span> <span class="cf">if</span> tprev <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> t <span class="op">-</span> tprev</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        taken, assigned <span class="op">=</span> <span class="bu">set</span>(), {}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> d <span class="kw">in</span> drops:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            best, best_cost <span class="op">=</span> <span class="va">None</span>, <span class="va">None</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">for</span> ti, last <span class="kw">in</span> live.items():</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> ti <span class="kw">in</span> taken:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">continue</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                zpred <span class="op">=</span> last[<span class="st">"zc"</span>] <span class="op">+</span> last[<span class="st">"vz"</span>] <span class="op">*</span> dt</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                dz <span class="op">=</span> <span class="bu">abs</span>(d[<span class="st">"zc"</span>] <span class="op">-</span> zpred)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                vr <span class="op">=</span> d[<span class="st">"V"</span>] <span class="op">/</span> last[<span class="st">"V"</span>] <span class="cf">if</span> last[<span class="st">"V"</span>] <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> math.inf</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> dz <span class="op">&gt;</span> MATCH_DZ <span class="kw">or</span> vr <span class="op">&gt;</span> MATCH_VOL <span class="kw">or</span> vr <span class="op">&lt;</span> <span class="fl">1.0</span> <span class="op">/</span> MATCH_VOL:</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">continue</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                cost <span class="op">=</span> dz <span class="op">+</span> <span class="bu">abs</span>(math.log(vr))</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> best_cost <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> cost <span class="op">&lt;</span> best_cost:</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    best, best_cost <span class="op">=</span> ti, cost</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> best <span class="kw">is</span> <span class="va">None</span>:                       <span class="co"># a new drop is born here</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                best <span class="op">=</span> <span class="bu">len</span>(tracks)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                tracks.append([])</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            taken.add(best)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            assigned[best] <span class="op">=</span> d</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> ti, d <span class="kw">in</span> assigned.items():</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            d <span class="op">=</span> <span class="bu">dict</span>(d, track<span class="op">=</span>ti)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            tracks[ti].append(d)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            live[ti] <span class="op">=</span> d</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> ti <span class="kw">in</span> <span class="bu">list</span>(live):                      <span class="co"># merged, or left the domain</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> ti <span class="kw">not</span> <span class="kw">in</span> assigned:</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="kw">del</span> live[ti]</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> tracks</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> _settled_pair(a, b):</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    dt <span class="op">=</span> b[<span class="st">"t"</span>] <span class="op">-</span> a[<span class="st">"t"</span>]</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> dt <span class="op">&lt;=</span> <span class="dv">0</span> <span class="kw">or</span> b[<span class="st">"V"</span>] <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="bu">abs</span>(b[<span class="st">"V"</span>] <span class="op">-</span> a[<span class="st">"V"</span>]) <span class="op">/</span> (dt <span class="op">*</span> b[<span class="st">"V"</span>]) <span class="op">&lt;</span> SETTLE_TOL</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> measure(tr):</span></code></pre></div></div>
+<p>First sample at which the track’s volume has settled and STAYS
+settled.</p>
+<p>A single qualifying interval is not evidence of settlement: a neck
+can plateau for one snapshot while still exchanging mass, and a fragment
+can re-merge immediately after. SETTLE_RUN consecutive qualifying
+intervals are required, so the returned sample is the start of a
+sustained plateau.</p>
+<p>Returns None for a track that never settles — a fragment that merges
+back or leaves the domain within a few snapshots is not a measured
+drop.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(tr) <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ok <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(i, <span class="bu">min</span>(i <span class="op">+</span> SETTLE_RUN, <span class="bu">len</span>(tr) <span class="op">-</span> <span class="dv">1</span>)):</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            q <span class="op">=</span> _settled_pair(tr[j], tr[j <span class="op">+</span> <span class="dv">1</span>])</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> q <span class="kw">is</span> <span class="kw">not</span> <span class="va">True</span>:</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                ok <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">break</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> ok <span class="kw">and</span> <span class="bu">min</span>(i <span class="op">+</span> SETTLE_RUN, <span class="bu">len</span>(tr) <span class="op">-</span> <span class="dv">1</span>) <span class="op">-</span> i <span class="op">==</span> SETTLE_RUN:</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> tr[i <span class="op">+</span> <span class="dv">1</span>]</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> main():</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap <span class="op">=</span> argparse.ArgumentParser(description<span class="op">=</span>__doc__,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                 formatter_class<span class="op">=</span>argparse.RawDescriptionHelpFormatter)</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--case"</span>, required<span class="op">=</span><span class="va">True</span>, <span class="bu">help</span><span class="op">=</span><span class="st">"case directory (holds intermediate/)"</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--tool"</span>, required<span class="op">=</span><span class="va">True</span>, <span class="bu">help</span><span class="op">=</span><span class="st">"compiled getDropStats binary"</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--jobs"</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span>os.cpu_count() <span class="kw">or</span> <span class="dv">4</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--ztop"</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">4.0</span>,</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="bu">help</span><span class="op">=</span><span class="st">"top boundary; drops within one radius of it have left"</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--min-cells"</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span>MIN_CELLS,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="bu">help</span><span class="op">=</span><span class="st">"cells per radius below which a drop is treated as unresolved"</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    a <span class="op">=</span> ap.parse_args()</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># A negative threshold marks every finite fragment resolved and a NaN marks</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># every one unresolved; both produce a summary that looks valid and is not.</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> math.isfinite(a.min_cells) <span class="kw">or</span> a.min_cells <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        sys.exit(<span class="ss">f"--min-cells must be finite and positive (got </span><span class="sc">{</span>a<span class="sc">.</span>min_cells<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> math.isfinite(a.ztop):</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        sys.exit(<span class="ss">f"--ztop must be finite (got </span><span class="sc">{</span>a<span class="sc">.</span>ztop<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    snaps <span class="op">=</span> snapshots(a.case)</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> snaps:</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        sys.exit(<span class="ss">f"no snapshots under </span><span class="sc">{</span>a<span class="sc">.</span>case<span class="sc">}</span><span class="ss">/intermediate"</span>)</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(snaps)<span class="sc">}</span><span class="ss"> snapshots, </span><span class="sc">{</span>a<span class="sc">.</span>jobs<span class="sc">}</span><span class="ss"> workers"</span>, <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">with</span> ThreadPoolExecutor(max_workers<span class="op">=</span>a.jobs) <span class="im">as</span> ex:</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        results <span class="op">=</span> <span class="bu">list</span>(ex.<span class="bu">map</span>(<span class="kw">lambda</span> tp: run_tool(a.tool, tp[<span class="dv">1</span>]), snaps))</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    mains <span class="op">=</span> [m <span class="cf">for</span> m, _ <span class="kw">in</span> results <span class="cf">if</span> m]</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    frames <span class="op">=</span> [(m[<span class="st">"t"</span>], d) <span class="cf">for</span> (m, d) <span class="kw">in</span> results <span class="cf">if</span> m]</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tracks <span class="op">=</span> track(frames)</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># Emission index: order tracks by the time they first appear.</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># Ties are broken on position then volume so the emission index cannot</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># depend on the order tag() happened to label components in.</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">def</span> _birth(i):</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> tracks[i]:</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> (math.inf, math.inf, math.inf)</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        b <span class="op">=</span> tracks[i][<span class="dv">0</span>]</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> (b[<span class="st">"t"</span>], b[<span class="st">"zc"</span>], <span class="op">-</span>b[<span class="st">"V"</span>])</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    order <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">range</span>(<span class="bu">len</span>(tracks)), key<span class="op">=</span>_birth)</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    nof <span class="op">=</span> {ti: k <span class="op">+</span> <span class="dv">1</span> <span class="cf">for</span> k, ti <span class="kw">in</span> <span class="bu">enumerate</span>(order) <span class="cf">if</span> tracks[ti]}</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rows <span class="op">=</span> []</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> ti, tr <span class="kw">in</span> <span class="bu">enumerate</span>(tracks):</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> d <span class="kw">in</span> tr:</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            rows.append(<span class="bu">dict</span>(d, n<span class="op">=</span>nof.get(ti, <span class="dv">0</span>),</span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                             sphericity<span class="op">=</span>d[<span class="st">"Rs"</span>] <span class="op">/</span> d[<span class="st">"Rv"</span>] <span class="cf">if</span> d[<span class="st">"Rv"</span>] <span class="cf">else</span> <span class="fl">0.0</span>))</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rows.sort(key<span class="op">=</span><span class="kw">lambda</span> r: (r[<span class="st">"t"</span>], r[<span class="st">"n"</span>]))</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">with</span> <span class="bu">open</span>(os.path.join(a.case, <span class="st">"dropstats.csv"</span>), <span class="st">"w"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> fh:</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        w <span class="op">=</span> csv.DictWriter(fh, fieldnames<span class="op">=</span>[<span class="st">"t"</span>, <span class="st">"track"</span>, <span class="st">"n"</span>, <span class="st">"id"</span>, <span class="st">"V"</span>, <span class="st">"Rv"</span>, <span class="st">"S"</span>, <span class="st">"Rs"</span>,</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                           <span class="st">"sphericity"</span>, <span class="st">"cells"</span>, <span class="st">"dmin"</span>, <span class="st">"dmax_interface"</span>, <span class="st">"zc"</span>, <span class="st">"zmin"</span>,</span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                           <span class="st">"zmax"</span>, <span class="st">"rmax"</span>, <span class="st">"vz"</span>, <span class="st">"vr"</span>, <span class="st">"Ek"</span>])</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        w.writeheader()</span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        w.writerows(rows)</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">with</span> <span class="bu">open</span>(os.path.join(a.case, <span class="st">"dropstats_main.csv"</span>), <span class="st">"w"</span>, newline<span class="op">=</span><span class="st">""</span>) <span class="im">as</span> fh:</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        w <span class="op">=</span> csv.DictWriter(fh, fieldnames<span class="op">=</span><span class="bu">list</span>(mains[<span class="dv">0</span>].keys()))</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        w.writeheader()</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        w.writerows(mains)</span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># Per-drop measured values, and the emitted totals over ASCENDING drops</span></span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># only — the experimental counterpart discards drops that fall back.</span></span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># `n` in the CSV is the raw track order, transients included. The emission</span></span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># index reported here counts only drops that actually settled, so that a</span></span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># ligament which briefly detaches and merges back does not shift every</span></span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># subsequent drop's index in a Fig-11-style plot.</span></span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    measured <span class="op">=</span> []</span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> ti <span class="kw">in</span> order:</span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> tracks[ti]:</span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">continue</span></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        m <span class="op">=</span> measure(tracks[ti])</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> m <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">continue</span></span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># A body straddling the top boundary has already lost volume through</span></span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># it, so its radius, area and kinetic energy are all truncated. Such a</span></span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># sample is not a measurement of a drop and must not reach the totals,</span></span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># the emission index or first_drop.</span></span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># An elongated ligament can touch the top boundary while its centroid is</span></span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># still well below it, so test the body's actual upper extent. One</span></span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># interfacial cell of clearance; fall back to the centroid test only for</span></span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># legacy rows that carry no cell size.</span></span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        cell <span class="op">=</span> m.get(<span class="st">"dmax_interface"</span>) <span class="kw">or</span> m.get(<span class="st">"dmin"</span>)</span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> cell <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> math.isfinite(cell):</span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> m[<span class="st">"zmax"</span>] <span class="op">&gt;</span> a.ztop <span class="op">-</span> cell:</span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">elif</span> m[<span class="st">"zc"</span>] <span class="op">&gt;</span> a.ztop <span class="op">-</span> m[<span class="st">"Rv"</span>]:</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">continue</span></span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        cells <span class="op">=</span> m.get(<span class="st">"cells"</span>)</span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># `cells` absent means the reduction predates the resolution column, so</span></span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># the drop's resolution is UNKNOWN. Unknown is not resolved: treating it</span></span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># as resolved lets a sub-grid speck into the aggregates unchallenged.</span></span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        resolved <span class="op">=</span> cells <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> math.isfinite(cells) <span class="kw">and</span> cells <span class="op">&gt;=</span> a.min_cells</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        measured.append(<span class="bu">dict</span>(track<span class="op">=</span>ti, n<span class="op">=</span><span class="bu">len</span>(measured) <span class="op">+</span> <span class="dv">1</span>, n_raw<span class="op">=</span>nof[ti],</span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                             t<span class="op">=</span>m[<span class="st">"t"</span>], Rd<span class="op">=</span>m[<span class="st">"Rv"</span>], S<span class="op">=</span>m[<span class="st">"S"</span>], V<span class="op">=</span>m[<span class="st">"V"</span>],</span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                             vz<span class="op">=</span>m[<span class="st">"vz"</span>], Ek<span class="op">=</span>m[<span class="st">"Ek"</span>], cells<span class="op">=</span>cells,</span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                             dmax_interface<span class="op">=</span>m.get(<span class="st">"dmax_interface"</span>),</span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                             resolved<span class="op">=</span>resolved,</span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                             sphericity<span class="op">=</span>m[<span class="st">"Rs"</span>] <span class="op">/</span> m[<span class="st">"Rv"</span>] <span class="cf">if</span> m[<span class="st">"Rv"</span>] <span class="cf">else</span> <span class="fl">0.0</span>))</span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rising <span class="op">=</span> [m <span class="cf">for</span> m <span class="kw">in</span> measured <span class="cf">if</span> m[<span class="st">"vz"</span>] <span class="op">&gt;</span> <span class="fl">0.0</span>]</span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># Aggregates are reported over RESOLVED rising drops. An unresolved speck</span></span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># contributes a mesh-determined volume and area to N, S_t, V_t and E_kt, so</span></span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># including it silently corrupts every Fig-10 observable.</span></span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rising_resolved <span class="op">=</span> [m <span class="cf">for</span> m <span class="kw">in</span> rising <span class="cf">if</span> m[<span class="st">"resolved"</span>]]</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    Sb, Vb <span class="op">=</span> <span class="fl">4.0</span> <span class="op">*</span> math.pi, <span class="fl">4.0</span> <span class="op">*</span> math.pi <span class="op">/</span> <span class="fl">3.0</span>   <span class="co"># R_0 = 1, so E_sb = sigma*Sb = Sb</span></span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># Two distinct "first drops", reported separately rather than conflated.</span></span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># `first_detached` is the first fragment to leave the body, which at low Oh</span></span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># is routinely a sub-grid speck shed by the retracting film. The quantity</span></span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># the experiment reports is the first drop OF THE WORTHINGTON JET, and the</span></span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># nearest defensible proxy is the first *resolved* rising drop. Selecting</span></span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># the chronologically-first detachment silently measures the wrong object.</span></span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    first <span class="op">=</span> rising_resolved[<span class="dv">0</span>] <span class="cf">if</span> rising_resolved <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    first_detached <span class="op">=</span> rising[<span class="dv">0</span>] <span class="cf">if</span> rising <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    summary <span class="op">=</span> <span class="bu">dict</span>(</span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        case<span class="op">=</span>os.path.abspath(a.case),</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_snapshots<span class="op">=</span><span class="bu">len</span>(snaps),</span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_tracks<span class="op">=</span><span class="bu">len</span>(tracks),</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_measured<span class="op">=</span><span class="bu">len</span>(measured),</span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_rising<span class="op">=</span><span class="bu">len</span>(rising),</span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        min_cells<span class="op">=</span>a.min_cells,</span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_rising_resolved<span class="op">=</span><span class="bu">len</span>(rising_resolved),</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        first_detached<span class="op">=</span><span class="va">None</span> <span class="cf">if</span> first_detached <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="bu">dict</span>(</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            t<span class="op">=</span>first_detached[<span class="st">"t"</span>], Rd_over_R0<span class="op">=</span>first_detached[<span class="st">"Rd"</span>],</span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            vz_over_Vc<span class="op">=</span>first_detached[<span class="st">"vz"</span>], cells_per_radius<span class="op">=</span>first_detached[<span class="st">"cells"</span>],</span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            resolved<span class="op">=</span>first_detached[<span class="st">"resolved"</span>],</span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            note<span class="op">=</span><span class="st">"first fragment to detach; may be a sub-grid speck, not the jet drop"</span>),</span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        first_drop<span class="op">=</span><span class="va">None</span> <span class="cf">if</span> first <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="bu">dict</span>(</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            t<span class="op">=</span>first[<span class="st">"t"</span>], Rd_over_R0<span class="op">=</span>first[<span class="st">"Rd"</span>], vz_over_Vc<span class="op">=</span>first[<span class="st">"vz"</span>],</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            sphericity<span class="op">=</span>first[<span class="st">"sphericity"</span>], cells_per_radius<span class="op">=</span>first[<span class="st">"cells"</span>],</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            resolved<span class="op">=</span>first[<span class="st">"resolved"</span>],</span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            n_among_all_rising<span class="op">=</span>(rising.index(first) <span class="op">+</span> <span class="dv">1</span>),</span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            n_among_all_measured<span class="op">=</span>first[<span class="st">"n"</span>],</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            ligament_warning<span class="op">=</span>first[<span class="st">"sphericity"</span>] <span class="op">&gt;</span> SPHERICITY_WARN,</span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            definition<span class="op">=</span><span class="st">"first RESOLVED rising drop (&gt;= min_cells per radius)"</span>),</span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        emitted_totals_rising_resolved<span class="op">=</span><span class="bu">dict</span>(</span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            N<span class="op">=</span><span class="bu">len</span>(rising_resolved),</span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            St_over_Sb<span class="op">=</span><span class="bu">sum</span>(m[<span class="st">"S"</span>] <span class="cf">for</span> m <span class="kw">in</span> rising_resolved) <span class="op">/</span> Sb,</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Vt_over_Vb<span class="op">=</span><span class="bu">sum</span>(m[<span class="st">"V"</span>] <span class="cf">for</span> m <span class="kw">in</span> rising_resolved) <span class="op">/</span> Vb,</span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Ekt_over_Esb<span class="op">=</span><span class="bu">sum</span>(m[<span class="st">"Ek"</span>] <span class="cf">for</span> m <span class="kw">in</span> rising_resolved) <span class="op">/</span> Sb),</span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        emitted_totals_rising_all<span class="op">=</span><span class="bu">dict</span>(</span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            N<span class="op">=</span><span class="bu">len</span>(rising),</span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            St_over_Sb<span class="op">=</span><span class="bu">sum</span>(m[<span class="st">"S"</span>] <span class="cf">for</span> m <span class="kw">in</span> rising) <span class="op">/</span> Sb,</span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Vt_over_Vb<span class="op">=</span><span class="bu">sum</span>(m[<span class="st">"V"</span>] <span class="cf">for</span> m <span class="kw">in</span> rising) <span class="op">/</span> Vb,</span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Ekt_over_Esb<span class="op">=</span><span class="bu">sum</span>(m[<span class="st">"Ek"</span>] <span class="cf">for</span> m <span class="kw">in</span> rising) <span class="op">/</span> Sb),</span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># Vtot - V is liquid outside the main body, i.e. the detached volume.</span></span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># It grows as drops are emitted and is physics, not error. It was once</span></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># named mass_closure_max_residual, which invited exactly the wrong</span></span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># reading: an absolute 0.04 on a pool of 1880 looks alarming next to a</span></span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># relative tolerance and is in fact 2e-5.</span></span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        detached_volume_max_abs<span class="op">=</span><span class="bu">max</span>(</span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="bu">abs</span>(m[<span class="st">"Vtot"</span>] <span class="op">-</span> m[<span class="st">"V"</span>]) <span class="cf">for</span> m <span class="kw">in</span> mains) <span class="cf">if</span> mains <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># The real closure test: drift of the total liquid volume against its</span></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># initial value. Nothing physical removes liquid from the domain here,</span></span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># so any drift is solver or reduction error.</span></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        mass_closure_max_rel<span class="op">=</span>(</span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="bu">max</span>(<span class="bu">abs</span>(m[<span class="st">"Vtot"</span>] <span class="op">-</span> mains[<span class="dv">0</span>][<span class="st">"Vtot"</span>]) <span class="cf">for</span> m <span class="kw">in</span> mains)</span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="op">/</span> mains[<span class="dv">0</span>][<span class="st">"Vtot"</span>]) <span class="cf">if</span> mains <span class="kw">and</span> mains[<span class="dv">0</span>][<span class="st">"Vtot"</span>] <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_transient_tracks<span class="op">=</span><span class="bu">len</span>(tracks) <span class="op">-</span> <span class="bu">len</span>(measured),</span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        per_drop<span class="op">=</span>[<span class="bu">dict</span>(n<span class="op">=</span>m[<span class="st">"n"</span>], track<span class="op">=</span>m[<span class="st">"track"</span>], Rd_over_R0<span class="op">=</span>m[<span class="st">"Rd"</span>],</span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                       vz_over_Vc<span class="op">=</span>m[<span class="st">"vz"</span>], sphericity<span class="op">=</span>m[<span class="st">"sphericity"</span>],</span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                       cells_per_radius<span class="op">=</span>m[<span class="st">"cells"</span>], resolved<span class="op">=</span>m[<span class="st">"resolved"</span>],</span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                       rising<span class="op">=</span>m[<span class="st">"vz"</span>] <span class="op">&gt;</span> <span class="fl">0.0</span>) <span class="cf">for</span> m <span class="kw">in</span> measured],</span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">with</span> <span class="bu">open</span>(os.path.join(a.case, <span class="st">"dropstats_summary.json"</span>), <span class="st">"w"</span>) <span class="im">as</span> fh:</span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        json.dump(summary, fh, indent<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(json.dumps(summary[<span class="st">"first_drop"</span>], indent<span class="op">=</span><span class="dv">2</span>), <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="ss">f"N(rising)=</span><span class="sc">{</span><span class="bu">len</span>(rising)<span class="sc">}</span><span class="ss">  N(rising,resolved)=</span><span class="sc">{</span><span class="bu">len</span>(rising_resolved)<span class="sc">}</span><span class="ss">  "</span></span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>          <span class="ss">f"tracks=</span><span class="sc">{</span><span class="bu">len</span>(tracks)<span class="sc">}</span><span class="ss">  measured=</span><span class="sc">{</span><span class="bu">len</span>(measured)<span class="sc">}</span><span class="ss">"</span>, <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> first <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> <span class="kw">not</span> first[<span class="st">"resolved"</span>]:</span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(<span class="ss">f"WARNING: first drop is </span><span class="sc">{</span>first[<span class="st">'cells'</span>]<span class="sc">:.1f}</span><span class="ss"> cells per radius "</span></span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              <span class="ss">f"(&lt; </span><span class="sc">{</span>a<span class="sc">.</span>min_cells<span class="sc">}</span><span class="ss">); its radius is mesh-limited, not physical."</span>,</span>
+<span id="cb6-186"><a href="#cb6-186" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>              <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    main()</span></code></pre></div></div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-left">
+              <a href="https://basilisk.fr/sandbox/vatsal/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/logoBasilisk_TransparentBackground.png" alt="Basilisk C" class="footer-logo">
+              </a>
+              <a href="https://pof.tnw.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/LogoPof_transparent_white.png" alt="Physics of Fluids" class="footer-logo pof-logo">
+              </a>
+              <a href="https://www.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/UT_Logo_2400_Sta_White_EN.png" alt="University of Twente" class="footer-logo">
+              </a>
+              <a href="https://www.vatsalsanjay.com/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/Logo_Vatsal_v3_OutLine.png" alt="Vatsal Sanjay" class="footer-logo">
+              </a>
+            </div>
+            <div class="footer-center">
+              <p class="copyright-text">
+                &copy; Copyright<br>
+                CoMPhy Lab 2025
+              </p>
+            </div>
+            <div class="footer-right">
+              <!-- NOTE: Social media links below are organization-specific. Customize for your organization. -->
+              <a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile">
+                <i class="ai ai-google-scholar" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Organization">
+                <i class="fa-brands fa-github" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://www.youtube.com/@CoMPhyLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube Channel">
+                <i class="fa-brands fa-youtube" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://x.com/VatsalSanjay" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) Profile">
+                <i class="fa-brands fa-x-twitter" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
+                <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab/Bursting-Bubble/edit/main/postProcess/dropstats_driver.py" class="edit-link" aria-label="Edit this page on GitHub">
+                <i class="fa-brands fa-github"></i> Edit this page
+              </a>
+            </div>
+          </footer>
+    </div>  
+
+    <!-- Command Palette -->
+    <div id="simple-command-palette" class="simple-command-palette" style="display: none;">
+        <div class="simple-command-palette-backdrop"></div>
+        <div class="simple-command-palette-modal">
+            <input type="text" id="command-palette-input" placeholder="Type a command..." autocomplete="off">
+            <div id="command-palette-results" class="command-palette-results"></div>
+            <div class="command-palette-footer">
+                <span class="command-palette-footer-item"><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+                <span class="command-palette-footer-item"><kbd>enter</kbd> to select</span>
+                <span class="command-palette-footer-item"><kbd>esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    // Add copy button to each code block container
+    const codeBlocks = document.querySelectorAll('.code-block-container pre');
+    codeBlocks.forEach(function(codeBlock, index) {
+        // Create button element
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code to clipboard');
+        button.setAttribute('data-copy-state', 'copy');
+        
+        // Get the code block container (parent of the pre)
+        const container = codeBlock.parentNode;
+        
+        // Add the button to the container
+        container.appendChild(button);
+        
+        // Set up click event
+        button.addEventListener('click', async function() {
+            const codeText = codeBlock.textContent;
+            
+            try {
+                // Try to use the modern clipboard API first
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(codeText);
+                    updateButtonState(button, 'success');
+                } else {
+                    // Fall back to the deprecated execCommand method
+                    const textarea = document.createElement('textarea');
+                    textarea.value = codeText;
+                    textarea.style.position = 'fixed';  // Prevent scrolling to the bottom
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    
+                    if (successful) {
+                        updateButtonState(button, 'success');
+                    } else {
+                        updateButtonState(button, 'error');
+                    }
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                updateButtonState(button, 'error');
+            }
+        });
+    });
+    
+    // Function to update button state
+    function updateButtonState(button, state) {
+        if (state === 'success') {
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+        } else if (state === 'error') {
+            button.textContent = 'Error!';
+            button.classList.add('error');
+        }
+        
+        // Reset button state after 2 seconds
+        setTimeout(function() {
+            button.textContent = 'Copy';
+            button.classList.remove('copied', 'error');
+        }, 2000);
+    }
+});
+</script>
+        </body>
+</html>

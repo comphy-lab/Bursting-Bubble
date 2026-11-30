@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <!-- 
+    IMPORTANT: DO NOT place empty anchor tags <a></a> in this template!
+    They cause JavaScript syntax errors when they appear inside script blocks.
+  -->
+  <!-- Eliminate FOUC (Flash of Unstyled Content) and FOUT (Flash of Incorrect Theme) -->
+  <script>
+    (function() {
+  try {
+    // Apply the theme as quickly as possible to avoid flash
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (storageError) {
+      // Handle localStorage access errors (private browsing, cookies disabled)
+      console.warn('Unable to access localStorage:', storageError);
+    }
+
+    let prefersDark = false;
+    try {
+      prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch (mediaError) {
+      // Handle matchMedia access errors (unsupported browsers)
+      console.warn('Unable to check media query:', mediaError);
+    }
+
+    const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    // Add theme class for CSS targeting
+    document.documentElement.classList.add(theme + '-theme');
+    // Mark when theme is set for CSS transitions
+    document.documentElement.classList.add('theme-set');
+  } catch (error) {
+    // Fallback for any other unexpected errors
+    console.warn('Theme initialization failed:', error);
+    // Apply default theme as fallback
+    try {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.classList.add('light-theme');
+      document.documentElement.classList.add('theme-set');
+    } catch (fallbackError) {
+      // Silent catch for extreme cases
+      console.error('Critical theme fallback failed:', fallbackError);
+    }
+  }
+})();
+  </script>
+
+
+  <!-- No-JS fallback for theme and critical theming styles -->
+  <style>
+    /* Default light theme variables */
+    :root {
+      /* Base colors */
+      --color-background: #fff;
+      --color-text: #333;
+      --color-primary: #0066cc;
+      --color-secondary: #036;
+      --color-accent: #0099ff;
+      
+      /* UI elements */
+      --color-header-bg: #f5f5f5;
+      --color-footer-bg: #2d2e33;
+      --color-border: #e0e0e0;
+      --color-input-bg: #f9f9f9;
+      
+      /* Component colors */
+      --color-preloader-bg: #ffffff;
+      --color-loader: #0066cc;
+      --color-card-bg: #ffffff;
+      --color-code-bg: #f5f5f5;
+    }
+    
+    /* Dark theme variables applied via media query when JS is disabled */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-set) {
+        /* Base colors - dark mode */
+        --color-background: #1a1a1a;
+        --color-text: #f5f5f5;
+        --color-primary: #4d9fff;
+        --color-secondary: #88ccff;
+        --color-accent: #00bfff;
+        
+        /* UI elements - dark mode */
+        --color-header-bg: #121212;
+        --color-footer-bg: #121212;
+        --color-border: #333;
+        --color-input-bg: #2d2d2d;
+        
+        /* Component colors - dark mode */
+        --color-preloader-bg: #1a1a1a;
+        --color-loader: #4d9fff;
+        --color-card-bg: #222;
+        --color-code-bg: #2d2d2d;
+      }
+    }
+    
+    /* When JS sets the theme explicitly via data attribute */
+    [data-theme="dark"] {
+      /* Base colors - dark mode */
+      --color-background: #1a1a1a;
+      --color-text: #f5f5f5;
+      --color-primary: #4d9fff;
+      --color-secondary: #88ccff;
+      --color-accent: #00bfff;
+      
+      /* UI elements - dark mode */
+      --color-header-bg: #121212;
+      --color-footer-bg: #121212;
+      --color-border: #333;
+      --color-input-bg: #2d2d2d;
+      
+      /* Component colors - dark mode */
+      --color-preloader-bg: #1a1a1a;
+      --color-loader: #4d9fff;
+      --color-card-bg: #222;
+      --color-code-bg: #2d2d2d;
+    }
+    
+    /* Prevent transition flashes during initial load */
+    html:not(.transitions-enabled) * {
+      transition: none !important;
+    }
+    
+    /* Apply theme to preloader and early elements */
+    #preloader {
+      background-color: var(--color-preloader-bg);
+      color: var(--color-text);
+    }
+    
+    #loader {
+      border-color: var(--color-loader);
+      border-top-color: transparent;
+    }
+    
+    /* Noscript warning */
+    .noscript-warning {
+      background-color: var(--color-primary);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    
+    /* Theme indicator for no-JS */
+    .theme-indicator {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background-color: var(--color-input-bg);
+      color: var(--color-text);
+      text-align: center;
+    }
+    
+    /* Hide JS-only elements when no JS */
+    .no-js .js-only {
+      display: none !important;
+    }
+    
+    /* Show no-JS alternatives */
+    .js .no-js-only {
+      display: none !important;
+    }
+  </style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-url" content="..">
+  <title>simulationCases/initialConditions/generate_bond_shape.py | Bursting Bubble Simulations</title>
+  
+  <!-- Critical CSS for fastest paint -->
+  <style>
+      .s-intro__title {
+          visibility: visible;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .s-header {
+          visibility: visible;
+      }
+      
+      /* Ensure theme toggle properly styled immediately */
+      .theme-toggle {
+          background-color: var(--color-background);
+          color: var(--color-text);
+      }
+      
+      /* Control SVG visibility based on theme */
+      [data-theme="dark"] .theme-toggle-icon.sun,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
+          display: block;
+      }
+      
+      [data-theme="dark"] .theme-toggle-icon.moon,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
+          display: none;
+      }
+  </style>
+
+  <!-- Critical Meta Tags -->
+  <meta name="description" content="Generate a Bond-number-dependent bursting-bubble initial polyline. Writes Bo%5.4f.dat in the Basilisk convention used by Stage 1 (distance.h / inputxy): axia...">
+  <meta name="author" content="CoMPhy Lab">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="_parse_bonds, _print_shape, bond, generate, main, shape">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../../assets/js/main.js" as="script">
+  <link rel="preload" href="../../assets/css/fontello/css/fontello.css" as="style">
+  <link rel="preload" href="../../assets/css/academicons-1.7.0/css/academicons.min.css" as="style">
+
+  <!-- Base stylesheets -->
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/custom_styles.css">
+  <link rel="stylesheet" href="../../assets/css/command-palette.css">
+  <link rel="stylesheet" href="../../assets/css/fontello/css/fontello.css">
+  <link rel="stylesheet" href="../../assets/css/academicons-1.7.0/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Font optimization -->
+  <style>
+      @font-face {
+          font-display: swap;
+          font-family: 'System Font';
+          src: local('system-ui');
+      }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../../assets/favicon/favicon.ico">
+  <link rel="manifest" href="../../assets/favicon/site.webmanifest">
+
+  <!-- Scripts with proper loading attributes -->
+  <script src="../../assets/js/jquery.min.js"></script>
+  <script src="../../assets/js/jquery-ui.packed.js"></script>
+  <script src="../../assets/js/plots.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
+  <!-- Config script must load before other scripts -->
+  <script src="../../assets/js/config.js"></script>
+  <script defer src="../../assets/js/html-sanitizer.js"></script>
+  <script defer src="../../assets/js/search-helper.js"></script>
+  <script defer src="../../assets/js/command-palette.js"></script>
+  <script defer src="../../assets/js/command-data.js"></script>
+  <script defer src="../../assets/js/main.js"></script>
+  <script defer src="../../assets/js/theme-toggle.js"></script>
+  <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
+  <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
+  
+  <!-- Optimize page load performance -->
+  <script>
+    // Preconnect to critical domains
+    const preconnectDomains = [
+      'https://cdnjs.cloudflare.com',
+      'https://cdn.jsdelivr.net'
+    ];
+    
+    preconnectDomains.forEach(domain => {
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = domain;
+      link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+      
+      // Also add DNS prefetch as fallback
+      const dnsLink = document.createElement('link');
+      dnsLink.rel = 'dns-prefetch';
+      dnsLink.href = domain;
+      document.head.appendChild(dnsLink);
+    });
+    
+    // Detect when document is fully loaded to remove preloader
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 300); // Match transition duration
+      }
+    });
+  </script>
+
+  <script>
+      // Load Font Awesome with proper environment detection and fallbacks
+      function loadStylesheet(href) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.crossOrigin = 'anonymous';
+        link.onerror = (e) => {
+          console.error(`Failed to load stylesheet: `, e);
+          console.log('Trying alternative Font Awesome source...');
+        };
+        document.head.appendChild(link);
+        return link;
+      }
+      
+      // Check if we're on localhost
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        // Use hardcoded version numbers for reliable loading
+        
+        // Load Font Awesome using multiple CDNs to maximize reliability for local development
+        loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
+        // Backup CDN if the first one fails
+        loadStylesheet('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css');
+        // Final local fallback - ensures it will work on any localhost environment
+        loadStylesheet('https://use.fontawesome.com/releases/v6.7.2/css/all.css');
+      } else {
+        // Use Kit for production with defer
+        var script = document.createElement('script');
+        script.src = 'https://kit.fontawesome.com/b1cfd9ca75.js';
+        script.crossOrigin = 'anonymous';
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    </script>
+
+  <script>
+      // Mark page as JS-enabled and manage transitions
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+      
+      // Allow CSS transitions after initial load to prevent transition flashes
+      window.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+              document.documentElement.classList.add('transitions-enabled');
+          }, 100); // Short delay to ensure DOM is ready
+      });
+  </script>
+  <meta name="comphy-docs-sanitiser" content="1">
+</head>
+<body id="top">
+<script>
+window.repoName = "Bursting-Bubble";
+window.githubOrg = "comphy-lab";
+window.baseDomain = "https://comphy-lab.org/Bursting-Bubble";
+</script>
+
+
+    <!-- Preloader with theme variables applied -->
+    <div id="preloader">
+        <div id="loader"></div>
+    </div>
+
+    <noscript>
+        <div class="noscript-warning">
+            <p>This site works best with JavaScript enabled. Some features may be limited.</p>
+        </div>
+    </noscript>
+
+    <div id="page" class="s-pagewrap">
+        <header class="s-header">
+            <div class="s-header__logo">
+                <a class="logo" href="/">
+                    <img src="../../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
+                </a>
+                <a class="documentation-button" href="/Bursting-Bubble">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Bursting-Bubble</span>
+                </a>
+            </div>
+            <a class="s-header__menu-toggle" href="#0">
+                <span class="s-header__menu-text">Menu</span>
+                <span class="s-header__menu-icon"></span>
+            </a>
+            <nav class="s-header__nav">
+                <a href="#0" class="s-header__nav-close-btn"><span>Close</span></a>
+                <ul class="s-header__nav-list">
+                    <li style="background: none;">
+                        <!-- JS theme toggle -->
+                        <div class="theme-toggle js-only" id="theme-toggle" aria-label="Toggle dark/light theme">
+                            <svg class="theme-toggle-icon moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                            <svg class="theme-toggle-icon sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                        </div>
+                    </li>
+                    <!-- NOTE: The following links are organization-specific. Customize for your organization. -->
+                    <li style="background: none;"><a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" style="background: none; padding: 0;" aria-label="Google Scholar Profile"><i class="ai ai-google-scholar" style="font-size: 1.75em;"></i></a></li>
+                    <li style="background: none;"><a href="https://github.com/comphy-lab" style="background: none; padding: 0;" aria-label="GitHub Organization"><i class="fa-brands fa-github" style="font-size: 1.75em"></i></a></li>
+                    <li><a href="https://comphy-lab.org/#about" class="smoothscroll">About</a></li>
+                    <li><a href="https://comphy-lab.org/team/">Team</a></li>
+                    <li><a href="https://comphy-lab.org/research">Research</a></li>
+                    <li><a href="https://comphy-lab.org/teaching">Teaching</a></li>
+                    <li><a href="https://comphy-lab.org/join">Join Us</a></li>
+                    <li><a href="https://blogs.comphy-lab.org/">Blog</a></li>
+                    <li style="background: none;"><a href="https://bsky.app/profile/comphy-lab.org" style="background: none; padding: 0;" aria-label="Bluesky Profile"><i class="fa-brands fa-bluesky" style="font-size: 1.75em; color: #0085ff;"></i></a></li>
+                    <!-- Command Palette Button (Styled like search) -->
+                    <li class="command-palette-button">
+                        <div class="command-wrapper">
+                            <button class="command-k-style-btn" id="command-palette-btn" aria-label="Open command palette">
+                                <span class="default-theme-text">ctrl K</span>
+                                <span class="mac-theme-text">⌘ K</span>
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main content -->
+        <main class="content">
+            
+            <div class="page-content">
+                
+                                <h1 class="page-title">simulationCases/initialConditions/generate_bond_shape.py</h1>
+                
+                                
+                                <div class="raw-file-button-container">
+                    <a href="https://github.com/comphy-lab/Bursting-Bubble/raw/main/simulationCases/initialConditions/generate_bond_shape.py" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i> See raw file
+                    </a>
+                </div>
+                
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#!/usr/bin/env python3</span></span></code></pre></div></div>
+<p>Generate a Bond-number-dependent bursting-bubble initial
+polyline.</p>
+<p>Writes <code>Bo%5.4f.dat</code> in the Basilisk convention used by
+Stage 1 (<code>distance.h</code> / <code>input_xy</code>): axial column,
+radial column, cavity in −axial, far-field free surface at axial =
+0.</p>
+<h2 id="examples">Examples</h2>
+<div class="code-block-container"><pre><code>./generate_bond_shape.py --bond 0.001
+./generate_bond_shape.py --bond 0.01,0.04 --out-dir ../DataFiles</code></pre></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> __future__ <span class="im">import</span> annotations</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> argparse</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> math</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> sys</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>_DIR <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parent</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> <span class="bu">str</span>(_DIR) <span class="kw">not</span> <span class="kw">in</span> sys.path:</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(_DIR))</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> young_laplace <span class="im">import</span> (  <span class="co"># noqa: E402</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    EquilibriumShape,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    SolveError,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    _usable_previous,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    bond_filename,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    continuation_ladder,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    solve_equilibrium,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    write_basilisk_dat,</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> _parse_bonds(text: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">list</span>[<span class="bu">float</span>]:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    bonds <span class="op">=</span> []</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> token <span class="kw">in</span> text.split(<span class="st">","</span>):</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        token <span class="op">=</span> token.strip()</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> token:</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">continue</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">try</span>:</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            val <span class="op">=</span> <span class="bu">float</span>(token)</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> exc:</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">raise</span> argparse.ArgumentTypeError(<span class="ss">f"invalid Bond number </span><span class="sc">{</span>token<span class="sc">!r}</span><span class="ss">"</span>) <span class="im">from</span> exc</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> math.isfinite(val):</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">raise</span> argparse.ArgumentTypeError(<span class="ss">f"Bond must be finite, got </span><span class="sc">{</span>token<span class="sc">!r}</span><span class="ss">"</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> val <span class="op">&lt;</span> <span class="fl">0.0</span>:</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">raise</span> argparse.ArgumentTypeError(<span class="ss">f"Bond must be non-negative, got </span><span class="sc">{</span>token<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        bonds.append(val)</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> bonds:</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> argparse.ArgumentTypeError(<span class="st">"need at least one Bond number"</span>)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> bonds</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> _print_shape(shape: EquilibriumShape, path: Path) <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"Bo=</span><span class="sc">{</span>shape<span class="sc">.</span>bond<span class="sc">:g}</span><span class="ss">  Rb=</span><span class="sc">{</span>shape<span class="sc">.</span>Rb<span class="sc">:.6f}</span><span class="ss">  Rc=</span><span class="sc">{</span>shape<span class="sc">.</span>Rc<span class="sc">:.6f}</span><span class="ss">  "</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"phic=</span><span class="sc">{</span>shape<span class="sc">.</span>phic<span class="sc">:.6f}</span><span class="ss">  alpha_c=</span><span class="sc">{</span>shape<span class="sc">.</span>alpha_c<span class="sc">:.6f}</span><span class="ss">  "</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"hinf=</span><span class="sc">{</span>shape<span class="sc">.</span>hinf<span class="sc">:.6f}</span><span class="ss">  vol_err=</span><span class="sc">{</span>shape<span class="sc">.</span>volume_err<span class="sc">:.3e}</span><span class="ss">  "</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"tail_err=</span><span class="sc">{</span>shape<span class="sc">.</span>tail_err<span class="sc">:.3e}</span><span class="ss">"</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"  wrote </span><span class="sc">{</span>path<span class="sc">}</span><span class="ss">  (</span><span class="sc">{</span><span class="bu">len</span>(shape.axial)<span class="sc">}</span><span class="ss"> points, "</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"south pole </span><span class="sc">{</span>shape<span class="sc">.</span>south_pole_axial()<span class="sc">:.5f}</span><span class="ss">, "</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"R in [</span><span class="sc">{</span>shape<span class="sc">.</span>radial<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.3e}</span><span class="ss">, </span><span class="sc">{</span>shape<span class="sc">.</span>radial<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">])"</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> main(argv<span class="op">=</span><span class="va">None</span>) <span class="op">-&gt;</span> <span class="bu">int</span>:</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    here <span class="op">=</span> Path(<span class="va">__file__</span>).resolve().parent</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    default_out <span class="op">=</span> here.parent <span class="op">/</span> <span class="st">"DataFiles"</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap <span class="op">=</span> argparse.ArgumentParser(description<span class="op">=</span>__doc__)</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--bond"</span>,</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span>_parse_bonds,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        required<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"Bond number, or a comma-separated list (R0-based)"</span>,</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--out-dir"</span>,</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span>Path,</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span>default_out,</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="ss">f"directory for BoXXXX.dat (default: </span><span class="sc">{</span>default_out<span class="sc">}</span><span class="ss">)"</span>,</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--rmax"</span>,</span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span><span class="fl">32.0</span>,</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"radial extent of the written free surface (default 32)"</span>,</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--fillet-span"</span>,</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span><span class="fl">0.22</span>,</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"physical fillet length along the meniscus (default 0.22)"</span>,</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--no-continue"</span>,</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        action<span class="op">=</span><span class="st">"store_true"</span>,</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"disable Bond-parameter continuation (cold start at each value)"</span>,</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    args <span class="op">=</span> ap.parse_args(argv)</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> math.isfinite(args.rmax) <span class="kw">or</span> args.rmax <span class="op">&lt;=</span> <span class="fl">0.0</span>:</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(<span class="st">"rmax must be a positive finite number"</span>, <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="dv">2</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> math.isfinite(args.fillet_span) <span class="kw">or</span> args.fillet_span <span class="op">&lt;</span> <span class="fl">0.0</span>:</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(<span class="st">"fillet-span must be a finite non-negative number"</span>, <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="dv">2</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    args.out_dir.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    previous <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> bond <span class="kw">in</span> args.bond:</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> bond <span class="op">==</span> <span class="fl">0.0</span>:</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="bu">print</span>(</span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="st">"Bo = 0 is the sphere-plane generator: use generate_zero_bond.py"</span>,</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="bu">file</span><span class="op">=</span>sys.stderr,</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            )</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="dv">2</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> args.no_continue:</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            seed <span class="op">=</span> <span class="fl">1e-3</span> <span class="cf">if</span> previous <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="bu">max</span>(<span class="fl">1e-3</span>, previous.bond)</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            ladder <span class="op">=</span> continuation_ladder(bond, seed<span class="op">=</span><span class="bu">min</span>(seed, bond))</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> <span class="bu">len</span>(ladder) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="bu">print</span>(</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="ss">f"Bo=</span><span class="sc">{</span>bond<span class="sc">:g}</span><span class="ss">: continuing through "</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="op">+</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>b<span class="sc">:g}</span><span class="ss">"</span> <span class="cf">for</span> b <span class="kw">in</span> ladder)</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                )</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">try</span>:</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            shape <span class="op">=</span> solve_equilibrium(</span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                bond,</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                previous<span class="op">=</span>(</span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="va">None</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">if</span> args.no_continue</span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">else</span> _usable_previous(previous, bond)</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                ),</span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                continue_in_bond<span class="op">=</span><span class="kw">not</span> args.no_continue,</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                rmax_out<span class="op">=</span>args.rmax,</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                fillet_span<span class="op">=</span>args.fillet_span,</span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            )</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">except</span> SolveError <span class="im">as</span> exc:</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="bu">print</span>(<span class="ss">f"Bo=</span><span class="sc">{</span>bond<span class="sc">:g}</span><span class="ss">: </span><span class="sc">{</span>exc<span class="sc">}</span><span class="ss">"</span>, <span class="bu">file</span><span class="op">=</span>sys.stderr)</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="dv">1</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        path <span class="op">=</span> args.out_dir <span class="op">/</span> bond_filename(bond)</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        write_basilisk_dat(shape, path)</span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        _print_shape(shape, path)</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        previous <span class="op">=</span> shape</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    sys.exit(main())</span></code></pre></div></div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-left">
+              <a href="https://basilisk.fr/sandbox/vatsal/" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/logos/logoBasilisk_TransparentBackground.png" alt="Basilisk C" class="footer-logo">
+              </a>
+              <a href="https://pof.tnw.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/logos/LogoPof_transparent_white.png" alt="Physics of Fluids" class="footer-logo pof-logo">
+              </a>
+              <a href="https://www.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/logos/UT_Logo_2400_Sta_White_EN.png" alt="University of Twente" class="footer-logo">
+              </a>
+              <a href="https://www.vatsalsanjay.com/" target="_blank" rel="noopener noreferrer">
+                <img src="../../assets/logos/Logo_Vatsal_v3_OutLine.png" alt="Vatsal Sanjay" class="footer-logo">
+              </a>
+            </div>
+            <div class="footer-center">
+              <p class="copyright-text">
+                &copy; Copyright<br>
+                CoMPhy Lab 2025
+              </p>
+            </div>
+            <div class="footer-right">
+              <!-- NOTE: Social media links below are organization-specific. Customize for your organization. -->
+              <a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile">
+                <i class="ai ai-google-scholar" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Organization">
+                <i class="fa-brands fa-github" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://www.youtube.com/@CoMPhyLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube Channel">
+                <i class="fa-brands fa-youtube" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://x.com/VatsalSanjay" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) Profile">
+                <i class="fa-brands fa-x-twitter" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
+                <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab/Bursting-Bubble/edit/main/simulationCases/initialConditions/generate_bond_shape.py" class="edit-link" aria-label="Edit this page on GitHub">
+                <i class="fa-brands fa-github"></i> Edit this page
+              </a>
+            </div>
+          </footer>
+    </div>  
+
+    <!-- Command Palette -->
+    <div id="simple-command-palette" class="simple-command-palette" style="display: none;">
+        <div class="simple-command-palette-backdrop"></div>
+        <div class="simple-command-palette-modal">
+            <input type="text" id="command-palette-input" placeholder="Type a command..." autocomplete="off">
+            <div id="command-palette-results" class="command-palette-results"></div>
+            <div class="command-palette-footer">
+                <span class="command-palette-footer-item"><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+                <span class="command-palette-footer-item"><kbd>enter</kbd> to select</span>
+                <span class="command-palette-footer-item"><kbd>esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    // Add copy button to each code block container
+    const codeBlocks = document.querySelectorAll('.code-block-container pre');
+    codeBlocks.forEach(function(codeBlock, index) {
+        // Create button element
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code to clipboard');
+        button.setAttribute('data-copy-state', 'copy');
+        
+        // Get the code block container (parent of the pre)
+        const container = codeBlock.parentNode;
+        
+        // Add the button to the container
+        container.appendChild(button);
+        
+        // Set up click event
+        button.addEventListener('click', async function() {
+            const codeText = codeBlock.textContent;
+            
+            try {
+                // Try to use the modern clipboard API first
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(codeText);
+                    updateButtonState(button, 'success');
+                } else {
+                    // Fall back to the deprecated execCommand method
+                    const textarea = document.createElement('textarea');
+                    textarea.value = codeText;
+                    textarea.style.position = 'fixed';  // Prevent scrolling to the bottom
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    
+                    if (successful) {
+                        updateButtonState(button, 'success');
+                    } else {
+                        updateButtonState(button, 'error');
+                    }
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                updateButtonState(button, 'error');
+            }
+        });
+    });
+    
+    // Function to update button state
+    function updateButtonState(button, state) {
+        if (state === 'success') {
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+        } else if (state === 'error') {
+            button.textContent = 'Error!';
+            button.classList.add('error');
+        }
+        
+        // Reset button state after 2 seconds
+        setTimeout(function() {
+            button.textContent = 'Copy';
+            button.classList.remove('copied', 'error');
+        }, 2000);
+    }
+});
+</script>
+        </body>
+</html>

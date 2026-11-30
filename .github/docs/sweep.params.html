@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -433,77 +434,79 @@ window.baseDomain = "https://comphy-lab.org/Bursting-Bubble";
                 </div>
                 
                 <h1 id="sweep.params">sweep.params</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameter Sweep Configuration for Bursting Bubble (Newtonian)</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># This file defines a parameter sweep for batch simulations</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Base Configuration</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Start from this parameter file and override sweep variables</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">BASE_CONFIG</span><span class="ot">=</span><span class="st">default.params</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Case Number Range</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Starting case number (4-digit: 1000-9999)</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Each parameter combination gets auto-incremented CaseNo</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="dt">CASE_START</span><span class="ot">=</span><span class="dv">1000</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Ending case number (inclusive)</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of combinations should equal CASE_END - CASE_START + 1</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># For this sweep: 16 Oh × 1 MAXlevel × 1 zWall = 16 combinations, so CASE_END = 1015</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="dt">CASE_END</span><span class="ot">=</span><span class="dv">1015</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Sweep Variables</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Format: SWEEP_&lt;variable&gt;=value1,value2,value3,...</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co"># The sweep will generate all combinations (cartesian product)</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Sweep Ohnesorge number (16 logarithmically spaced points from 0.01 to 0.1)</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="dt">SWEEP_Oh</span><span class="ot">=</span><span class="st">0.0100,0.0117,0.0136,0.0158,0.0185,0.0215,0.0251,0.0293,0.0341,0.0398,0.0464,0.0541,0.0631,0.0736,0.0858,0.1000</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Sweep mesh refinement level</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_MAXlevel=12</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Sweep wall distance (uncomment to use)</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="co"># zWall: distance from bubble south pole to bottom wall</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Domain size: Ldomain = min(zWall + 6.0, 16.0)</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_zWall=0.025</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: Bond is fixed at 1e-3 (only Bo0.0010.dat geometry available)</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="co"># To sweep Bond values, you would need to generate additional Bo*.dat files</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Resolution sweep examples (commented out)</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="co"># The new adaptive space/time knobs can be swept exactly like Oh, using the</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="co"># same SWEEP_&lt;key&gt; mechanism. Uncomment ONE block (and comment out SWEEP_Oh</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="co"># above) to run a focused convergence/sensitivity study.</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="co"># Mesh-convergence study (3 cases): vary the max refinement level.</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_MAXlevel=10,11,12</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="co"># Timestep-ceiling sensitivity (2 cases): vary the adaptive dt ceiling.</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_dtmax=1e-2,5e-3</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co"># CFL sensitivity (2 cases): vary the CFL number.</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_CFL=0.1,0.2</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="co">#</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="co"># IMPORTANT: CASE_END must equal CASE_START + (Cartesian product size) - 1,</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="co"># i.e. the product of the lengths of ALL ACTIVE (uncommented) SWEEP_ variables.</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="co"># Adding a second active sweep variable MULTIPLIES the case count: e.g.</span></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_MAXlevel=10,11,12 alone =&gt; 3 cases (CASE_END = CASE_START + 2), but</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="co"># SWEEP_MAXlevel=10,11,12 together with SWEEP_dtmax=1e-2,5e-3 =&gt; 3 x 2 = 6</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="co"># cases (CASE_END = CASE_START + 5). Update CASE_END accordingly before running.</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="co"># Output Configuration</span></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="co"># ============================================================</span></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="co"># Output folders are created in simulationCases/&lt;CaseNo&gt;/</span></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="co"># CaseNo auto-increments from CASE_START for each parameter combination</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="co"># Cases run sequentially (one at a time)</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Parameter Sweep Configuration for Bursting Bubble (Newtonian)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># This file defines a parameter sweep for batch simulations</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Base Configuration</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Start from this parameter file and override sweep variables</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">BASE_CONFIG</span><span class="ot">=</span><span class="st">default.params</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Case Number Range</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Starting case number (4-digit: 1000-9999)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Each parameter combination gets auto-incremented CaseNo</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">CASE_START</span><span class="ot">=</span><span class="dv">1000</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Ending case number (inclusive)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Number of combinations should equal CASE_END - CASE_START + 1</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># For this sweep: 16 Oh × 1 MAXlevel × 1 zWall = 16 combinations, so CASE_END = 1015</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">CASE_END</span><span class="ot">=</span><span class="dv">1015</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Sweep Variables</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Format: SWEEP_&lt;variable&gt;=value1,value2,value3,...</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># The sweep will generate all combinations (cartesian product)</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Sweep Ohnesorge number (16 logarithmically spaced points from 0.01 to 0.1)</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">SWEEP_Oh</span><span class="ot">=</span><span class="st">0.0100,0.0117,0.0136,0.0158,0.0185,0.0215,0.0251,0.0293,0.0341,0.0398,0.0464,0.0541,0.0631,0.0736,0.0858,0.1000</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Sweep mesh refinement level</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_MAXlevel=12</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Sweep wall distance (uncomment to use)</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># zWall: distance from bubble south pole to bottom wall</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Domain size: Ldomain = min(zWall + 6.0, 16.0)</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_zWall=0.025</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Bond comes from default.params (Bond=1e-3) unless a case overrides it.</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># burstingBubble.c loads DataFiles/Bo%5.4f.dat for that value; generate</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># missing files with simulationCases/initialConditions/generate_bond_shape.py.</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_Bond needs a matching BoXXXX.dat for every listed value.</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Resolution sweep examples (commented out)</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># The new adaptive space/time knobs can be swept exactly like Oh, using the</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># same SWEEP_&lt;key&gt; mechanism. Uncomment ONE block (and comment out SWEEP_Oh</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># above) to run a focused convergence/sensitivity study.</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Mesh-convergence study (3 cases): vary the max refinement level.</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_MAXlevel=10,11,12</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Timestep-ceiling sensitivity (2 cases): vary the adaptive dt ceiling.</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_dtmax=1e-2,5e-3</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># CFL sensitivity (2 cases): vary the CFL number.</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_CFL=0.1,0.2</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># IMPORTANT: CASE_END must equal CASE_START + (Cartesian product size) - 1,</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># i.e. the product of the lengths of ALL ACTIVE (uncommented) SWEEP_ variables.</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Adding a second active sweep variable MULTIPLIES the case count: e.g.</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_MAXlevel=10,11,12 alone =&gt; 3 cases (CASE_END = CASE_START + 2), but</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># SWEEP_MAXlevel=10,11,12 together with SWEEP_dtmax=1e-2,5e-3 =&gt; 3 x 2 = 6</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># cases (CASE_END = CASE_START + 5). Update CASE_END accordingly before running.</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Output Configuration</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================================================</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Output folders are created in simulationCases/&lt;CaseNo&gt;/</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># CaseNo auto-increments from CASE_START for each parameter combination</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Cases run sequentially (one at a time)</span></span></code></pre></div></div>
+
             </div>
         </main>
 

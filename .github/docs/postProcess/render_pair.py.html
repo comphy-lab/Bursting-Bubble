@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <!-- 
+    IMPORTANT: DO NOT place empty anchor tags <a></a> in this template!
+    They cause JavaScript syntax errors when they appear inside script blocks.
+  -->
+  <!-- Eliminate FOUC (Flash of Unstyled Content) and FOUT (Flash of Incorrect Theme) -->
+  <script>
+    (function() {
+  try {
+    // Apply the theme as quickly as possible to avoid flash
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (storageError) {
+      // Handle localStorage access errors (private browsing, cookies disabled)
+      console.warn('Unable to access localStorage:', storageError);
+    }
+
+    let prefersDark = false;
+    try {
+      prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch (mediaError) {
+      // Handle matchMedia access errors (unsupported browsers)
+      console.warn('Unable to check media query:', mediaError);
+    }
+
+    const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    // Add theme class for CSS targeting
+    document.documentElement.classList.add(theme + '-theme');
+    // Mark when theme is set for CSS transitions
+    document.documentElement.classList.add('theme-set');
+  } catch (error) {
+    // Fallback for any other unexpected errors
+    console.warn('Theme initialization failed:', error);
+    // Apply default theme as fallback
+    try {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.classList.add('light-theme');
+      document.documentElement.classList.add('theme-set');
+    } catch (fallbackError) {
+      // Silent catch for extreme cases
+      console.error('Critical theme fallback failed:', fallbackError);
+    }
+  }
+})();
+  </script>
+
+
+  <!-- No-JS fallback for theme and critical theming styles -->
+  <style>
+    /* Default light theme variables */
+    :root {
+      /* Base colors */
+      --color-background: #fff;
+      --color-text: #333;
+      --color-primary: #0066cc;
+      --color-secondary: #036;
+      --color-accent: #0099ff;
+      
+      /* UI elements */
+      --color-header-bg: #f5f5f5;
+      --color-footer-bg: #2d2e33;
+      --color-border: #e0e0e0;
+      --color-input-bg: #f9f9f9;
+      
+      /* Component colors */
+      --color-preloader-bg: #ffffff;
+      --color-loader: #0066cc;
+      --color-card-bg: #ffffff;
+      --color-code-bg: #f5f5f5;
+    }
+    
+    /* Dark theme variables applied via media query when JS is disabled */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-set) {
+        /* Base colors - dark mode */
+        --color-background: #1a1a1a;
+        --color-text: #f5f5f5;
+        --color-primary: #4d9fff;
+        --color-secondary: #88ccff;
+        --color-accent: #00bfff;
+        
+        /* UI elements - dark mode */
+        --color-header-bg: #121212;
+        --color-footer-bg: #121212;
+        --color-border: #333;
+        --color-input-bg: #2d2d2d;
+        
+        /* Component colors - dark mode */
+        --color-preloader-bg: #1a1a1a;
+        --color-loader: #4d9fff;
+        --color-card-bg: #222;
+        --color-code-bg: #2d2d2d;
+      }
+    }
+    
+    /* When JS sets the theme explicitly via data attribute */
+    [data-theme="dark"] {
+      /* Base colors - dark mode */
+      --color-background: #1a1a1a;
+      --color-text: #f5f5f5;
+      --color-primary: #4d9fff;
+      --color-secondary: #88ccff;
+      --color-accent: #00bfff;
+      
+      /* UI elements - dark mode */
+      --color-header-bg: #121212;
+      --color-footer-bg: #121212;
+      --color-border: #333;
+      --color-input-bg: #2d2d2d;
+      
+      /* Component colors - dark mode */
+      --color-preloader-bg: #1a1a1a;
+      --color-loader: #4d9fff;
+      --color-card-bg: #222;
+      --color-code-bg: #2d2d2d;
+    }
+    
+    /* Prevent transition flashes during initial load */
+    html:not(.transitions-enabled) * {
+      transition: none !important;
+    }
+    
+    /* Apply theme to preloader and early elements */
+    #preloader {
+      background-color: var(--color-preloader-bg);
+      color: var(--color-text);
+    }
+    
+    #loader {
+      border-color: var(--color-loader);
+      border-top-color: transparent;
+    }
+    
+    /* Noscript warning */
+    .noscript-warning {
+      background-color: var(--color-primary);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    
+    /* Theme indicator for no-JS */
+    .theme-indicator {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background-color: var(--color-input-bg);
+      color: var(--color-text);
+      text-align: center;
+    }
+    
+    /* Hide JS-only elements when no JS */
+    .no-js .js-only {
+      display: none !important;
+    }
+    
+    /* Show no-JS alternatives */
+    .js .no-js-only {
+      display: none !important;
+    }
+  </style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-url" content="..">
+  <title>postProcess/render_pair.py | Bursting Bubble Simulations</title>
+  
+  <!-- Critical CSS for fastest paint -->
+  <style>
+      .s-intro__title {
+          visibility: visible;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .s-header {
+          visibility: visible;
+      }
+      
+      /* Ensure theme toggle properly styled immediately */
+      .theme-toggle {
+          background-color: var(--color-background);
+          color: var(--color-text);
+      }
+      
+      /* Control SVG visibility based on theme */
+      [data-theme="dark"] .theme-toggle-icon.sun,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
+          display: block;
+      }
+      
+      [data-theme="dark"] .theme-toggle-icon.moon,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
+          display: none;
+      }
+  </style>
+
+  <!-- Critical Meta Tags -->
+  <meta name="description" content="Two-panel check-in for a drill run, ONE row, TWO columns: col 1: interface (green, mirrored) + red marker at the robust jet base col 2: same interface (green...">
+  <meta name="author" content="CoMPhy Lab">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="get_base, get_facets, pair, render, stderr_lines">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../assets/js/main.js" as="script">
+  <link rel="preload" href="../assets/css/fontello/css/fontello.css" as="style">
+  <link rel="preload" href="../assets/css/academicons-1.7.0/css/academicons.min.css" as="style">
+
+  <!-- Base stylesheets -->
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/custom_styles.css">
+  <link rel="stylesheet" href="../assets/css/command-palette.css">
+  <link rel="stylesheet" href="../assets/css/fontello/css/fontello.css">
+  <link rel="stylesheet" href="../assets/css/academicons-1.7.0/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Font optimization -->
+  <style>
+      @font-face {
+          font-display: swap;
+          font-family: 'System Font';
+          src: local('system-ui');
+      }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../assets/favicon/favicon.ico">
+  <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+  <!-- Scripts with proper loading attributes -->
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery-ui.packed.js"></script>
+  <script src="../assets/js/plots.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
+  <!-- Config script must load before other scripts -->
+  <script src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/html-sanitizer.js"></script>
+  <script defer src="../assets/js/search-helper.js"></script>
+  <script defer src="../assets/js/command-palette.js"></script>
+  <script defer src="../assets/js/command-data.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/theme-toggle.js"></script>
+  <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
+  <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
+  
+  <!-- Optimize page load performance -->
+  <script>
+    // Preconnect to critical domains
+    const preconnectDomains = [
+      'https://cdnjs.cloudflare.com',
+      'https://cdn.jsdelivr.net'
+    ];
+    
+    preconnectDomains.forEach(domain => {
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = domain;
+      link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+      
+      // Also add DNS prefetch as fallback
+      const dnsLink = document.createElement('link');
+      dnsLink.rel = 'dns-prefetch';
+      dnsLink.href = domain;
+      document.head.appendChild(dnsLink);
+    });
+    
+    // Detect when document is fully loaded to remove preloader
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 300); // Match transition duration
+      }
+    });
+  </script>
+
+  <script>
+      // Load Font Awesome with proper environment detection and fallbacks
+      function loadStylesheet(href) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.crossOrigin = 'anonymous';
+        link.onerror = (e) => {
+          console.error(`Failed to load stylesheet: `, e);
+          console.log('Trying alternative Font Awesome source...');
+        };
+        document.head.appendChild(link);
+        return link;
+      }
+      
+      // Check if we're on localhost
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        // Use hardcoded version numbers for reliable loading
+        
+        // Load Font Awesome using multiple CDNs to maximize reliability for local development
+        loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
+        // Backup CDN if the first one fails
+        loadStylesheet('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css');
+        // Final local fallback - ensures it will work on any localhost environment
+        loadStylesheet('https://use.fontawesome.com/releases/v6.7.2/css/all.css');
+      } else {
+        // Use Kit for production with defer
+        var script = document.createElement('script');
+        script.src = 'https://kit.fontawesome.com/b1cfd9ca75.js';
+        script.crossOrigin = 'anonymous';
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    </script>
+
+  <script>
+      // Mark page as JS-enabled and manage transitions
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+      
+      // Allow CSS transitions after initial load to prevent transition flashes
+      window.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+              document.documentElement.classList.add('transitions-enabled');
+          }, 100); // Short delay to ensure DOM is ready
+      });
+  </script>
+  <meta name="comphy-docs-sanitiser" content="1">
+</head>
+<body id="top">
+<script>
+window.repoName = "Bursting-Bubble";
+window.githubOrg = "comphy-lab";
+window.baseDomain = "https://comphy-lab.org/Bursting-Bubble";
+</script>
+
+
+    <!-- Preloader with theme variables applied -->
+    <div id="preloader">
+        <div id="loader"></div>
+    </div>
+
+    <noscript>
+        <div class="noscript-warning">
+            <p>This site works best with JavaScript enabled. Some features may be limited.</p>
+        </div>
+    </noscript>
+
+    <div id="page" class="s-pagewrap">
+        <header class="s-header">
+            <div class="s-header__logo">
+                <a class="logo" href="/">
+                    <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
+                </a>
+                <a class="documentation-button" href="/Bursting-Bubble">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Bursting-Bubble</span>
+                </a>
+            </div>
+            <a class="s-header__menu-toggle" href="#0">
+                <span class="s-header__menu-text">Menu</span>
+                <span class="s-header__menu-icon"></span>
+            </a>
+            <nav class="s-header__nav">
+                <a href="#0" class="s-header__nav-close-btn"><span>Close</span></a>
+                <ul class="s-header__nav-list">
+                    <li style="background: none;">
+                        <!-- JS theme toggle -->
+                        <div class="theme-toggle js-only" id="theme-toggle" aria-label="Toggle dark/light theme">
+                            <svg class="theme-toggle-icon moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                            <svg class="theme-toggle-icon sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                        </div>
+                    </li>
+                    <!-- NOTE: The following links are organization-specific. Customize for your organization. -->
+                    <li style="background: none;"><a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" style="background: none; padding: 0;" aria-label="Google Scholar Profile"><i class="ai ai-google-scholar" style="font-size: 1.75em;"></i></a></li>
+                    <li style="background: none;"><a href="https://github.com/comphy-lab" style="background: none; padding: 0;" aria-label="GitHub Organization"><i class="fa-brands fa-github" style="font-size: 1.75em"></i></a></li>
+                    <li><a href="https://comphy-lab.org/#about" class="smoothscroll">About</a></li>
+                    <li><a href="https://comphy-lab.org/team/">Team</a></li>
+                    <li><a href="https://comphy-lab.org/research">Research</a></li>
+                    <li><a href="https://comphy-lab.org/teaching">Teaching</a></li>
+                    <li><a href="https://comphy-lab.org/join">Join Us</a></li>
+                    <li><a href="https://blogs.comphy-lab.org/">Blog</a></li>
+                    <li style="background: none;"><a href="https://bsky.app/profile/comphy-lab.org" style="background: none; padding: 0;" aria-label="Bluesky Profile"><i class="fa-brands fa-bluesky" style="font-size: 1.75em; color: #0085ff;"></i></a></li>
+                    <!-- Command Palette Button (Styled like search) -->
+                    <li class="command-palette-button">
+                        <div class="command-wrapper">
+                            <button class="command-k-style-btn" id="command-palette-btn" aria-label="Open command palette">
+                                <span class="default-theme-text">ctrl K</span>
+                                <span class="mac-theme-text">⌘ K</span>
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main content -->
+        <main class="content">
+            
+            <div class="page-content">
+                
+                                <h1 class="page-title">postProcess/render_pair.py</h1>
+                
+                                
+                                <div class="raw-file-button-container">
+                    <a href="https://github.com/comphy-lab/Bursting-Bubble/raw/main/postProcess/render_pair.py" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i> See raw file
+                    </a>
+                </div>
+                
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#!/usr/bin/env python3</span></span></code></pre></div></div>
+<p>Two-panel check-in for a drill run, ONE row, TWO columns: col 1:
+interface (green, mirrored) + red marker at the robust jet base col 2:
+same interface (green) + the adaptive mesh (cells) Both panels share the
+same framing (a zoom on the jet/base region) and the same interface
+colour. Suptitle carries t, ke, and maxlevel.</p>
+<p>Marker uses getBase (tag.h main-body isolation -&gt; outer free
+surface -&gt; lowest point), so it tracks the jet base and ignores
+satellite bubbles.</p>
+<p>Usage: render_pair.py   &lt;out.png&gt;</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> os, sys, glob, subprocess <span class="im">as</span> sp</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> matplotlib<span class="op">;</span> matplotlib.use(<span class="st">"Agg"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> matplotlib.collections <span class="im">import</span> LineCollection</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>CASE <span class="op">=</span> os.path.abspath(sys.argv[<span class="dv">1</span>])<span class="op">;</span> LDOMAIN <span class="op">=</span> <span class="bu">float</span>(sys.argv[<span class="dv">2</span>])<span class="op">;</span> OUT <span class="op">=</span> sys.argv[<span class="dv">3</span>]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>HERE <span class="op">=</span> os.path.dirname(os.path.abspath(<span class="va">__file__</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>GETFACET <span class="op">=</span> os.path.join(HERE, <span class="st">"getFacet"</span>)<span class="op">;</span> GETBASE <span class="op">=</span> os.path.join(HERE, <span class="st">"getBase"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>GETVIEW2D <span class="op">=</span> os.path.join(HERE, <span class="st">"getView2D"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>GREEN <span class="op">=</span> (<span class="fl">0.0</span>, <span class="fl">0.5</span>, <span class="fl">0.0</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> stderr_lines(cmd):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p <span class="op">=</span> sp.Popen(cmd, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE, cwd<span class="op">=</span>CASE)<span class="op">;</span> _, e <span class="op">=</span> p.communicate()</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> e.decode().split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> get_facets(rel):</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    out <span class="op">=</span> stderr_lines([GETFACET, rel])<span class="op">;</span> segs <span class="op">=</span> []<span class="op">;</span> skip <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(out)):</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        p <span class="op">=</span> out[i].split()</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> p: skip <span class="op">=</span> <span class="va">False</span><span class="op">;</span> <span class="cf">continue</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> skip <span class="kw">and</span> i <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;</span> <span class="bu">len</span>(out):</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            q <span class="op">=</span> out[i<span class="op">+</span><span class="dv">1</span>].split()</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">try</span>: z1, r1 <span class="op">=</span> <span class="bu">float</span>(p[<span class="dv">0</span>]), <span class="bu">float</span>(p[<span class="dv">1</span>])<span class="op">;</span> z2, r2 <span class="op">=</span> <span class="bu">float</span>(q[<span class="dv">0</span>]), <span class="bu">float</span>(q[<span class="dv">1</span>])</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">except</span> <span class="pp">Exception</span>: <span class="cf">continue</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            segs.append(((r1, z1), (r2, z2)))<span class="op">;</span> segs.append(((<span class="op">-</span>r1, z1), (<span class="op">-</span>r2, z2)))<span class="op">;</span> skip <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> segs</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> get_base(rel):</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> ln <span class="kw">in</span> stderr_lines([GETBASE, rel]):</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        s <span class="op">=</span> ln.split()</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">&gt;=</span> <span class="dv">6</span>:</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">try</span>:</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                t, zb, rb, zt, rt, nout <span class="op">=</span> <span class="bu">float</span>(s[<span class="dv">0</span>]), <span class="bu">float</span>(s[<span class="dv">1</span>]), <span class="bu">float</span>(s[<span class="dv">2</span>]), <span class="bu">float</span>(s[<span class="dv">3</span>]), <span class="bu">float</span>(s[<span class="dv">4</span>]), <span class="bu">int</span>(s[<span class="dv">5</span>])</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">return</span> t, zb, rb, zt, rt</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">except</span> <span class="pp">Exception</span>: <span class="cf">pass</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># --- latest solver-log state (t, ke, maxlevel) ---</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">with</span> <span class="bu">open</span>(os.path.join(CASE, <span class="st">"log"</span>)) <span class="im">as</span> fh:</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rows <span class="op">=</span> [ln.split() <span class="cf">for</span> ln <span class="kw">in</span> fh <span class="cf">if</span> ln.strip() <span class="kw">and</span> ln.split()[<span class="dv">0</span>].lstrip(<span class="st">"-"</span>).isdigit()]</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>last <span class="op">=</span> rows[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>t_log, ke, maxlevel <span class="op">=</span> <span class="bu">float</span>(last[<span class="dv">2</span>]), <span class="bu">float</span>(last[<span class="dv">3</span>]), <span class="bu">int</span>(last[<span class="dv">4</span>])</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># --- matching snapshot ---</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>snaps <span class="op">=</span> <span class="bu">sorted</span>(glob.glob(os.path.join(CASE, <span class="st">"intermediate"</span>, <span class="st">"snapshot-*"</span>)),</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>               key<span class="op">=</span><span class="kw">lambda</span> f: <span class="bu">float</span>(f.rsplit(<span class="st">"snapshot-"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]))</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> <span class="kw">not</span> snaps:</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="st">"NO SNAPSHOTS YET"</span>)<span class="op">;</span> sys.exit(<span class="dv">0</span>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>snap <span class="op">=</span> <span class="bu">min</span>(snaps, key<span class="op">=</span><span class="kw">lambda</span> f: <span class="bu">abs</span>(<span class="bu">float</span>(f.rsplit(<span class="st">"snapshot-"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]) <span class="op">-</span> t_log))</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>rel <span class="op">=</span> os.path.join(<span class="st">"intermediate"</span>, os.path.basename(snap))</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>snap_t <span class="op">=</span> <span class="bu">float</span>(snap.rsplit(<span class="st">"snapshot-"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>segs <span class="op">=</span> get_facets(rel)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>gb <span class="op">=</span> get_base(rel)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>t, zb, rb, zt, rt <span class="op">=</span> gb <span class="cf">if</span> gb <span class="cf">else</span> (snap_t, <span class="op">-</span><span class="fl">1000.</span>, <span class="op">-</span><span class="fl">1000.</span>, <span class="op">-</span><span class="fl">1000.</span>, <span class="op">-</span><span class="fl">1000.</span>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">print</span>(<span class="st">"t=</span><span class="sc">%.4f</span><span class="st"> ke=</span><span class="sc">%.3f</span><span class="st"> maxlevel=</span><span class="sc">%d</span><span class="st"> base=(</span><span class="sc">%.4f</span><span class="st">,</span><span class="sc">%.4f</span><span class="st">) tip_z=</span><span class="sc">%.4f</span><span class="st">"</span> <span class="op">%</span> (t, ke, maxlevel, rb, zb, zt))</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># --- shared framing window (zoom on jet + base + shoulders) ---</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>zbot <span class="op">=</span> (zb <span class="cf">if</span> zb <span class="op">&gt;</span> <span class="op">-</span><span class="dv">900</span> <span class="cf">else</span> <span class="bu">min</span>(z <span class="cf">for</span> _, z <span class="kw">in</span> [p <span class="cf">for</span> s <span class="kw">in</span> segs <span class="cf">for</span> p <span class="kw">in</span> s])) <span class="op">-</span> <span class="fl">0.45</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ztop <span class="op">=</span> (zt <span class="cf">if</span> zt <span class="op">&gt;</span> <span class="op">-</span><span class="dv">900</span> <span class="cf">else</span> <span class="fl">0.0</span>) <span class="op">+</span> <span class="fl">0.35</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>rmax <span class="op">=</span> <span class="bu">max</span>(<span class="fl">0.55</span>, (<span class="bu">abs</span>(rb) <span class="cf">if</span> rb <span class="op">&gt;</span> <span class="op">-</span><span class="dv">900</span> <span class="cf">else</span> <span class="fl">0.3</span>) <span class="op">*</span> <span class="fl">1.8</span> <span class="op">+</span> <span class="fl">0.15</span>)</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>zc <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (zbot <span class="op">+</span> ztop)</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># --- col 2: adaptive-mesh render via getView2D, framed on the SAME window ---</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># getView2D native orientation: z horizontal, r vertical; fov is the vertical</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># (r) field of view. Empirical: visible half-r ~ D*L0*tan(fov/2) with D~1.78</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># (calibrated vs known-fov renders). So to show r in [-rmax, rmax]:</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#   fov = 2*atan(rmax / (D*L0)); and to show z-extent = winH horizontally the</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#   render aspect W/H = winH/(2*rmax). After a 90deg CCW rotation z becomes</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#   vertical, matching col1 (r horizontal, z vertical).</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> math</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>winH <span class="op">=</span> ztop <span class="op">-</span> zbot</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>D <span class="op">=</span> <span class="fl">3.0</span>   <span class="co"># exact: getView2D visible half-r = 3*L0*tan(fov/2) (view.h camera at depth 3, scaled 1/L0)</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>fov <span class="op">=</span> math.degrees(<span class="fl">2.0</span> <span class="op">*</span> math.atan(rmax <span class="op">/</span> (D <span class="op">*</span> LDOMAIN)))</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>W <span class="op">=</span> <span class="dv">1100</span></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>H <span class="op">=</span> <span class="bu">max</span>(<span class="dv">200</span>, <span class="bu">int</span>(<span class="bu">round</span>(W <span class="op">*</span> (<span class="fl">2.0</span> <span class="op">*</span> rmax) <span class="op">/</span> winH)))</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>raw <span class="op">=</span> OUT <span class="op">+</span> <span class="st">".gv2d_raw.png"</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>sp.run([GETVIEW2D, rel, raw, <span class="st">"</span><span class="sc">%.4f</span><span class="st">"</span> <span class="op">%</span> fov, <span class="st">"</span><span class="sc">%.6f</span><span class="st">"</span> <span class="op">%</span> (<span class="op">-</span>zc <span class="op">/</span> LDOMAIN), <span class="st">"0"</span>, <span class="bu">str</span>(W), <span class="bu">str</span>(H), <span class="st">"0"</span>],</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>       cwd<span class="op">=</span>CASE, check<span class="op">=</span><span class="va">True</span>, stdout<span class="op">=</span>sp.DEVNULL, stderr<span class="op">=</span>sp.DEVNULL)</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>grid_img <span class="op">=</span> Image.<span class="bu">open</span>(raw).rotate(<span class="dv">90</span>, expand<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>os.remove(raw)</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># --- assemble the 1x2 figure ---</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">8.5</span>))</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># col1: interface + marker</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> segs:</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax1.add_collection(LineCollection(segs, linewidths<span class="op">=</span><span class="fl">2.2</span>, colors<span class="op">=</span>[GREEN]))</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax1.plot([<span class="dv">0</span>, <span class="dv">0</span>], [zbot, ztop], <span class="st">"-."</span>, color<span class="op">=</span><span class="st">"grey"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> rb <span class="op">&gt;</span> <span class="op">-</span><span class="dv">900</span>:</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax1.plot(rb, zb, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"red"</span>, ms<span class="op">=</span><span class="dv">13</span>, zorder<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax1.plot(<span class="op">-</span>rb, zb, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"red"</span>, ms<span class="op">=</span><span class="dv">13</span>, zorder<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax1.set_xlim(<span class="op">-</span>rmax, rmax)<span class="op">;</span> ax1.set_ylim(zbot, ztop)</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax1.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> ax1.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax1.set_title(<span class="st">"interface + jet-base marker"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># col2: interface + grid (raster from getView2D, already green).</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># extent ties the image to the SAME data window as col1 (exact because D=3),</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># so the two panels show identical zoom and the interface aligns.</span></span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax2.imshow(grid_img, extent<span class="op">=</span>[<span class="op">-</span>rmax, rmax, zbot, ztop], aspect<span class="op">=</span><span class="st">"equal"</span>, origin<span class="op">=</span><span class="st">"upper"</span>)</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax2.set_xlim(<span class="op">-</span>rmax, rmax)<span class="op">;</span> ax2.set_ylim(zbot, ztop)</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax2.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ax2.set_title(<span class="st">"interface + adaptive mesh"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>fig.suptitle(<span class="vs">r"</span><span class="dv">$</span><span class="vs">t/</span><span class="ch">\t</span><span class="vs">au_</span><span class="er">\</span><span class="vs">gamma = %</span><span class="dv">.</span><span class="vs">4f</span><span class="dv">$</span><span class="vs">    ke </span><span class="dv">$</span><span class="vs">= %</span><span class="dv">.</span><span class="vs">3f</span><span class="dv">$</span><span class="vs">    maxlevel </span><span class="dv">$</span><span class="vs">= %d</span><span class="dv">$</span><span class="vs">"</span> <span class="op">%</span> (t, ke, maxlevel),</span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>             fontsize<span class="op">=</span><span class="dv">15</span>, y<span class="op">=</span><span class="fl">0.98</span>)</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>fig.savefig(OUT, bbox_inches<span class="op">=</span><span class="st">"tight"</span>, dpi<span class="op">=</span><span class="dv">140</span>)</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>plt.close(fig)</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="bu">print</span>(<span class="st">"wrote </span><span class="sc">%s</span><span class="st">"</span> <span class="op">%</span> OUT)</span></code></pre></div></div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-left">
+              <a href="https://basilisk.fr/sandbox/vatsal/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/logoBasilisk_TransparentBackground.png" alt="Basilisk C" class="footer-logo">
+              </a>
+              <a href="https://pof.tnw.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/LogoPof_transparent_white.png" alt="Physics of Fluids" class="footer-logo pof-logo">
+              </a>
+              <a href="https://www.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/UT_Logo_2400_Sta_White_EN.png" alt="University of Twente" class="footer-logo">
+              </a>
+              <a href="https://www.vatsalsanjay.com/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/Logo_Vatsal_v3_OutLine.png" alt="Vatsal Sanjay" class="footer-logo">
+              </a>
+            </div>
+            <div class="footer-center">
+              <p class="copyright-text">
+                &copy; Copyright<br>
+                CoMPhy Lab 2025
+              </p>
+            </div>
+            <div class="footer-right">
+              <!-- NOTE: Social media links below are organization-specific. Customize for your organization. -->
+              <a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile">
+                <i class="ai ai-google-scholar" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Organization">
+                <i class="fa-brands fa-github" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://www.youtube.com/@CoMPhyLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube Channel">
+                <i class="fa-brands fa-youtube" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://x.com/VatsalSanjay" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) Profile">
+                <i class="fa-brands fa-x-twitter" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
+                <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab/Bursting-Bubble/edit/main/postProcess/render_pair.py" class="edit-link" aria-label="Edit this page on GitHub">
+                <i class="fa-brands fa-github"></i> Edit this page
+              </a>
+            </div>
+          </footer>
+    </div>  
+
+    <!-- Command Palette -->
+    <div id="simple-command-palette" class="simple-command-palette" style="display: none;">
+        <div class="simple-command-palette-backdrop"></div>
+        <div class="simple-command-palette-modal">
+            <input type="text" id="command-palette-input" placeholder="Type a command..." autocomplete="off">
+            <div id="command-palette-results" class="command-palette-results"></div>
+            <div class="command-palette-footer">
+                <span class="command-palette-footer-item"><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+                <span class="command-palette-footer-item"><kbd>enter</kbd> to select</span>
+                <span class="command-palette-footer-item"><kbd>esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    // Add copy button to each code block container
+    const codeBlocks = document.querySelectorAll('.code-block-container pre');
+    codeBlocks.forEach(function(codeBlock, index) {
+        // Create button element
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code to clipboard');
+        button.setAttribute('data-copy-state', 'copy');
+        
+        // Get the code block container (parent of the pre)
+        const container = codeBlock.parentNode;
+        
+        // Add the button to the container
+        container.appendChild(button);
+        
+        // Set up click event
+        button.addEventListener('click', async function() {
+            const codeText = codeBlock.textContent;
+            
+            try {
+                // Try to use the modern clipboard API first
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(codeText);
+                    updateButtonState(button, 'success');
+                } else {
+                    // Fall back to the deprecated execCommand method
+                    const textarea = document.createElement('textarea');
+                    textarea.value = codeText;
+                    textarea.style.position = 'fixed';  // Prevent scrolling to the bottom
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    
+                    if (successful) {
+                        updateButtonState(button, 'success');
+                    } else {
+                        updateButtonState(button, 'error');
+                    }
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                updateButtonState(button, 'error');
+            }
+        });
+    });
+    
+    // Function to update button state
+    function updateButtonState(button, state) {
+        if (state === 'success') {
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+        } else if (state === 'error') {
+            button.textContent = 'Error!';
+            button.classList.add('error');
+        }
+        
+        // Reset button state after 2 seconds
+        setTimeout(function() {
+            button.textContent = 'Copy';
+            button.classList.remove('copied', 'error');
+        }, 2000);
+    }
+});
+</script>
+        </body>
+</html>

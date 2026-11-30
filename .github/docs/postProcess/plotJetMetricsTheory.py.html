@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <!-- 
+    IMPORTANT: DO NOT place empty anchor tags <a></a> in this template!
+    They cause JavaScript syntax errors when they appear inside script blocks.
+  -->
+  <!-- Eliminate FOUC (Flash of Unstyled Content) and FOUT (Flash of Incorrect Theme) -->
+  <script>
+    (function() {
+  try {
+    // Apply the theme as quickly as possible to avoid flash
+    let saved;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch (storageError) {
+      // Handle localStorage access errors (private browsing, cookies disabled)
+      console.warn('Unable to access localStorage:', storageError);
+    }
+
+    let prefersDark = false;
+    try {
+      prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    } catch (mediaError) {
+      // Handle matchMedia access errors (unsupported browsers)
+      console.warn('Unable to check media query:', mediaError);
+    }
+
+    const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    // Add theme class for CSS targeting
+    document.documentElement.classList.add(theme + '-theme');
+    // Mark when theme is set for CSS transitions
+    document.documentElement.classList.add('theme-set');
+  } catch (error) {
+    // Fallback for any other unexpected errors
+    console.warn('Theme initialization failed:', error);
+    // Apply default theme as fallback
+    try {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.documentElement.classList.add('light-theme');
+      document.documentElement.classList.add('theme-set');
+    } catch (fallbackError) {
+      // Silent catch for extreme cases
+      console.error('Critical theme fallback failed:', fallbackError);
+    }
+  }
+})();
+  </script>
+
+
+  <!-- No-JS fallback for theme and critical theming styles -->
+  <style>
+    /* Default light theme variables */
+    :root {
+      /* Base colors */
+      --color-background: #fff;
+      --color-text: #333;
+      --color-primary: #0066cc;
+      --color-secondary: #036;
+      --color-accent: #0099ff;
+      
+      /* UI elements */
+      --color-header-bg: #f5f5f5;
+      --color-footer-bg: #2d2e33;
+      --color-border: #e0e0e0;
+      --color-input-bg: #f9f9f9;
+      
+      /* Component colors */
+      --color-preloader-bg: #ffffff;
+      --color-loader: #0066cc;
+      --color-card-bg: #ffffff;
+      --color-code-bg: #f5f5f5;
+    }
+    
+    /* Dark theme variables applied via media query when JS is disabled */
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-set) {
+        /* Base colors - dark mode */
+        --color-background: #1a1a1a;
+        --color-text: #f5f5f5;
+        --color-primary: #4d9fff;
+        --color-secondary: #88ccff;
+        --color-accent: #00bfff;
+        
+        /* UI elements - dark mode */
+        --color-header-bg: #121212;
+        --color-footer-bg: #121212;
+        --color-border: #333;
+        --color-input-bg: #2d2d2d;
+        
+        /* Component colors - dark mode */
+        --color-preloader-bg: #1a1a1a;
+        --color-loader: #4d9fff;
+        --color-card-bg: #222;
+        --color-code-bg: #2d2d2d;
+      }
+    }
+    
+    /* When JS sets the theme explicitly via data attribute */
+    [data-theme="dark"] {
+      /* Base colors - dark mode */
+      --color-background: #1a1a1a;
+      --color-text: #f5f5f5;
+      --color-primary: #4d9fff;
+      --color-secondary: #88ccff;
+      --color-accent: #00bfff;
+      
+      /* UI elements - dark mode */
+      --color-header-bg: #121212;
+      --color-footer-bg: #121212;
+      --color-border: #333;
+      --color-input-bg: #2d2d2d;
+      
+      /* Component colors - dark mode */
+      --color-preloader-bg: #1a1a1a;
+      --color-loader: #4d9fff;
+      --color-card-bg: #222;
+      --color-code-bg: #2d2d2d;
+    }
+    
+    /* Prevent transition flashes during initial load */
+    html:not(.transitions-enabled) * {
+      transition: none !important;
+    }
+    
+    /* Apply theme to preloader and early elements */
+    #preloader {
+      background-color: var(--color-preloader-bg);
+      color: var(--color-text);
+    }
+    
+    #loader {
+      border-color: var(--color-loader);
+      border-top-color: transparent;
+    }
+    
+    /* Noscript warning */
+    .noscript-warning {
+      background-color: var(--color-primary);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    
+    /* Theme indicator for no-JS */
+    .theme-indicator {
+      padding: 5px 10px;
+      border-radius: 4px;
+      background-color: var(--color-input-bg);
+      color: var(--color-text);
+      text-align: center;
+    }
+    
+    /* Hide JS-only elements when no JS */
+    .no-js .js-only {
+      display: none !important;
+    }
+    
+    /* Show no-JS alternatives */
+    .js .no-js-only {
+      display: none !important;
+    }
+  </style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="base-url" content="..">
+  <title>postProcess/plotJetMetricsTheory.py | Bursting Bubble Simulations</title>
+  
+  <!-- Critical CSS for fastest paint -->
+  <style>
+      .s-intro__title {
+          visibility: visible;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .s-header {
+          visibility: visible;
+      }
+      
+      /* Ensure theme toggle properly styled immediately */
+      .theme-toggle {
+          background-color: var(--color-background);
+          color: var(--color-text);
+      }
+      
+      /* Control SVG visibility based on theme */
+      [data-theme="dark"] .theme-toggle-icon.sun,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
+          display: block;
+      }
+      
+      [data-theme="dark"] .theme-toggle-icon.moon,
+      :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
+          display: none;
+      }
+  </style>
+
+  <!-- Critical Meta Tags -->
+  <meta name="description" content="plotJetMetricsTheory.py — jet-observable scaling figure for the self-similar Worthington-jet study (CoMPhy Lab). Self-contained: all quantities are defined h...">
+  <meta name="author" content="CoMPhy Lab">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="cone_fit, exps, facet_points_from_case, jet_phase, nice_ticks, oh_label, powerfit_prefactor, q_handles, reconnection_time, thin_logspace">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
+
+  <!-- Preload critical resources -->
+  <link rel="preload" href="../assets/js/main.js" as="script">
+  <link rel="preload" href="../assets/css/fontello/css/fontello.css" as="style">
+  <link rel="preload" href="../assets/css/academicons-1.7.0/css/academicons.min.css" as="style">
+
+  <!-- Base stylesheets -->
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/custom_styles.css">
+  <link rel="stylesheet" href="../assets/css/command-palette.css">
+  <link rel="stylesheet" href="../assets/css/fontello/css/fontello.css">
+  <link rel="stylesheet" href="../assets/css/academicons-1.7.0/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Font optimization -->
+  <style>
+      @font-face {
+          font-display: swap;
+          font-family: 'System Font';
+          src: local('system-ui');
+      }
+  </style>
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg">
+  <link rel="shortcut icon" href="../assets/favicon/favicon.ico">
+  <link rel="manifest" href="../assets/favicon/site.webmanifest">
+
+  <!-- Scripts with proper loading attributes -->
+  <script src="../assets/js/jquery.min.js"></script>
+  <script src="../assets/js/jquery-ui.packed.js"></script>
+  <script src="../assets/js/plots.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
+  <!-- Config script must load before other scripts -->
+  <script src="../assets/js/config.js"></script>
+  <script defer src="../assets/js/html-sanitizer.js"></script>
+  <script defer src="../assets/js/search-helper.js"></script>
+  <script defer src="../assets/js/command-palette.js"></script>
+  <script defer src="../assets/js/command-data.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script defer src="../assets/js/theme-toggle.js"></script>
+  <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
+  <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
+  
+  <!-- Optimize page load performance -->
+  <script>
+    // Preconnect to critical domains
+    const preconnectDomains = [
+      'https://cdnjs.cloudflare.com',
+      'https://cdn.jsdelivr.net'
+    ];
+    
+    preconnectDomains.forEach(domain => {
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = domain;
+      link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+      
+      // Also add DNS prefetch as fallback
+      const dnsLink = document.createElement('link');
+      dnsLink.rel = 'dns-prefetch';
+      dnsLink.href = domain;
+      document.head.appendChild(dnsLink);
+    });
+    
+    // Detect when document is fully loaded to remove preloader
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      if (preloader) {
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 300); // Match transition duration
+      }
+    });
+  </script>
+
+  <script>
+      // Load Font Awesome with proper environment detection and fallbacks
+      function loadStylesheet(href) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.crossOrigin = 'anonymous';
+        link.onerror = (e) => {
+          console.error(`Failed to load stylesheet: `, e);
+          console.log('Trying alternative Font Awesome source...');
+        };
+        document.head.appendChild(link);
+        return link;
+      }
+      
+      // Check if we're on localhost
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        // Use hardcoded version numbers for reliable loading
+        
+        // Load Font Awesome using multiple CDNs to maximize reliability for local development
+        loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
+        // Backup CDN if the first one fails
+        loadStylesheet('https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css');
+        // Final local fallback - ensures it will work on any localhost environment
+        loadStylesheet('https://use.fontawesome.com/releases/v6.7.2/css/all.css');
+      } else {
+        // Use Kit for production with defer
+        var script = document.createElement('script');
+        script.src = 'https://kit.fontawesome.com/b1cfd9ca75.js';
+        script.crossOrigin = 'anonymous';
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+    </script>
+
+  <script>
+      // Mark page as JS-enabled and manage transitions
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+      
+      // Allow CSS transitions after initial load to prevent transition flashes
+      window.addEventListener('DOMContentLoaded', () => {
+          setTimeout(() => {
+              document.documentElement.classList.add('transitions-enabled');
+          }, 100); // Short delay to ensure DOM is ready
+      });
+  </script>
+  <meta name="comphy-docs-sanitiser" content="1">
+</head>
+<body id="top">
+<script>
+window.repoName = "Bursting-Bubble";
+window.githubOrg = "comphy-lab";
+window.baseDomain = "https://comphy-lab.org/Bursting-Bubble";
+</script>
+
+
+    <!-- Preloader with theme variables applied -->
+    <div id="preloader">
+        <div id="loader"></div>
+    </div>
+
+    <noscript>
+        <div class="noscript-warning">
+            <p>This site works best with JavaScript enabled. Some features may be limited.</p>
+        </div>
+    </noscript>
+
+    <div id="page" class="s-pagewrap">
+        <header class="s-header">
+            <div class="s-header__logo">
+                <a class="logo" href="/">
+                    <img src="../assets/logos/CoMPhy-Lab-no-name.png" alt="CoMPhy Lab">
+                </a>
+                <a class="documentation-button" href="/Bursting-Bubble">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Bursting-Bubble</span>
+                </a>
+            </div>
+            <a class="s-header__menu-toggle" href="#0">
+                <span class="s-header__menu-text">Menu</span>
+                <span class="s-header__menu-icon"></span>
+            </a>
+            <nav class="s-header__nav">
+                <a href="#0" class="s-header__nav-close-btn"><span>Close</span></a>
+                <ul class="s-header__nav-list">
+                    <li style="background: none;">
+                        <!-- JS theme toggle -->
+                        <div class="theme-toggle js-only" id="theme-toggle" aria-label="Toggle dark/light theme">
+                            <svg class="theme-toggle-icon moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                            <svg class="theme-toggle-icon sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                        </div>
+                    </li>
+                    <!-- NOTE: The following links are organization-specific. Customize for your organization. -->
+                    <li style="background: none;"><a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" style="background: none; padding: 0;" aria-label="Google Scholar Profile"><i class="ai ai-google-scholar" style="font-size: 1.75em;"></i></a></li>
+                    <li style="background: none;"><a href="https://github.com/comphy-lab" style="background: none; padding: 0;" aria-label="GitHub Organization"><i class="fa-brands fa-github" style="font-size: 1.75em"></i></a></li>
+                    <li><a href="https://comphy-lab.org/#about" class="smoothscroll">About</a></li>
+                    <li><a href="https://comphy-lab.org/team/">Team</a></li>
+                    <li><a href="https://comphy-lab.org/research">Research</a></li>
+                    <li><a href="https://comphy-lab.org/teaching">Teaching</a></li>
+                    <li><a href="https://comphy-lab.org/join">Join Us</a></li>
+                    <li><a href="https://blogs.comphy-lab.org/">Blog</a></li>
+                    <li style="background: none;"><a href="https://bsky.app/profile/comphy-lab.org" style="background: none; padding: 0;" aria-label="Bluesky Profile"><i class="fa-brands fa-bluesky" style="font-size: 1.75em; color: #0085ff;"></i></a></li>
+                    <!-- Command Palette Button (Styled like search) -->
+                    <li class="command-palette-button">
+                        <div class="command-wrapper">
+                            <button class="command-k-style-btn" id="command-palette-btn" aria-label="Open command palette">
+                                <span class="default-theme-text">ctrl K</span>
+                                <span class="mac-theme-text">⌘ K</span>
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main content -->
+        <main class="content">
+            
+            <div class="page-content">
+                
+                                <h1 class="page-title">postProcess/plotJetMetricsTheory.py</h1>
+                
+                                
+                                <div class="raw-file-button-container">
+                    <a href="https://github.com/comphy-lab/Bursting-Bubble/raw/main/postProcess/plotJetMetricsTheory.py" class="raw-file-button" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-github"></i> See raw file
+                    </a>
+                </div>
+                
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">#!/usr/bin/env python3</span></span></code></pre></div></div>
+<p>plotJetMetricsTheory.py — jet-observable scaling figure for the
+self-similar Worthington-jet study (CoMPhy Lab). Self-contained: all
+quantities are defined here in terms of what the drill solver logs,
+independent of any particular paper’s notation (which is still in
+flux).</p>
+<h2 id="definitions-our-own">Definitions (our own)</h2>
+The drill solver’s <code>log</code> (simulationCases/
+
+<p>/log), after two header lines, carries whitespace-separated rows: i
+dt t ke maxlevel r_b z_b r_base z_base q_jet q_l with, at the jet-base
+plane, q_jet = INT v_z r dr (flow rate feeding the jet) q_l = INT v_z dr
+(flow rate per unit length ~ v_j r_j) r_base = r_j (robust getBase
+jet-base radius; NOT r_b, the AMR-tracking probe which can latch onto
+satellites late in the jet phase)</p>
+<p>From these we plot two observables vs the jet radius r_j:</p>
+<ol type="a">
+<li>q_j = INT v_z r dr = q_jet</li>
+<li>We_j = v_j^2 r_j = q_l^2 / r_j (with v_j := q_l / r_j)</li>
+</ol>
+<h2 id="theory">Theory</h2>
+<p>A conical cavity of semiangle beta collapses purely inertially;
+nu(beta) is the smallest positive root of the Legendre condition
+P_nu(-cos beta) = 0 (this sign convention reproduces the Taylor-cone
+anchor beta=49.3deg -&gt; nu=0.5), and alpha(beta) = 1/(2 - nu(beta)).
+The self-similar scalings are</p>
+<div class="code-block-container"><pre><code>q_j (r_j) ~ r_j ^ ((3 alpha - 1) / alpha)
+We_j(r_j) ~ r_j ^ ((3 alpha - 2) / alpha)</code></pre></div>
+<p><strong>Our theory line</strong> uses alpha from a cone fit at
+inception (per Oh).</p>
+<p><strong>The inertio-capillary line</strong> is <em>the same formula
+with alpha forced to 2/3</em> (the classical inertio-capillary balance
+r_j ~ tau^{2/3}). That gives q_j ~ r_j ^ 1.5 and We_j ~ r_j ^ 0
+(i.e.&nbsp;We_j = constant). The purely-inertial cone theory has alpha &lt;
+2/3, so its q_j is shallower and its We_j <em>decreases</em> with r_j
+rather than staying constant — the data distinguishes the two.</p>
+<p><strong>The PRF 2023 line</strong> (Gordillo &amp;
+Rodriguez-Rodriguez, Phys. Rev.&nbsp;Fluids 2023) is <em>the same formula
+with alpha forced to 1/2</em> — the purely-inertial cone with a CONSTANT
+far-field volume flux (their high-Laplace, La&gt;2500 branch). That
+gives, in the notation JR uses (Q_j the full flow rate ~ volume/time;
+q_l the flow rate per unit outer perimeter, [q_l] = L^2/T): q_l ~ r_j ^
+0 (i.e.&nbsp;q_l = const) and We_j ~ r_j ^ -1. It is the constant that JR
+flagged: q_l is what is constant at short times, not Q_j (= our q_j =
+INT v_z r dr).</p>
+<h2 id="fit-windows-each-scaling-holds-over-a-different-r_j-band">Fit
+windows (each scaling holds over a different r_j band)</h2>
+<p>The running logarithmic slope d ln q / d ln r_j of the pooled data is
+a smooth, MONOTONIC crossover, not a set of clean plateaus: it starts
+near the cone exponent at the deepest r_j (approaching inception) and
+decreases through the PRF exponent at intermediate r_j. So each theory
+line is fit — and drawn — only over the r_j band where its own scaling
+actually holds:</p>
+<ul>
+<li>cone + inertio-capillary -&gt; near-inception window –fit-window
+(default [0.040, 0.054]), the r_j -&gt; 0 self-similar asymptote where
+the data slope matches alpha(beta);</li>
+<li>PRF 2023 (q_l = const / We_j ~ r_j^-1) -&gt; finite window
+–prf-window (default [0.11, 0.19]), the q_l plateau / We_j ~ r_j^-1
+crossing away from inception.</li>
+</ul>
+<p>Theory-line SLOPES are fixed by the three alphas; PREFACTORS are
+least-squares fit in log space over the matching window (never the full
+range). For the We_j panels the inertio-capillary prediction is
+r_j-INDEPENDENT and order unity, so it is drawn as a horizontal line at
+We_j = O(1) = 1 (NOT fit to the data) — the physical claim the data
+refutes.</p>
+<h2 id="note-on-the-two-we_j-definitions">Note on the two We_j
+definitions</h2>
+<p>We_j is shown two ways (rows of the 2x2 figure): We_j = q_l^2/r_j
+(from q_l = INT v_z dr) and We_j = q_j<sup>2/r_j</sup>3 (from q_j = INT
+v_z r dr). They come out with identical SHAPE, offset only by a constant
+~4x (q_l^2/r_j ~= 4 q_j<sup>2/r_j</sup>3). That factor is exactly what a
+self-similar velocity profile gives (INT v dr = v_j r_j, INT v r dr =
+v_j r_j^2/2, so the ratio is fixed): the jet profile IS self-similar and
+the choice of definition is cosmetic — it only shifts where the data
+crosses the We_j = O(1) line. q_l^2/r_j keeps We_j further above unity
+(a more dramatic refutation of the inertio-capillary prediction) and is
+the paper-consistent form (their q_j = INT v_z dr).</p>
+<h2 id="grouping">Grouping</h2>
+<p>Data are grouped by (Oh, grid=MAXlevel): colour encodes Oh, marker
+encodes the grid level. Theory lines are drawn per Oh in the matching
+colour (cone theory solid, inertio-capillary alpha=2/3 dashed, PRF 2023
+alpha=1/2 dotted).</p>
+<h2 id="usage">Usage</h2>
+<div class="code-block-container"><pre><code>python3 plotJetMetricsTheory.py \
+    --series 0.029 12 simulationCases/1007/log \
+    --series 0.029 13 simulationCases/1006/log \
+    --series 0.03  12 simulationCases/1012/log \
+    --facet  0.029 facets_oh029_inception.txt \
+    --facet  0.03  facets_oh030_inception.txt \
+    --out figures/jet_metrics</code></pre></div>
+<p>Each –series is (Oh, grid, log-path). A cone fit needs the inception
+facet cloud per Oh: pass –facet OH FILE (a “z r” dump from
+postProcess/getFacet), or let the script run getFacet itself against a
+case directory’s intermediate/ snapshots (requires a case dir, not a
+bare log, and a local getFacet binary).</p>
+<p><span class="citation">@author</span> Vatsal
+Sanjay (vatsal.sanjay@comphy-lab.org) / CoMPhy Lab</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> os</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> re</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> math</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> argparse</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> subprocess <span class="im">as</span> sp</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> collections <span class="im">import</span> defaultdict</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> matplotlib</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>matplotlib.use(<span class="st">"Agg"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> matplotlib.ticker <span class="im">import</span> FixedLocator, FuncFormatter</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> matplotlib.lines <span class="im">import</span> Line2D</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>matplotlib.rcParams[<span class="st">"font.family"</span>] <span class="op">=</span> <span class="st">"serif"</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>matplotlib.rcParams[<span class="st">"font.serif"</span>] <span class="op">=</span> [<span class="st">"Computer Modern Roman"</span>]</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>matplotlib.rcParams[<span class="st">"text.usetex"</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>matplotlib.rcParams[<span class="st">"text.latex.preamble"</span>] <span class="op">=</span> <span class="vs">r"</span><span class="er">\</span><span class="vs">usepackage{amsmath}"</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>SCRIPT_DIR <span class="op">=</span> os.path.dirname(os.path.abspath(<span class="va">__file__</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>GETFACET <span class="op">=</span> os.path.join(SCRIPT_DIR, <span class="st">"getFacet"</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ALPHA_IC <span class="op">=</span> <span class="fl">2.0</span> <span class="op">/</span> <span class="fl">3.0</span>                     <span class="co"># inertio-capillary balance</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>ALPHA_PRF <span class="op">=</span> <span class="fl">0.5</span>                          <span class="co"># Gordillo &amp; Rodriguez-Rodriguez, PRF 2023</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                         <span class="co"># (La&gt;2500 constant-far-field-flux branch)</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Okabe-Ito colourblind-safe, keyed by Oh in sorted order.</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>OH_COLOURS <span class="op">=</span> [<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#CC79A7"</span>, <span class="st">"#E69F00"</span>, <span class="st">"#56B4E9"</span>]</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># marker per grid level</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>GRID_MARKERS <span class="op">=</span> {<span class="dv">12</span>: <span class="st">"o"</span>, <span class="dv">13</span>: <span class="st">"s"</span>, <span class="dv">14</span>: <span class="st">"^"</span>, <span class="dv">15</span>: <span class="st">"D"</span>, <span class="dv">11</span>: <span class="st">"v"</span>, <span class="dv">16</span>: <span class="st">"P"</span>}</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================== Legendre / cone-fit math ====================</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Identical to postProcess/conefit.py (validated against the Taylor-cone anchor</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># beta=49.3 -&gt; nu=0.5). Duplicated so this script has no import-path dependency.</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> _linfit(xs, ys):</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    n <span class="op">=</span> <span class="bu">len</span>(xs)</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    sx, sy <span class="op">=</span> <span class="bu">sum</span>(xs), <span class="bu">sum</span>(ys)</span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    sxx <span class="op">=</span> <span class="bu">sum</span>(x <span class="op">*</span> x <span class="cf">for</span> x <span class="kw">in</span> xs)</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    sxy <span class="op">=</span> <span class="bu">sum</span>(x <span class="op">*</span> y <span class="cf">for</span> x, y <span class="kw">in</span> <span class="bu">zip</span>(xs, ys))</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    m <span class="op">=</span> (n <span class="op">*</span> sxy <span class="op">-</span> sx <span class="op">*</span> sy) <span class="op">/</span> (n <span class="op">*</span> sxx <span class="op">-</span> sx <span class="op">*</span> sx)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    c <span class="op">=</span> (sy <span class="op">-</span> m <span class="op">*</span> sx) <span class="op">/</span> n</span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    yb <span class="op">=</span> sy <span class="op">/</span> n</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ss_tot <span class="op">=</span> <span class="bu">sum</span>((y <span class="op">-</span> yb) <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> y <span class="kw">in</span> ys)</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ss_res <span class="op">=</span> <span class="bu">sum</span>((y <span class="op">-</span> (m <span class="op">*</span> x <span class="op">+</span> c)) <span class="op">**</span> <span class="dv">2</span> <span class="cf">for</span> x, y <span class="kw">in</span> <span class="bu">zip</span>(xs, ys))</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    r2 <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> ss_res <span class="op">/</span> ss_tot <span class="cf">if</span> ss_tot <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> m, c, r2</span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> _P_nu(nu, x):</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    z <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">-</span> x) <span class="op">/</span> <span class="fl">2.0</span></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    a, b, c <span class="op">=</span> <span class="op">-</span>nu, nu <span class="op">+</span> <span class="fl">1.0</span>, <span class="fl">1.0</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    term <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    s <span class="op">=</span> <span class="fl">1.0</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">2000</span>):</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        term <span class="op">*=</span> (a <span class="op">+</span> n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> (b <span class="op">+</span> n <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> ((c <span class="op">+</span> n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> n) <span class="op">*</span> z</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        s <span class="op">+=</span> term</span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="bu">abs</span>(term) <span class="op">&lt;</span> <span class="fl">1e-15</span> <span class="op">*</span> <span class="bu">max</span>(<span class="fl">1.0</span>, <span class="bu">abs</span>(s)):</span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">break</span></span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> s</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> _solve_nu(beta_deg):</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    x <span class="op">=</span> <span class="op">-</span>math.cos(math.radians(beta_deg))</span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    step <span class="op">=</span> <span class="fl">0.005</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    nu <span class="op">=</span> step</span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprev <span class="op">=</span> _P_nu(nu, x)</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    lo <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">while</span> nu <span class="op">&lt;</span> <span class="fl">2.0</span>:</span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        nu2 <span class="op">=</span> nu <span class="op">+</span> step</span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        f2 <span class="op">=</span> _P_nu(nu2, x)</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> fprev <span class="op">*</span> f2 <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            lo, hi, flo <span class="op">=</span> nu, nu2, fprev</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">break</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        nu, fprev <span class="op">=</span> nu2, f2</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> lo <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>):</span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        mid <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (lo <span class="op">+</span> hi)</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fm <span class="op">=</span> _P_nu(mid, x)</span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> flo <span class="op">*</span> fm <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            hi <span class="op">=</span> mid</span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span>:</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            lo, flo <span class="op">=</span> mid, fm</span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="fl">0.5</span> <span class="op">*</span> (lo <span class="op">+</span> hi)</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================== log / facet parsing ==========================</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> parse_log(path):</span></code></pre></div></div>
+<p>Parse a drill-solver <code>log</code> into (rows, oh,
+maxlevel_hdr).</p>
+<p>rows: (N,6) float array [t, r_base, q_jet, q_l, maxlevel, z_base],
+time- ordered, sentinels dropped, and restart-overlap duplicates removed
+(a mid-run restart re-writes rows for an already-present t range; keep
+the last row seen per t).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    oh <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ml_hdr <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    keyed <span class="op">=</span> {}</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">with</span> <span class="bu">open</span>(path) <span class="im">as</span> fh:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> ln <span class="kw">in</span> fh:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> oh <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                m <span class="op">=</span> re.search(<span class="vs">r"Oh</span><span class="dv">\s</span><span class="op">+</span><span class="kw">(</span><span class="pp">[0-9.eE+-]</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, ln)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> m:</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    oh <span class="op">=</span> <span class="bu">float</span>(m.group(<span class="dv">1</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                m2 <span class="op">=</span> re.search(<span class="vs">r"MAXlevel</span><span class="dv">\s</span><span class="op">+</span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, ln)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> m2:</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    ml_hdr <span class="op">=</span> <span class="bu">int</span>(m2.group(<span class="dv">1</span>))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            p <span class="op">=</span> ln.split()</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> <span class="kw">not</span> p:</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">try</span>:</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="bu">int</span>(p[<span class="dv">0</span>])</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> <span class="bu">len</span>(p) <span class="op">&lt;</span> <span class="dv">11</span>:</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">try</span>:</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                t, ml <span class="op">=</span> <span class="bu">float</span>(p[<span class="dv">2</span>]), <span class="bu">int</span>(p[<span class="dv">4</span>])</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                r_base, z_base <span class="op">=</span> <span class="bu">float</span>(p[<span class="dv">7</span>]), <span class="bu">float</span>(p[<span class="dv">8</span>])</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                q_jet, q_l <span class="op">=</span> <span class="bu">float</span>(p[<span class="dv">9</span>]), <span class="bu">float</span>(p[<span class="dv">10</span>])</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> r_base <span class="op">&lt;=</span> <span class="op">-</span><span class="dv">900</span> <span class="kw">or</span> z_base <span class="op">&lt;=</span> <span class="op">-</span><span class="dv">900</span>:</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            keyed[<span class="bu">round</span>(t, <span class="dv">8</span>)] <span class="op">=</span> (t, r_base, q_jet, q_l, ml, z_base)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> keyed:</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"plotJetMetricsTheory: no numeric rows parsed from </span><span class="sc">%s</span><span class="st">"</span> <span class="op">%</span> path)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rows <span class="op">=</span> np.array(<span class="bu">sorted</span>(keyed.values(), key<span class="op">=</span><span class="kw">lambda</span> r: r[<span class="dv">0</span>]))</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> rows, oh, ml_hdr</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> reconnection_time(rows, pin_r<span class="op">=</span><span class="fl">0.005</span>, t_min<span class="op">=</span><span class="fl">0.40</span>):</span></code></pre></div></div>
+<p>Last t &gt; t_min with the base still pinned on-axis — end of the
+singular focusing approach; the jet exists only beyond this point.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    t, r_base <span class="op">=</span> rows[:, <span class="dv">0</span>], rows[:, <span class="dv">1</span>]</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    mask <span class="op">=</span> (t <span class="op">&gt;</span> t_min) <span class="op">&amp;</span> (r_base <span class="op">&lt;</span> pin_r)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> mask.<span class="bu">any</span>():</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="bu">float</span>(t[mask].<span class="bu">max</span>())</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> jet_phase(rows, incept_t, rmin<span class="op">=</span><span class="fl">0.04</span>):</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    t, r_base, q_jet, q_l <span class="op">=</span> rows[:, <span class="dv">0</span>], rows[:, <span class="dv">1</span>], rows[:, <span class="dv">2</span>], rows[:, <span class="dv">3</span>]</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    m <span class="op">=</span> (t <span class="op">&gt;</span> incept_t) <span class="op">&amp;</span> (r_base <span class="op">&gt;</span> rmin) <span class="op">&amp;</span> (q_jet <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">&amp;</span> (q_l <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> r_base[m], q_jet[m], q_l[m]</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> facet_points_from_file(path):</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    pts <span class="op">=</span> []</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">with</span> <span class="bu">open</span>(path) <span class="im">as</span> fh:</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> ln <span class="kw">in</span> fh:</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            s <span class="op">=</span> ln.split()</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">try</span>:</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    z, r <span class="op">=</span> <span class="bu">float</span>(s[<span class="dv">0</span>]), <span class="bu">float</span>(s[<span class="dv">1</span>])</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">if</span> r <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        pts.append((z, r))</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">pass</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> pts</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> facet_points_from_case(case_dir, snap_t):</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="im">import</span> glob</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    snaps <span class="op">=</span> glob.glob(os.path.join(case_dir, <span class="st">"intermediate"</span>, <span class="st">"snapshot-*"</span>))</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> snaps <span class="kw">or</span> <span class="kw">not</span> os.path.exists(GETFACET):</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rel <span class="op">=</span> os.path.relpath(</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">min</span>(snaps, key<span class="op">=</span><span class="kw">lambda</span> f: <span class="bu">abs</span>(<span class="bu">float</span>(f.rsplit(<span class="st">"snapshot-"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]) <span class="op">-</span> snap_t)),</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        case_dir)</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    out, _ <span class="op">=</span> sp.Popen([GETFACET, rel], cwd<span class="op">=</span>case_dir,</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                       stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE).communicate()</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    pts <span class="op">=</span> []</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> ln <span class="kw">in</span> out.decode(errors<span class="op">=</span><span class="st">"ignore"</span>).split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>):</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        s <span class="op">=</span> ln.split()</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="bu">len</span>(s) <span class="op">==</span> <span class="dv">2</span>:</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">try</span>:</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                z, r <span class="op">=</span> <span class="bu">float</span>(s[<span class="dv">0</span>]), <span class="bu">float</span>(s[<span class="dv">1</span>])</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> r <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    pts.append((z, r))</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">except</span> <span class="pp">ValueError</span>:</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">pass</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> pts</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> cone_fit(pts, zlo, zhi, rlo, rhi):</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    wall <span class="op">=</span> [(z, r) <span class="cf">for</span> (z, r) <span class="kw">in</span> pts <span class="cf">if</span> zlo <span class="op">&lt;=</span> z <span class="op">&lt;=</span> zhi <span class="kw">and</span> rlo <span class="op">&lt;=</span> r <span class="op">&lt;=</span> rhi]</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="bu">len</span>(wall) <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    m, c, r2 <span class="op">=</span> _linfit([z <span class="cf">for</span> z, r <span class="kw">in</span> wall], [r <span class="cf">for</span> z, r <span class="kw">in</span> wall])</span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    beta <span class="op">=</span> math.degrees(math.atan(m))</span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    nu <span class="op">=</span> _solve_nu(beta)</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> nu <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="bu">dict</span>(beta<span class="op">=</span>beta, nu<span class="op">=</span>nu, alpha<span class="op">=</span><span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">2.0</span> <span class="op">-</span> nu), r2<span class="op">=</span>r2, n<span class="op">=</span><span class="bu">len</span>(wall))</span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ============================== fitting / plotting helpers ===================</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> powerfit_prefactor(r, q, slope, rlo, rhi):</span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    m <span class="op">=</span> (r <span class="op">&gt;=</span> rlo) <span class="op">&amp;</span> (r <span class="op">&lt;=</span> rhi) <span class="op">&amp;</span> (q <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> m.<span class="bu">sum</span>() <span class="op">&lt;</span> <span class="dv">2</span>:</span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span>, <span class="dv">0</span></span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> math.exp(np.mean(np.log(q[m]) <span class="op">-</span> slope <span class="op">*</span> np.log(r[m]))), <span class="bu">int</span>(m.<span class="bu">sum</span>())</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> thin_logspace(r, q, n<span class="op">=</span><span class="dv">250</span>):</span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    idx <span class="op">=</span> np.argsort(r)</span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    r, q <span class="op">=</span> r[idx], q[idx]</span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="bu">len</span>(r) <span class="op">&lt;=</span> n:</span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> r, q</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    targets <span class="op">=</span> np.logspace(np.log10(r.<span class="bu">min</span>()), np.log10(r.<span class="bu">max</span>()), n)</span>
+<span id="cb6-79"><a href="#cb6-79" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    keep <span class="op">=</span> np.unique(np.searchsorted(r, targets).clip(<span class="dv">0</span>, <span class="bu">len</span>(r) <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb6-80"><a href="#cb6-80" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> r[keep], q[keep]</span>
+<span id="cb6-81"><a href="#cb6-81" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-82"><a href="#cb6-82" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-83"><a href="#cb6-83" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> nice_ticks(vmin, vmax):</span>
+<span id="cb6-84"><a href="#cb6-84" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    cand <span class="op">=</span> [<span class="fl">1e-3</span>, <span class="fl">2e-3</span>, <span class="fl">3e-3</span>, <span class="fl">5e-3</span>, <span class="fl">1e-2</span>, <span class="fl">2e-2</span>, <span class="fl">3e-2</span>, <span class="fl">5e-2</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.5</span>,</span>
+<span id="cb6-85"><a href="#cb6-85" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">500</span>, <span class="dv">1000</span>]</span>
+<span id="cb6-86"><a href="#cb6-86" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ticks <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> cand <span class="cf">if</span> vmin <span class="op">*</span> <span class="fl">0.9</span> <span class="op">&lt;=</span> c <span class="op">&lt;=</span> vmax <span class="op">*</span> <span class="fl">1.1</span>]</span>
+<span id="cb6-87"><a href="#cb6-87" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="bu">len</span>(ticks) <span class="op">&lt;</span> <span class="dv">3</span>:</span>
+<span id="cb6-88"><a href="#cb6-88" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ticks <span class="op">=</span> <span class="bu">list</span>(np.geomspace(vmin, vmax, <span class="dv">4</span>))</span>
+<span id="cb6-89"><a href="#cb6-89" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> ticks</span>
+<span id="cb6-90"><a href="#cb6-90" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-91"><a href="#cb6-91" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-92"><a href="#cb6-92" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> style_log_axis(ax, xlim, ylim):</span>
+<span id="cb6-93"><a href="#cb6-93" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.set_xscale(<span class="st">"log"</span>)</span>
+<span id="cb6-94"><a href="#cb6-94" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.set_yscale(<span class="st">"log"</span>)</span>
+<span id="cb6-95"><a href="#cb6-95" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.set_xlim(<span class="op">*</span>xlim)</span>
+<span id="cb6-96"><a href="#cb6-96" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.set_ylim(<span class="op">*</span>ylim)</span>
+<span id="cb6-97"><a href="#cb6-97" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fmt <span class="op">=</span> FuncFormatter(<span class="kw">lambda</span> v, _: <span class="ss">f"</span><span class="sc">{</span>v<span class="sc">:g}</span><span class="ss">"</span>)</span>
+<span id="cb6-98"><a href="#cb6-98" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.xaxis.set_major_locator(FixedLocator(nice_ticks(<span class="op">*</span>xlim)))</span>
+<span id="cb6-99"><a href="#cb6-99" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.yaxis.set_major_locator(FixedLocator(nice_ticks(<span class="op">*</span>ylim)))</span>
+<span id="cb6-100"><a href="#cb6-100" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.xaxis.set_minor_locator(FixedLocator([]))</span>
+<span id="cb6-101"><a href="#cb6-101" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.yaxis.set_minor_locator(FixedLocator([]))</span>
+<span id="cb6-102"><a href="#cb6-102" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.xaxis.set_major_formatter(fmt)</span>
+<span id="cb6-103"><a href="#cb6-103" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.yaxis.set_major_formatter(fmt)</span>
+<span id="cb6-104"><a href="#cb6-104" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.tick_params(which<span class="op">=</span><span class="st">"major"</span>, direction<span class="op">=</span><span class="st">"out"</span>, width<span class="op">=</span><span class="fl">1.7</span>, length<span class="op">=</span><span class="dv">8</span>, labelsize<span class="op">=</span><span class="dv">15</span>, pad<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb6-105"><a href="#cb6-105" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax.tick_params(which<span class="op">=</span><span class="st">"minor"</span>, length<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-106"><a href="#cb6-106" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> s <span class="kw">in</span> ax.spines.values():</span>
+<span id="cb6-107"><a href="#cb6-107" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        s.set_linewidth(<span class="fl">1.7</span>)</span>
+<span id="cb6-108"><a href="#cb6-108" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-109"><a href="#cb6-109" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-110"><a href="#cb6-110" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># ==================================== main ====================================</span></span>
+<span id="cb6-111"><a href="#cb6-111" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-112"><a href="#cb6-112" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> main():</span>
+<span id="cb6-113"><a href="#cb6-113" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap <span class="op">=</span> argparse.ArgumentParser(description<span class="op">=</span>__doc__,</span>
+<span id="cb6-114"><a href="#cb6-114" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                  formatter_class<span class="op">=</span>argparse.RawDescriptionHelpFormatter)</span>
+<span id="cb6-115"><a href="#cb6-115" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--series"</span>, nargs<span class="op">=</span><span class="dv">3</span>, action<span class="op">=</span><span class="st">"append"</span>, required<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb6-116"><a href="#cb6-116" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     metavar<span class="op">=</span>(<span class="st">"OH"</span>, <span class="st">"GRID"</span>, <span class="st">"LOG"</span>),</span>
+<span id="cb6-117"><a href="#cb6-117" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"One data series: Oh value, grid (MAXlevel), and log path "</span></span>
+<span id="cb6-118"><a href="#cb6-118" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"(or a case directory containing `log`). Repeatable."</span>)</span>
+<span id="cb6-119"><a href="#cb6-119" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--facet"</span>, nargs<span class="op">=</span><span class="dv">2</span>, action<span class="op">=</span><span class="st">"append"</span>, default<span class="op">=</span>[],</span>
+<span id="cb6-120"><a href="#cb6-120" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     metavar<span class="op">=</span>(<span class="st">"OH"</span>, <span class="st">"FILE"</span>),</span>
+<span id="cb6-121"><a href="#cb6-121" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"Inception facet 'z r' dump for the cone fit of a given Oh. "</span></span>
+<span id="cb6-122"><a href="#cb6-122" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"Repeatable (one per Oh). If omitted for an Oh, getFacet is "</span></span>
+<span id="cb6-123"><a href="#cb6-123" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"run against that Oh's first series case dir."</span>)</span>
+<span id="cb6-124"><a href="#cb6-124" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--incept-t"</span>, nargs<span class="op">=</span><span class="dv">2</span>, action<span class="op">=</span><span class="st">"append"</span>, default<span class="op">=</span>[],</span>
+<span id="cb6-125"><a href="#cb6-125" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     metavar<span class="op">=</span>(<span class="st">"OH"</span>, <span class="st">"T"</span>), dest<span class="op">=</span><span class="st">"incept_t"</span>,</span>
+<span id="cb6-126"><a href="#cb6-126" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"Override reconnection/inception time for an Oh (else "</span></span>
+<span id="cb6-127"><a href="#cb6-127" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"auto-detected per series: last t&gt;0.40 with r_base&lt;0.005)."</span>)</span>
+<span id="cb6-128"><a href="#cb6-128" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--fit-window"</span>, nargs<span class="op">=</span><span class="dv">2</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span>[<span class="fl">0.040</span>, <span class="fl">0.054</span>],</span>
+<span id="cb6-129"><a href="#cb6-129" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     dest<span class="op">=</span><span class="st">"fit_window"</span>,</span>
+<span id="cb6-130"><a href="#cb6-130" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"r_j window for the cone / inertio-capillary prefactor "</span></span>
+<span id="cb6-131"><a href="#cb6-131" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"fit — the near-inception (r_j-&gt;0) self-similar asymptote "</span></span>
+<span id="cb6-132"><a href="#cb6-132" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"where the data slope matches alpha(beta)."</span>)</span>
+<span id="cb6-133"><a href="#cb6-133" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--prf-window"</span>, nargs<span class="op">=</span><span class="dv">2</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span>[<span class="fl">0.11</span>, <span class="fl">0.19</span>],</span>
+<span id="cb6-134"><a href="#cb6-134" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     dest<span class="op">=</span><span class="st">"prf_window"</span>,</span>
+<span id="cb6-135"><a href="#cb6-135" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"r_j window for the PRF 2023 (alpha=1/2) prefactor fit — "</span></span>
+<span id="cb6-136"><a href="#cb6-136" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"the FINITE intermediate band where q_l=const / We_j~r_j^-1 "</span></span>
+<span id="cb6-137"><a href="#cb6-137" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"hold (the q_l plateau), away from inception."</span>)</span>
+<span id="cb6-138"><a href="#cb6-138" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--cone-window"</span>, nargs<span class="op">=</span><span class="dv">4</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
+<span id="cb6-139"><a href="#cb6-139" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     default<span class="op">=</span>[<span class="op">-</span><span class="fl">1.60</span>, <span class="op">-</span><span class="fl">0.40</span>, <span class="fl">0.10</span>, <span class="fl">1.00</span>], dest<span class="op">=</span><span class="st">"cone_window"</span>,</span>
+<span id="cb6-140"><a href="#cb6-140" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     metavar<span class="op">=</span>(<span class="st">"ZLO"</span>, <span class="st">"ZHI"</span>, <span class="st">"RLO"</span>, <span class="st">"RHI"</span>))</span>
+<span id="cb6-141"><a href="#cb6-141" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--bond"</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">1e-3</span>,</span>
+<span id="cb6-142"><a href="#cb6-142" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"Bond number for the legend label (0 -&gt; 'Bo = 0'). "</span></span>
+<span id="cb6-143"><a href="#cb6-143" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"The solver has no gravity term; Bo only selects the "</span></span>
+<span id="cb6-144"><a href="#cb6-144" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"initial-shape file, so this is purely a label."</span>)</span>
+<span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--rmin"</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">0.04</span>,</span>
+<span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"Lower r_j clip for the jet phase (default 0.04). The "</span></span>
+<span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"getBase probe resolves the jet base down to ~0.005; set "</span></span>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"--rmin small (e.g. 0.003) to plot the full r_j-&gt;0 range."</span>)</span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--grid-name"</span>, nargs<span class="op">=</span><span class="dv">2</span>, action<span class="op">=</span><span class="st">"append"</span>, default<span class="op">=</span>[],</span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     dest<span class="op">=</span><span class="st">"grid_name"</span>, metavar<span class="op">=</span>(<span class="st">"GRID"</span>, <span class="st">"LABEL"</span>),</span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                     <span class="bu">help</span><span class="op">=</span><span class="st">"Override the marker-legend label for a grid level "</span></span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"(repeatable), e.g. --grid-name 15 'L15 (5001)'. Lets two "</span></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"runs at the same MAXlevel be distinguished by giving one a "</span></span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          <span class="st">"pseudo-grid (16 -&gt; pentagon) and relabelling both."</span>)</span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ap.add_argument(<span class="st">"--out"</span>, required<span class="op">=</span><span class="va">True</span>, <span class="bu">help</span><span class="op">=</span><span class="st">"Output stem (.png and .pdf)."</span>)</span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    args <span class="op">=</span> ap.parse_args()</span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    grid_name_map <span class="op">=</span> {<span class="bu">int</span>(g): lbl <span class="cf">for</span> g, lbl <span class="kw">in</span> args.grid_name}</span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    facet_by_oh <span class="op">=</span> {<span class="bu">float</span>(o): f <span class="cf">for</span> o, f <span class="kw">in</span> args.facet}</span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    incept_by_oh <span class="op">=</span> {<span class="bu">float</span>(o): <span class="bu">float</span>(t) <span class="cf">for</span> o, t <span class="kw">in</span> args.incept_t}</span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fit_rlo, fit_rhi <span class="op">=</span> args.fit_window</span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    prf_rlo, prf_rhi <span class="op">=</span> args.prf_window</span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    zlo, zhi, rlo_c, rhi_c <span class="op">=</span> args.cone_window</span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># ---- load series ----</span></span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    series <span class="op">=</span> []</span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> oh_s, grid_s, log_s <span class="kw">in</span> args.series:</span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        oh <span class="op">=</span> <span class="bu">float</span>(oh_s)</span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        grid <span class="op">=</span> <span class="bu">int</span>(grid_s)</span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        case_dir <span class="op">=</span> log_s <span class="cf">if</span> os.path.isdir(log_s) <span class="cf">else</span> os.path.dirname(os.path.abspath(log_s))</span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        log_path <span class="op">=</span> log_s <span class="cf">if</span> os.path.isfile(log_s) <span class="cf">else</span> os.path.join(log_s, <span class="st">"log"</span>)</span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="kw">not</span> os.path.exists(log_path):</span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"plotJetMetricsTheory: no log for --series entry </span><span class="sc">%r</span><span class="st">"</span> <span class="op">%</span> log_s)</span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        rows, oh_hdr, _ <span class="op">=</span> parse_log(log_path)</span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        incept_t <span class="op">=</span> incept_by_oh.get(oh, reconnection_time(rows))</span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> incept_t <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"plotJetMetricsTheory: no reconnection time for </span><span class="sc">%s</span><span class="st"> — pass "</span></span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              <span class="st">"--incept-t </span><span class="sc">%g</span><span class="st"> &lt;t&gt;."</span> <span class="op">%</span> (log_s, oh))</span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        r_j, q_jet, q_l <span class="op">=</span> jet_phase(rows, incept_t, rmin<span class="op">=</span>args.rmin)</span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> r_j.size <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"plotJetMetricsTheory: only </span><span class="sc">%d</span><span class="st"> jet rows for </span><span class="sc">%s</span><span class="st"> (incept_t=</span><span class="sc">%.4f</span><span class="st">)."</span></span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                              <span class="op">%</span> (r_j.size, log_s, incept_t))</span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># Two estimators of the local Weber number We_j = v_j^2 r_j, using the</span></span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># two velocity-profile moments the solver logs:</span></span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">#   We_ql = q_l^2 / r_j       with v_j := q_l / r_j    (0th moment INT v dr)</span></span>
+<span id="cb6-186"><a href="#cb6-186" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">#   We_qj = q_jet^2 / r_j^3   with v_j := q_jet / r_j^2 (1st moment INT v r dr)</span></span>
+<span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># They estimate the SAME physical We_j and differ only by a</span></span>
+<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># velocity-profile-shape constant, so comparing them tests whether the</span></span>
+<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># profile is self-similar.</span></span>
+<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        We_ql <span class="op">=</span> q_l <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> r_j</span>
+<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        We_qj <span class="op">=</span> q_jet <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> r_j <span class="op">**</span> <span class="dv">3</span></span>
+<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        series.append(<span class="bu">dict</span>(oh<span class="op">=</span>oh, grid<span class="op">=</span>grid, case_dir<span class="op">=</span>case_dir, incept_t<span class="op">=</span>incept_t,</span>
+<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                           r_j<span class="op">=</span>r_j, q_j<span class="op">=</span>q_jet, q_l<span class="op">=</span>q_l, We_ql<span class="op">=</span>We_ql, We_qj<span class="op">=</span>We_qj))</span>
+<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ohs <span class="op">=</span> <span class="bu">sorted</span>({s[<span class="st">"oh"</span>] <span class="cf">for</span> s <span class="kw">in</span> series})</span>
+<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    oh_colour <span class="op">=</span> {oh: OH_COLOURS[i <span class="op">%</span> <span class="bu">len</span>(OH_COLOURS)] <span class="cf">for</span> i, oh <span class="kw">in</span> <span class="bu">enumerate</span>(ohs)}</span>
+<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># ---- cone fit + alpha per Oh ----</span></span>
+<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    alpha_by_oh <span class="op">=</span> {}</span>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> oh <span class="kw">in</span> ohs:</span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        oh_series <span class="op">=</span> [s <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh]</span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        pts <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> oh <span class="kw">in</span> facet_by_oh:</span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            pts <span class="op">=</span> facet_points_from_file(facet_by_oh[oh])</span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span>:</span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            pts <span class="op">=</span> facet_points_from_case(oh_series[<span class="dv">0</span>][<span class="st">"case_dir"</span>], oh_series[<span class="dv">0</span>][<span class="st">"incept_t"</span>])</span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        cone <span class="op">=</span> cone_fit(pts, zlo, zhi, rlo_c, rhi_c) <span class="cf">if</span> pts <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        alpha_by_oh[oh] <span class="op">=</span> cone</span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> cone:</span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="bu">print</span>(<span class="st">"Oh=</span><span class="sc">%.4g</span><span class="st">: cone fit beta=</span><span class="sc">%.2f</span><span class="st">deg nu=</span><span class="sc">%.4f</span><span class="st"> alpha=</span><span class="sc">%.4f</span><span class="st"> (R^2=</span><span class="sc">%.4f</span><span class="st">, n=</span><span class="sc">%d</span><span class="st">)"</span></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                  <span class="op">%</span> (oh, cone[<span class="st">"beta"</span>], cone[<span class="st">"nu"</span>], cone[<span class="st">"alpha"</span>], cone[<span class="st">"r2"</span>], cone[<span class="st">"n"</span>]))</span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span>:</span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="bu">print</span>(<span class="st">"Oh=</span><span class="sc">%.4g</span><span class="st">: CONE FIT FAILED (no facet data) — theory line skipped"</span> <span class="op">%</span> oh)</span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># ---- exponents. Both We_j estimators share the same We_j exponent. ------</span></span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">def</span> exps(alpha):</span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        e_we <span class="op">=</span> (<span class="dv">3</span> <span class="op">*</span> alpha <span class="op">-</span> <span class="dv">2</span>) <span class="op">/</span> alpha</span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> {<span class="st">"q_j"</span>: (<span class="dv">3</span> <span class="op">*</span> alpha <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> alpha,</span>
+<span id="cb6-219"><a href="#cb6-219" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="st">"q_l"</span>: (<span class="dv">2</span> <span class="op">*</span> alpha <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> alpha,</span>
+<span id="cb6-220"><a href="#cb6-220" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="st">"We_qj"</span>: e_we, <span class="st">"We_ql"</span>: e_we}</span>
+<span id="cb6-221"><a href="#cb6-221" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ic_exp <span class="op">=</span> exps(ALPHA_IC)   <span class="co"># q_j-&gt;1.5, q_l-&gt;0.5, We-&gt;0 (constant)</span></span>
+<span id="cb6-222"><a href="#cb6-222" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="st">"inertio-capillary (alpha=2/3): q_j~r^</span><span class="sc">%.3f</span><span class="st">  q_l~r^</span><span class="sc">%.3f</span><span class="st">  We_j~r^</span><span class="sc">%.3f</span><span class="st"> (constant)"</span></span>
+<span id="cb6-223"><a href="#cb6-223" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>          <span class="op">%</span> (ic_exp[<span class="st">"q_j"</span>], ic_exp[<span class="st">"q_l"</span>], ic_exp[<span class="st">"We_ql"</span>]))</span>
+<span id="cb6-224"><a href="#cb6-224" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    prf_exp <span class="op">=</span> exps(ALPHA_PRF)  <span class="co"># q_j-&gt;1, q_l-&gt;0 (const), We-&gt;-1</span></span>
+<span id="cb6-225"><a href="#cb6-225" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="st">"PRF 2023 (alpha=1/2):          q_j~r^</span><span class="sc">%.3f</span><span class="st">  q_l~r^</span><span class="sc">%.3f</span><span class="st"> (const)  We_j~r^</span><span class="sc">%.3f</span><span class="st">"</span></span>
+<span id="cb6-226"><a href="#cb6-226" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>          <span class="op">%</span> (prf_exp[<span class="st">"q_j"</span>], prf_exp[<span class="st">"q_l"</span>], prf_exp[<span class="st">"We_ql"</span>]))</span>
+<span id="cb6-227"><a href="#cb6-227" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-228"><a href="#cb6-228" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># ============================ figure =====================================</span></span>
+<span id="cb6-229"><a href="#cb6-229" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># 2x2. Row 1: q_j (INT v_z r dr) and its We_j = q_j^2/r_j^3.</span></span>
+<span id="cb6-230"><a href="#cb6-230" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">#      Row 2: q_l (INT v_z dr)   and its We_j = q_l^2/r_j.</span></span>
+<span id="cb6-231"><a href="#cb6-231" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># The two We_j columns estimate the SAME physical We_j = v_j^2 r_j from two</span></span>
+<span id="cb6-232"><a href="#cb6-232" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># velocity-profile moments; agreement up to a constant confirms a</span></span>
+<span id="cb6-233"><a href="#cb6-233" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># self-similar jet profile.</span></span>
+<span id="cb6-234"><a href="#cb6-234" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">13.8</span>, <span class="fl">11.4</span>))</span>
+<span id="cb6-235"><a href="#cb6-235" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    panels <span class="op">=</span> [</span>
+<span id="cb6-236"><a href="#cb6-236" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        (axes[<span class="dv">0</span>][<span class="dv">0</span>], <span class="st">"q_j"</span>,  <span class="vs">r"</span><span class="dv">$</span><span class="vs">q_j = </span><span class="er">\</span><span class="vs">int v_z</span><span class="ch">\,</span><span class="vs"> r</span><span class="ch">\,</span><span class="vs"> </span><span class="dv">\m</span><span class="vs">athrm{d}r</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"(a)"</span>, <span class="va">False</span>),</span>
+<span id="cb6-237"><a href="#cb6-237" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        (axes[<span class="dv">0</span>][<span class="dv">1</span>], <span class="st">"We_qj"</span>, <span class="vs">r"</span><span class="dv">$</span><span class="vs">We_j = q_j</span><span class="dv">^</span><span class="vs">2 / r_j</span><span class="dv">^</span><span class="vs">3</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"(b)"</span>, <span class="va">True</span>),</span>
+<span id="cb6-238"><a href="#cb6-238" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        (axes[<span class="dv">1</span>][<span class="dv">0</span>], <span class="st">"q_l"</span>,  <span class="vs">r"</span><span class="dv">$</span><span class="vs">q_</span><span class="er">\</span><span class="vs">ell = </span><span class="er">\</span><span class="vs">int v_z</span><span class="ch">\,</span><span class="vs"> </span><span class="dv">\m</span><span class="vs">athrm{d}r</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"(c)"</span>, <span class="va">False</span>),</span>
+<span id="cb6-239"><a href="#cb6-239" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        (axes[<span class="dv">1</span>][<span class="dv">1</span>], <span class="st">"We_ql"</span>, <span class="vs">r"</span><span class="dv">$</span><span class="vs">We_j = q_</span><span class="er">\</span><span class="vs">ell</span><span class="dv">^</span><span class="vs">2 / r_j</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"(d)"</span>, <span class="va">True</span>),</span>
+<span id="cb6-240"><a href="#cb6-240" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ]</span>
+<span id="cb6-241"><a href="#cb6-241" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-242"><a href="#cb6-242" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> ax, key, ylabel, tag, is_we <span class="kw">in</span> panels:</span>
+<span id="cb6-243"><a href="#cb6-243" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> s <span class="kw">in</span> series:</span>
+<span id="cb6-244"><a href="#cb6-244" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            rt, qt <span class="op">=</span> thin_logspace(s[<span class="st">"r_j"</span>], s[key], n<span class="op">=</span><span class="dv">220</span>)</span>
+<span id="cb6-245"><a href="#cb6-245" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            ax.plot(rt, qt, GRID_MARKERS.get(s[<span class="st">"grid"</span>], <span class="st">"o"</span>), ms<span class="op">=</span><span class="fl">5.2</span>,</span>
+<span id="cb6-246"><a href="#cb6-246" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    mfc<span class="op">=</span>oh_colour[s[<span class="st">"oh"</span>]], mec<span class="op">=</span><span class="st">"k"</span>, mew<span class="op">=</span><span class="fl">0.3</span>, lw<span class="op">=</span><span class="dv">0</span>, zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb6-247"><a href="#cb6-247" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-248"><a href="#cb6-248" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># Each theory line is drawn ONLY over the r_j band where its scaling</span></span>
+<span id="cb6-249"><a href="#cb6-249" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># actually holds (established from the running d ln q/d ln r_j slope of</span></span>
+<span id="cb6-250"><a href="#cb6-250" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># the pooled data), and its prefactor is least-squares fit over that</span></span>
+<span id="cb6-251"><a href="#cb6-251" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># same band. The cone self-similar solution is the r_j-&gt;0 asymptote near</span></span>
+<span id="cb6-252"><a href="#cb6-252" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># inception; the PRF 2023 scalings are a finite intermediate band.</span></span>
+<span id="cb6-253"><a href="#cb6-253" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># Drawn spans are extended well past each fit window so the SLOPE is</span></span>
+<span id="cb6-254"><a href="#cb6-254" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># legible (a scaling line needs length to read); the prefactor is still</span></span>
+<span id="cb6-255"><a href="#cb6-255" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># fit only within the window. The PRF line in particular must reach far</span></span>
+<span id="cb6-256"><a href="#cb6-256" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># enough on both sides of its crossing to separate from the data cloud</span></span>
+<span id="cb6-257"><a href="#cb6-257" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># and show the r_j^-1 (or const) slope.</span></span>
+<span id="cb6-258"><a href="#cb6-258" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        cone_draw <span class="op">=</span> (fit_rlo <span class="op">/</span> <span class="fl">1.4</span>, fit_rhi <span class="op">*</span> <span class="fl">3.5</span>)    <span class="co"># near-inception, extended</span></span>
+<span id="cb6-259"><a href="#cb6-259" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        prf_draw <span class="op">=</span> (prf_rlo <span class="op">/</span> <span class="fl">2.1</span>, prf_rhi <span class="op">*</span> <span class="fl">3.1</span>)     <span class="co"># finite PRF band, extended</span></span>
+<span id="cb6-260"><a href="#cb6-260" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-261"><a href="#cb6-261" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># cone-theory lines, per Oh (slope fixed by the fitted alpha; prefactor</span></span>
+<span id="cb6-262"><a href="#cb6-262" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># least-squares over the near-inception window [fit_rlo, fit_rhi])</span></span>
+<span id="cb6-263"><a href="#cb6-263" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> oh <span class="kw">in</span> ohs:</span>
+<span id="cb6-264"><a href="#cb6-264" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            cone <span class="op">=</span> alpha_by_oh[oh]</span>
+<span id="cb6-265"><a href="#cb6-265" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> cone <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-266"><a href="#cb6-266" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb6-267"><a href="#cb6-267" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            col <span class="op">=</span> oh_colour[oh]</span>
+<span id="cb6-268"><a href="#cb6-268" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            r_all <span class="op">=</span> np.concatenate([s[<span class="st">"r_j"</span>] <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh])</span>
+<span id="cb6-269"><a href="#cb6-269" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            q_all <span class="op">=</span> np.concatenate([s[key] <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh])</span>
+<span id="cb6-270"><a href="#cb6-270" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            rline <span class="op">=</span> np.geomspace(<span class="op">*</span>cone_draw, <span class="dv">40</span>)</span>
+<span id="cb6-271"><a href="#cb6-271" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            s_our <span class="op">=</span> exps(cone[<span class="st">"alpha"</span>])[key]</span>
+<span id="cb6-272"><a href="#cb6-272" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            K_our, _ <span class="op">=</span> powerfit_prefactor(r_all, q_all, s_our, fit_rlo, fit_rhi)</span>
+<span id="cb6-273"><a href="#cb6-273" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> K_our <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-274"><a href="#cb6-274" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                ax.plot(rline, K_our <span class="op">*</span> rline <span class="op">**</span> s_our, <span class="st">"-"</span>, color<span class="op">=</span>col, lw<span class="op">=</span><span class="fl">2.0</span>,</span>
+<span id="cb6-275"><a href="#cb6-275" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        alpha<span class="op">=</span><span class="fl">0.9</span>, zorder<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb6-276"><a href="#cb6-276" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-277"><a href="#cb6-277" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># PRF 2023 (Gordillo &amp; Rodriguez-Rodriguez, La&gt;2500 constant-far-field-</span></span>
+<span id="cb6-278"><a href="#cb6-278" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># flux branch) = the same formula with alpha=1/2: q_l = const (r_j^0),</span></span>
+<span id="cb6-279"><a href="#cb6-279" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># We_j ~ r_j^-1, q_j ~ r_j. Dotted, per Oh, prefactor fit over the FINITE</span></span>
+<span id="cb6-280"><a href="#cb6-280" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># PRF window [prf_rlo, prf_rhi] where those scalings hold (the q_l</span></span>
+<span id="cb6-281"><a href="#cb6-281" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># plateau / We_j ~ r_j^-1 crossing), NOT the r_j-&gt;0 cone window. The two</span></span>
+<span id="cb6-282"><a href="#cb6-282" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co"># Jose asked for are (c) [q_l = const] and (b),(d) [We_j ~ r_j^-1].</span></span>
+<span id="cb6-283"><a href="#cb6-283" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> oh <span class="kw">in</span> ohs:</span>
+<span id="cb6-284"><a href="#cb6-284" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> alpha_by_oh[oh] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-285"><a href="#cb6-285" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">continue</span></span>
+<span id="cb6-286"><a href="#cb6-286" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            col <span class="op">=</span> oh_colour[oh]</span>
+<span id="cb6-287"><a href="#cb6-287" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            r_all_oh <span class="op">=</span> np.concatenate([s[<span class="st">"r_j"</span>] <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh])</span>
+<span id="cb6-288"><a href="#cb6-288" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            q_all_oh <span class="op">=</span> np.concatenate([s[key] <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh])</span>
+<span id="cb6-289"><a href="#cb6-289" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            rline <span class="op">=</span> np.geomspace(<span class="op">*</span>prf_draw, <span class="dv">40</span>)</span>
+<span id="cb6-290"><a href="#cb6-290" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            K_prf, _ <span class="op">=</span> powerfit_prefactor(r_all_oh, q_all_oh, prf_exp[key],</span>
+<span id="cb6-291"><a href="#cb6-291" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                          prf_rlo, prf_rhi)</span>
+<span id="cb6-292"><a href="#cb6-292" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">if</span> K_prf <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-293"><a href="#cb6-293" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                ax.plot(rline, K_prf <span class="op">*</span> rline <span class="op">**</span> prf_exp[key], ls<span class="op">=</span>(<span class="dv">0</span>, (<span class="dv">1</span>, <span class="fl">1.1</span>)),</span>
+<span id="cb6-294"><a href="#cb6-294" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                        color<span class="op">=</span>col, lw<span class="op">=</span><span class="fl">2.8</span>, alpha<span class="op">=</span><span class="fl">0.95</span>, zorder<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb6-295"><a href="#cb6-295" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-296"><a href="#cb6-296" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        r_all <span class="op">=</span> np.concatenate([s[<span class="st">"r_j"</span>] <span class="cf">for</span> s <span class="kw">in</span> series])</span>
+<span id="cb6-297"><a href="#cb6-297" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        q_all <span class="op">=</span> np.concatenate([s[key] <span class="cf">for</span> s <span class="kw">in</span> series])</span>
+<span id="cb6-298"><a href="#cb6-298" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-299"><a href="#cb6-299" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> is_we:</span>
+<span id="cb6-300"><a href="#cb6-300" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># inertio-capillary: We_j = O(1), i.e. r_j-independent AND order</span></span>
+<span id="cb6-301"><a href="#cb6-301" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># unity (NOT fit to the data). Drawn as a single horizontal line at</span></span>
+<span id="cb6-302"><a href="#cb6-302" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># We_j = 1 — the physical claim the data is meant to refute.</span></span>
+<span id="cb6-303"><a href="#cb6-303" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            ax.axhline(<span class="fl">1.0</span>, ls<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"0.35"</span>, lw<span class="op">=</span><span class="fl">2.0</span>, zorder<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb6-304"><a href="#cb6-304" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            ylo <span class="op">=</span> <span class="bu">min</span>(q_all.<span class="bu">min</span>() <span class="op">*</span> <span class="fl">0.7</span>, <span class="fl">0.6</span>)</span>
+<span id="cb6-305"><a href="#cb6-305" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            yhi <span class="op">=</span> q_all.<span class="bu">max</span>() <span class="op">*</span> <span class="fl">1.5</span></span>
+<span id="cb6-306"><a href="#cb6-306" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span>:</span>
+<span id="cb6-307"><a href="#cb6-307" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># q_j inertio-capillary: still a power law (alpha=2/3 -&gt; r^1.5),</span></span>
+<span id="cb6-308"><a href="#cb6-308" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># a near-inception competitor to the cone, so fit + drawn over the</span></span>
+<span id="cb6-309"><a href="#cb6-309" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="co"># same near-inception window, per Oh.</span></span>
+<span id="cb6-310"><a href="#cb6-310" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">for</span> oh <span class="kw">in</span> ohs:</span>
+<span id="cb6-311"><a href="#cb6-311" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> alpha_by_oh[oh] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb6-312"><a href="#cb6-312" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    <span class="cf">continue</span></span>
+<span id="cb6-313"><a href="#cb6-313" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                col <span class="op">=</span> oh_colour[oh]</span>
+<span id="cb6-314"><a href="#cb6-314" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                r_all_oh <span class="op">=</span> np.concatenate([s[<span class="st">"r_j"</span>] <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh])</span>
+<span id="cb6-315"><a href="#cb6-315" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                q_all_oh <span class="op">=</span> np.concatenate([s[key] <span class="cf">for</span> s <span class="kw">in</span> series <span class="cf">if</span> s[<span class="st">"oh"</span>] <span class="op">==</span> oh])</span>
+<span id="cb6-316"><a href="#cb6-316" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                rline <span class="op">=</span> np.geomspace(<span class="op">*</span>cone_draw, <span class="dv">40</span>)</span>
+<span id="cb6-317"><a href="#cb6-317" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                K_ic, _ <span class="op">=</span> powerfit_prefactor(r_all_oh, q_all_oh, ic_exp[key], fit_rlo, fit_rhi)</span>
+<span id="cb6-318"><a href="#cb6-318" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="cf">if</span> K_ic <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-319"><a href="#cb6-319" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    ax.plot(rline, K_ic <span class="op">*</span> rline <span class="op">**</span> ic_exp[key], <span class="st">"--"</span>, color<span class="op">=</span>col,</span>
+<span id="cb6-320"><a href="#cb6-320" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                            lw<span class="op">=</span><span class="fl">2.0</span>, alpha<span class="op">=</span><span class="fl">0.9</span>, zorder<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb6-321"><a href="#cb6-321" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            ylo <span class="op">=</span> q_all.<span class="bu">min</span>() <span class="op">*</span> <span class="fl">0.7</span></span>
+<span id="cb6-322"><a href="#cb6-322" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            yhi <span class="op">=</span> q_all.<span class="bu">max</span>() <span class="op">*</span> <span class="fl">1.4</span></span>
+<span id="cb6-323"><a href="#cb6-323" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-324"><a href="#cb6-324" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        style_log_axis(ax, (r_all.<span class="bu">min</span>() <span class="op">*</span> <span class="fl">0.85</span>, r_all.<span class="bu">max</span>() <span class="op">*</span> <span class="fl">1.2</span>), (ylo, yhi))</span>
+<span id="cb6-325"><a href="#cb6-325" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ax.set_xlabel(<span class="vs">r"</span><span class="dv">$</span><span class="vs">r_j</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">19</span>, labelpad<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb6-326"><a href="#cb6-326" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ax.set_ylabel(ylabel, fontsize<span class="op">=</span><span class="dv">18</span>, labelpad<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb6-327"><a href="#cb6-327" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ax.set_title(tag, loc<span class="op">=</span><span class="st">"left"</span>, fontsize<span class="op">=</span><span class="dv">17</span>, pad<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb6-328"><a href="#cb6-328" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-329"><a href="#cb6-329" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax_a, ax_b <span class="op">=</span> axes[<span class="dv">0</span>][<span class="dv">0</span>], axes[<span class="dv">0</span>][<span class="dv">1</span>]</span>
+<span id="cb6-330"><a href="#cb6-330" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax_c, ax_d <span class="op">=</span> axes[<span class="dv">1</span>][<span class="dv">0</span>], axes[<span class="dv">1</span>][<span class="dv">1</span>]</span>
+<span id="cb6-331"><a href="#cb6-331" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    a_ref <span class="op">=</span> <span class="bu">next</span>((alpha_by_oh[o][<span class="st">"alpha"</span>] <span class="cf">for</span> o <span class="kw">in</span> ohs <span class="cf">if</span> alpha_by_oh[o]), <span class="va">None</span>)</span>
+<span id="cb6-332"><a href="#cb6-332" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-333"><a href="#cb6-333" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># ---- legends -----------------------------------------------------------</span></span>
+<span id="cb6-334"><a href="#cb6-334" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># (a): Oh colours + grid markers + Bo (Bo is a legend entry so the</span></span>
+<span id="cb6-335"><a href="#cb6-335" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># forthcoming Bo=0 runs can be distinguished from Bo=1e-3).</span></span>
+<span id="cb6-336"><a href="#cb6-336" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">def</span> oh_label(oh):</span>
+<span id="cb6-337"><a href="#cb6-337" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        cone <span class="op">=</span> alpha_by_oh[oh]</span>
+<span id="cb6-338"><a href="#cb6-338" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> cone <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb6-339"><a href="#cb6-339" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="vs">r"</span><span class="dv">$</span><span class="vs">Oh = %</span><span class="dv">.</span><span class="vs">4g,</span><span class="ch">\ </span><span class="dv">\b</span><span class="vs">eta = %</span><span class="dv">.</span><span class="vs">1f</span><span class="dv">^</span><span class="er">\</span><span class="vs">circ</span><span class="dv">$</span><span class="vs">"</span> <span class="op">%</span> (oh, cone[<span class="st">"beta"</span>])</span>
+<span id="cb6-340"><a href="#cb6-340" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="vs">r"</span><span class="dv">$</span><span class="vs">Oh = %</span><span class="dv">.</span><span class="vs">4g</span><span class="dv">$</span><span class="vs">"</span> <span class="op">%</span> oh</span>
+<span id="cb6-341"><a href="#cb6-341" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    oh_handles <span class="op">=</span> [Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], marker<span class="op">=</span><span class="st">"o"</span>, ls<span class="op">=</span><span class="st">""</span>, mfc<span class="op">=</span>oh_colour[oh], mec<span class="op">=</span><span class="st">"k"</span>,</span>
+<span id="cb6-342"><a href="#cb6-342" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                          mew<span class="op">=</span><span class="fl">0.3</span>, ms<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span>oh_label(oh)) <span class="cf">for</span> oh <span class="kw">in</span> ohs]</span>
+<span id="cb6-343"><a href="#cb6-343" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    grids <span class="op">=</span> <span class="bu">sorted</span>({s[<span class="st">"grid"</span>] <span class="cf">for</span> s <span class="kw">in</span> series})</span>
+<span id="cb6-344"><a href="#cb6-344" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    grid_handles <span class="op">=</span> [Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], marker<span class="op">=</span>GRID_MARKERS.get(g, <span class="st">"o"</span>), ls<span class="op">=</span><span class="st">""</span>, mfc<span class="op">=</span><span class="st">"0.6"</span>,</span>
+<span id="cb6-345"><a href="#cb6-345" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                           mec<span class="op">=</span><span class="st">"k"</span>, mew<span class="op">=</span><span class="fl">0.3</span>, ms<span class="op">=</span><span class="dv">8</span>,</span>
+<span id="cb6-346"><a href="#cb6-346" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                           label<span class="op">=</span>grid_name_map.get(g, <span class="vs">r"L%d"</span> <span class="op">%</span> g)) <span class="cf">for</span> g <span class="kw">in</span> grids]</span>
+<span id="cb6-347"><a href="#cb6-347" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">def</span> bo_label_txt(b):</span>
+<span id="cb6-348"><a href="#cb6-348" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> b <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb6-349"><a href="#cb6-349" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="vs">r"</span><span class="dv">$</span><span class="vs">Bo = 0</span><span class="dv">$</span><span class="vs">"</span></span>
+<span id="cb6-350"><a href="#cb6-350" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        e <span class="op">=</span> math.log10(b)</span>
+<span id="cb6-351"><a href="#cb6-351" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="bu">abs</span>(e <span class="op">-</span> <span class="bu">round</span>(e)) <span class="op">&lt;</span> <span class="fl">1e-9</span>:</span>
+<span id="cb6-352"><a href="#cb6-352" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="vs">r"</span><span class="dv">$</span><span class="vs">Bo = 10</span><span class="dv">^</span><span class="vs">{%d}</span><span class="dv">$</span><span class="vs">"</span> <span class="op">%</span> <span class="bu">round</span>(e)</span>
+<span id="cb6-353"><a href="#cb6-353" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="vs">r"</span><span class="dv">$</span><span class="vs">Bo = %</span><span class="dv">.</span><span class="vs">2g</span><span class="dv">$</span><span class="vs">"</span> <span class="op">%</span> b</span>
+<span id="cb6-354"><a href="#cb6-354" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    bo_handle <span class="op">=</span> [Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], ls<span class="op">=</span><span class="st">""</span>, label<span class="op">=</span>bo_label_txt(args.bond))]</span>
+<span id="cb6-355"><a href="#cb6-355" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    leg1 <span class="op">=</span> ax_a.legend(handles<span class="op">=</span>bo_handle <span class="op">+</span> oh_handles <span class="op">+</span> grid_handles, fontsize<span class="op">=</span><span class="fl">11.5</span>,</span>
+<span id="cb6-356"><a href="#cb6-356" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                       loc<span class="op">=</span><span class="st">"lower right"</span>, frameon<span class="op">=</span><span class="va">False</span>, handletextpad<span class="op">=</span><span class="fl">0.4</span>,</span>
+<span id="cb6-357"><a href="#cb6-357" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                       labelspacing<span class="op">=</span><span class="fl">0.32</span>)</span>
+<span id="cb6-358"><a href="#cb6-358" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax_a.add_artist(leg1)</span>
+<span id="cb6-359"><a href="#cb6-359" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-360"><a href="#cb6-360" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    cone_lbl <span class="op">=</span> (<span class="vs">r"cone </span><span class="kw">(</span><span class="dv">$</span><span class="ch">\a</span><span class="vs">lpha</span><span class="ch">\!\a</span><span class="vs">pprox</span><span class="ch">\!</span><span class="vs">%</span><span class="dv">.</span><span class="vs">2f</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span> <span class="op">%</span> a_ref) <span class="cf">if</span> a_ref <span class="cf">else</span> <span class="st">"cone"</span></span>
+<span id="cb6-361"><a href="#cb6-361" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># q-panel line legend (power-law inertio-capillary, alpha=2/3).</span></span>
+<span id="cb6-362"><a href="#cb6-362" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># (a) q_j is small at small r_j -&gt; upper-left is clear.</span></span>
+<span id="cb6-363"><a href="#cb6-363" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># (c) q_l is O(1) even at small r_j (non-monotonic) -&gt; lower-left is clear.</span></span>
+<span id="cb6-364"><a href="#cb6-364" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">def</span> q_handles(prf_lbl):</span>
+<span id="cb6-365"><a href="#cb6-365" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> [</span>
+<span id="cb6-366"><a href="#cb6-366" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.3"</span>, ls<span class="op">=</span><span class="st">"-"</span>, lw<span class="op">=</span><span class="fl">2.0</span>, label<span class="op">=</span>cone_lbl),</span>
+<span id="cb6-367"><a href="#cb6-367" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.3"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="fl">2.0</span>,</span>
+<span id="cb6-368"><a href="#cb6-368" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                   label<span class="op">=</span><span class="vs">r"inertio-capillary </span><span class="kw">(</span><span class="dv">$</span><span class="ch">\a</span><span class="vs">lpha=2/3</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span>),</span>
+<span id="cb6-369"><a href="#cb6-369" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.3"</span>, ls<span class="op">=</span><span class="st">":"</span>, lw<span class="op">=</span><span class="fl">2.3</span>, label<span class="op">=</span>prf_lbl),</span>
+<span id="cb6-370"><a href="#cb6-370" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ]</span>
+<span id="cb6-371"><a href="#cb6-371" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># PRF 2023 = alpha=1/2. On (a) [q_j] that is q_j ~ r_j; on (c) [q_l] it is</span></span>
+<span id="cb6-372"><a href="#cb6-372" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># the q_l = const claim Jose asked for (the flat dotted line).</span></span>
+<span id="cb6-373"><a href="#cb6-373" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax_a.legend(handles<span class="op">=</span>q_handles(<span class="vs">r"PRF 2023 </span><span class="kw">(</span><span class="dv">$</span><span class="ch">\a</span><span class="vs">lpha=1/2</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span>), fontsize<span class="op">=</span><span class="dv">11</span>,</span>
+<span id="cb6-374"><a href="#cb6-374" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                loc<span class="op">=</span><span class="st">"upper left"</span>, frameon<span class="op">=</span><span class="va">False</span>, handletextpad<span class="op">=</span><span class="fl">0.6</span>, labelspacing<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb6-375"><a href="#cb6-375" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    ax_c.legend(handles<span class="op">=</span>q_handles(<span class="vs">r"PRF 2023 </span><span class="kw">(</span><span class="dv">$</span><span class="vs">q_</span><span class="er">\</span><span class="vs">ell=</span><span class="dv">$</span><span class="vs"> const</span><span class="kw">)</span><span class="vs">"</span>), fontsize<span class="op">=</span><span class="dv">11</span>,</span>
+<span id="cb6-376"><a href="#cb6-376" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                loc<span class="op">=</span><span class="st">"lower left"</span>, frameon<span class="op">=</span><span class="va">False</span>, handletextpad<span class="op">=</span><span class="fl">0.6</span>, labelspacing<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb6-377"><a href="#cb6-377" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># We-panel line legend (inertio-capillary We_j = O(1); PRF 2023 We_j ~</span></span>
+<span id="cb6-378"><a href="#cb6-378" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co"># r_j^-1): on (b) and (d)</span></span>
+<span id="cb6-379"><a href="#cb6-379" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> ax <span class="kw">in</span> (ax_b, ax_d):</span>
+<span id="cb6-380"><a href="#cb6-380" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ax.legend(handles<span class="op">=</span>[</span>
+<span id="cb6-381"><a href="#cb6-381" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.3"</span>, ls<span class="op">=</span><span class="st">"-"</span>, lw<span class="op">=</span><span class="fl">2.0</span>, label<span class="op">=</span>cone_lbl),</span>
+<span id="cb6-382"><a href="#cb6-382" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.35"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="fl">2.0</span>,</span>
+<span id="cb6-383"><a href="#cb6-383" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                   label<span class="op">=</span><span class="vs">r"inertio-capillary </span><span class="kw">(</span><span class="dv">$</span><span class="vs">We_j=O</span><span class="kw">(</span><span class="vs">1</span><span class="kw">)</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span>),</span>
+<span id="cb6-384"><a href="#cb6-384" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            Line2D([<span class="dv">0</span>], [<span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.3"</span>, ls<span class="op">=</span><span class="st">":"</span>, lw<span class="op">=</span><span class="fl">2.3</span>,</span>
+<span id="cb6-385"><a href="#cb6-385" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                   label<span class="op">=</span><span class="vs">r"PRF 2023 </span><span class="kw">(</span><span class="dv">$</span><span class="vs">We_j </span><span class="er">\</span><span class="vs">propto r_j</span><span class="dv">^</span><span class="vs">{-1}</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span>),</span>
+<span id="cb6-386"><a href="#cb6-386" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ], fontsize<span class="op">=</span><span class="dv">11</span>, loc<span class="op">=</span><span class="st">"lower left"</span>, frameon<span class="op">=</span><span class="va">False</span>, handletextpad<span class="op">=</span><span class="fl">0.6</span>, labelspacing<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb6-387"><a href="#cb6-387" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-388"><a href="#cb6-388" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    plt.tight_layout(w_pad<span class="op">=</span><span class="fl">2.4</span>, h_pad<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb6-389"><a href="#cb6-389" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    plt.savefig(args.out <span class="op">+</span> <span class="st">".png"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>, pad_inches<span class="op">=</span><span class="fl">0.08</span>)</span>
+<span id="cb6-390"><a href="#cb6-390" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    plt.savefig(args.out <span class="op">+</span> <span class="st">".pdf"</span>, dpi<span class="op">=</span><span class="dv">300</span>, bbox_inches<span class="op">=</span><span class="st">"tight"</span>, pad_inches<span class="op">=</span><span class="fl">0.08</span>)</span>
+<span id="cb6-391"><a href="#cb6-391" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    plt.close(fig)</span>
+<span id="cb6-392"><a href="#cb6-392" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">WROTE: </span><span class="sc">%s</span><span class="st">.png</span><span class="ch">\n</span><span class="st">WROTE: </span><span class="sc">%s</span><span class="st">.pdf"</span> <span class="op">%</span> (args.out, args.out))</span>
+<span id="cb6-393"><a href="#cb6-393" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-394"><a href="#cb6-394" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-395"><a href="#cb6-395" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb6-396"><a href="#cb6-396" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    main()</span></code></pre></div></div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-left">
+              <a href="https://basilisk.fr/sandbox/vatsal/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/logoBasilisk_TransparentBackground.png" alt="Basilisk C" class="footer-logo">
+              </a>
+              <a href="https://pof.tnw.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/LogoPof_transparent_white.png" alt="Physics of Fluids" class="footer-logo pof-logo">
+              </a>
+              <a href="https://www.utwente.nl/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/UT_Logo_2400_Sta_White_EN.png" alt="University of Twente" class="footer-logo">
+              </a>
+              <a href="https://www.vatsalsanjay.com/" target="_blank" rel="noopener noreferrer">
+                <img src="../assets/logos/Logo_Vatsal_v3_OutLine.png" alt="Vatsal Sanjay" class="footer-logo">
+              </a>
+            </div>
+            <div class="footer-center">
+              <p class="copyright-text">
+                &copy; Copyright<br>
+                CoMPhy Lab 2025
+              </p>
+            </div>
+            <div class="footer-right">
+              <!-- NOTE: Social media links below are organization-specific. Customize for your organization. -->
+              <a href="https://scholar.google.com/citations?user=tHb_qZoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar Profile">
+                <i class="ai ai-google-scholar" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab" target="_blank" rel="noopener noreferrer" aria-label="GitHub Organization">
+                <i class="fa-brands fa-github" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://www.youtube.com/@CoMPhyLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube Channel">
+                <i class="fa-brands fa-youtube" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://x.com/VatsalSanjay" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) Profile">
+                <i class="fa-brands fa-x-twitter" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://bsky.app/profile/comphy-lab.org" target="_blank" rel="noopener noreferrer" aria-label="Bluesky Profile">
+                <i class="fa-brands fa-bluesky" style="font-size: 2.5em; color: white;"></i>
+              </a>
+              <a href="https://github.com/comphy-lab/Bursting-Bubble/edit/main/postProcess/plotJetMetricsTheory.py" class="edit-link" aria-label="Edit this page on GitHub">
+                <i class="fa-brands fa-github"></i> Edit this page
+              </a>
+            </div>
+          </footer>
+    </div>  
+
+    <!-- Command Palette -->
+    <div id="simple-command-palette" class="simple-command-palette" style="display: none;">
+        <div class="simple-command-palette-backdrop"></div>
+        <div class="simple-command-palette-modal">
+            <input type="text" id="command-palette-input" placeholder="Type a command..." autocomplete="off">
+            <div id="command-palette-results" class="command-palette-results"></div>
+            <div class="command-palette-footer">
+                <span class="command-palette-footer-item"><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+                <span class="command-palette-footer-item"><kbd>enter</kbd> to select</span>
+                <span class="command-palette-footer-item"><kbd>esc</kbd> to close</span>
+            </div>
+        </div>
+    </div>
+
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    // Add copy button to each code block container
+    const codeBlocks = document.querySelectorAll('.code-block-container pre');
+    codeBlocks.forEach(function(codeBlock, index) {
+        // Create button element
+        const button = document.createElement('button');
+        button.className = 'copy-button';
+        button.textContent = 'Copy';
+        button.setAttribute('aria-label', 'Copy code to clipboard');
+        button.setAttribute('data-copy-state', 'copy');
+        
+        // Get the code block container (parent of the pre)
+        const container = codeBlock.parentNode;
+        
+        // Add the button to the container
+        container.appendChild(button);
+        
+        // Set up click event
+        button.addEventListener('click', async function() {
+            const codeText = codeBlock.textContent;
+            
+            try {
+                // Try to use the modern clipboard API first
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(codeText);
+                    updateButtonState(button, 'success');
+                } else {
+                    // Fall back to the deprecated execCommand method
+                    const textarea = document.createElement('textarea');
+                    textarea.value = codeText;
+                    textarea.style.position = 'fixed';  // Prevent scrolling to the bottom
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                    
+                    if (successful) {
+                        updateButtonState(button, 'success');
+                    } else {
+                        updateButtonState(button, 'error');
+                    }
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                updateButtonState(button, 'error');
+            }
+        });
+    });
+    
+    // Function to update button state
+    function updateButtonState(button, state) {
+        if (state === 'success') {
+            button.textContent = 'Copied!';
+            button.classList.add('copied');
+        } else if (state === 'error') {
+            button.textContent = 'Error!';
+            button.classList.add('error');
+        }
+        
+        // Reset button state after 2 seconds
+        setTimeout(function() {
+            button.textContent = 'Copy';
+            button.classList.remove('copied', 'error');
+        }, 2000);
+    }
+});
+</script>
+        </body>
+</html>

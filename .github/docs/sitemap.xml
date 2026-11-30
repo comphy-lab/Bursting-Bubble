@@ -6,6 +6,16 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/default-ve-drill.params.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/default-ve.params.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/default.params.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -16,12 +26,102 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/VideoFoot.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/conefit.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/dropstats_driver.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/footplots.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/generate_Bo0_IC.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getBase.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getData.c.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getDropStats.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getFacet.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getFacetMain.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getJetFoot.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getStretch.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/getView2D.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/monitor_snapshot.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/plotJetMetricsTheory.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/plot_comphy_fields.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/plot_comphy_video.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/render_one.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/render_pair.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/postProcess/render_pair_video.py.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -36,7 +136,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/runRenderVideos.sbatch.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/runSimulation.sh.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/runSnelliusDrillOhSweep.sbatch.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -61,12 +171,72 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/burstingBubble-drillResolution.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/burstingBubble.c.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/burstingBubbleVE-drillResolution.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/burstingBubbleVE.c.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/initialConditions/generate_bond_shape.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/initialConditions/generate_zero_bond.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/initialConditions/plot_opening_angle.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/initialConditions/test_shapes.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/initialConditions/young_laplace.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/simulationCases/initialConditions/zero_bond.py.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/src-local/adapt_wavelet_limited.h.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/src-local/basilisk_version.sh.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/src-local/log-conform-viscoelastic-scalar-2D.h.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/src-local/log-conform-viscoelastic.h.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -82,6 +252,11 @@
   </url>
   <url>
     <loc>https://comphy-lab.org/Bursting-Bubble/src-local/sweep_utils.sh.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://comphy-lab.org/Bursting-Bubble/src-local/two-phaseVE.h.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

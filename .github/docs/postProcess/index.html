@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 
@@ -422,9 +423,39 @@
 <div class="documentation-section">
 <table class="documentation-files">
 <tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="conefit.py.html" class="doc-link-button">conefit.py</a></td>
+  <td class="file-desc">yb = sy/n; sstot = sum((y-yb)2 for y in ys) ssres = sum((y-(mx+c))2 for x, y in zip(xs, ys)) r2 = 1 - ssres/sstot if ...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="dropstats_driver.py.html" class="doc-link-button">dropstats_driver.py</a></td>
+  <td class="file-desc">dropstatsdriver.py — a case&#x27;s snapshots to a tidy, tracked drop table. getDropStats is memoryless: it reduces one sna...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="footplots.py.html" class="doc-link-button">footplots.py</a></td>
+  <td class="file-desc">def facetpoints(rel, casedir): p = sp.Popen([GETFACET, rel], stdout=sp.PIPE, stderr=sp.PIPE, cwd=casedir) , e = p.com...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="generate_Bo0_IC.py.html" class="doc-link-button">generate_Bo0_IC.py</a></td>
+  <td class="file-desc">Compatibility wrapper. The generator lives in simulationCases/initialConditions. python from future import annotation...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getBase.c.html" class="doc-link-button">getBase.c</a></td>
+  <td class="file-desc">Emits the base of the Worthington jet, robust to satellite bubbles / pinched fragments that the older &#x27;globally lowes...</td>
+</tr>
+<tr>
   <td class="file-icon"><span class="file-c"></span></td>
   <td class="file-link" style="padding-right: 2em;"><a href="getData.c.html" class="doc-link-button">getData.c</a></td>
   <td class="file-desc">A utility for extracting field data from Basilisk simulation snapshots onto a structured Cartesian grid for post-proc...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getDropStats.c.html" class="doc-link-button">getDropStats.c</a></td>
+  <td class="file-desc">The solvers log kinetic energy, the drill probe, the jet base and the base fluxes. None of them records anything abou...</td>
 </tr>
 <tr>
   <td class="file-icon"><span class="file-c"></span></td>
@@ -432,9 +463,69 @@
   <td class="file-desc">A utility for extracting interface facets from fluid simulation data.</td>
 </tr>
 <tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getFacetMain.c.html" class="doc-link-button">getFacetMain.c</a></td>
+  <td class="file-desc">Like getFacetFull.c, but outputs only the facets of the MAIN interface — the outer free surface + collapsing cavity +...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getJetFoot.c.html" class="doc-link-button">getJetFoot.c</a></td>
+  <td class="file-desc">Emits, for ONE Basilisk dump, the geometric probe candidates AND the integrated axial flux through each, so the time-...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getStretch.c.html" class="doc-link-button">getStretch.c</a></td>
+  <td class="file-desc">Answers one question: is the fluid that forms the jet tip actually stretched, and how hard is the polymer being pulle...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-c"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="getView2D.c.html" class="doc-link-button">getView2D.c</a></td>
+  <td class="file-desc">Restores one intermediate/snapshot- dump from the bursting-bubble solver (axisymmetric: fields f, u.x, u.y) and rende...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="monitor_snapshot.py.html" class="doc-link-button">monitor_snapshot.py</a></td>
+  <td class="file-desc">Render the two check-in images for a running drill case: 1) wide.png -- interface (mirrored) + probe marker, whole bo...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="plot_comphy_fields.py.html" class="doc-link-button">plot_comphy_fields.py</a></td>
+  <td class="file-desc">CoMPhy-style field snapshot for bursting-bubble cases. Split axisymmetric frame: left is log10 dissipation (Newtonian...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="plot_comphy_video.py.html" class="doc-link-button">plot_comphy_video.py</a></td>
+  <td class="file-desc">CoMPhy field video from bursting-bubble snapshots. Mathtext only (publication-plots): usetex deadlocks under multipro...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="plotJetMetricsTheory.py.html" class="doc-link-button">plotJetMetricsTheory.py</a></td>
+  <td class="file-desc">plotJetMetricsTheory.py — jet-observable scaling figure for the self-similar Worthington-jet study (CoMPhy Lab). Self...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="render_one.py.html" class="doc-link-button">render_one.py</a></td>
+  <td class="file-desc">One-off render of the most recent snapshot, reusing Video.py&#x27;s pipeline. Run from the project root (where postProcess...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="render_pair.py.html" class="doc-link-button">render_pair.py</a></td>
+  <td class="file-desc">Two-panel check-in for a drill run, ONE row, TWO columns: col 1: interface (green, mirrored) + red marker at the robu...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="render_pair_video.py.html" class="doc-link-button">render_pair_video.py</a></td>
+  <td class="file-desc">Assemble a 2-column drill video: for every snapshot, one row / two columns -- col 1: interface (green, mirrored) + re...</td>
+</tr>
+<tr>
   <td class="file-icon"><span class="file-python"></span></td>
   <td class="file-link" style="padding-right: 2em;"><a href="Video.py.html" class="doc-link-button">Video.py</a></td>
   <td class="file-desc">This module renders axisymmetric visualizations from Basilisk simulation snapshots, producing PNG frames and optional...</td>
+</tr>
+<tr>
+  <td class="file-icon"><span class="file-python"></span></td>
+  <td class="file-link" style="padding-right: 2em;"><a href="VideoFoot.py.html" class="doc-link-button">VideoFoot.py</a></td>
+  <td class="file-desc">AXISBAND = 0.04 rlow above this =&gt; lowest point genuinely off-axis RAXISK = 0.05 rmaxk below this =&gt; focusing point r...</td>
 </tr>
 </table>
 </div>

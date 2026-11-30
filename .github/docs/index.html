@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -426,296 +427,304 @@ window.baseDomain = "https://comphy-lab.org/Bursting-Bubble";
                                 
                                 
                 
-                <h1 id="bursting-bubble-simulations">Bursting Bubble
-                Simulations</h1>
-                <p>Computational fluid dynamics simulations for bursting
-                bubble studies using the Basilisk C framework.</p>
-                <h2 id="basilisk-required">Basilisk (Required)</h2>
-                <p>First-time install (or reinstall):</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13 <span class="at">--hard</span></span></code></pre></div></div>
-                <p>Subsequent runs (reuses existing
-                <code>basilisk/</code> if same ref):</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13</span></code></pre></div></div>
-                <blockquote>
-                <p><strong>Note</strong>: Replace
-                <code>v2026-01-13</code> with the <a
-                href="https://github.com/comphy-lab/basilisk-C/releases">latest
-                release tag</a>.</p>
-                </blockquote>
-                <h2 id="overview">Overview</h2>
-                <p>This repository contains axisymmetric two-phase flow
-                simulations with adaptive mesh refinement for studying
-                bubble bursting phenomena. The simulations use the
-                Volume-of-Fluid (VOF) method to track the interface
-                between the bubble and surrounding fluid, with automatic
-                mesh refinement focused on regions of interest.</p>
-                <h2 id="quick-start">Quick Start</h2>
-                <h3 id="single-simulation">Single Simulation</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Edit parameters</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">vim</span> default.params      <span class="co"># Set CaseNo, Oh, Bond, etc.</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run simulation (serial)</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Run with MPI (4 cores)</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
-                <h3 id="parameter-sweep">Parameter Sweep</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure sweep</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">vim</span> sweep.params        <span class="co"># Set CASE_START, CASE_END, sweep variables</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run sweep (serial)</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./runParameterSweep.sh</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Run sweep with MPI (4 cores per case)</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ex">./runParameterSweep.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
-                <h2 id="repository-structure">Repository Structure</h2>
-                <div class="repository-structure">
-                <ul>
-                <li><strong><a href="src-local">src-local/</a></strong>
-                - Modular helper files
-                <ul>
-                <li><strong><a
-                href="src-local/parse_params.sh.html">parse_params.sh</a></strong>
-                - Parameter parsing utilities (shell layer)</li>
-                <li><strong><a
-                href="src-local/sweep_utils.sh.html">sweep_utils.sh</a></strong>
-                - Sweep generation utilities</li>
-                <li><strong><a
-                href="src-local/basilisk_version.sh.html">basilisk_version.sh</a></strong>
-                - Centralized version pinning</li>
-                <li><strong><a
-                href="src-local/params.h.html">params.h</a></strong> -
-                C-side runtime parameter layer (struct + file parser +
-                CLI overrides + validation)</li>
-                </ul></li>
-                <li><strong><a
-                href="postProcess">postProcess/</a></strong> -
-                Post-processing tools and visualization
-                <ul>
-                <li><strong><a
-                href="postProcess/getData.c.html">getData.c</a></strong>
-                - Field extraction on structured grids</li>
-                <li><strong><a
-                href="postProcess/getFacet.c.html">getFacet.c</a></strong>
-                - Interface geometry extraction</li>
-                <li><strong><a
-                href="postProcess/Video.py.html">Video.py</a></strong> -
-                Frame-by-frame visualization pipeline</li>
-                </ul></li>
-                <li><strong><a
-                href="simulationCases">simulationCases/</a></strong> -
-                Case-based simulation outputs
-                <ul>
-                <li><strong><a
-                href="simulationCases/burstingBubble.c.html">burstingBubble.c</a></strong>
-                - Main simulation case</li>
-                <li><strong><a href="DataFiles">DataFiles/</a></strong>
-                - Input geometry data</li>
-                </ul></li>
-                <li><strong><a
-                href="runSimulation.sh.html">runSimulation.sh</a></strong>
-                - Single case runner</li>
-                <li><strong><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></strong>
-                - Parameter sweep runner (local)</li>
-                <li><strong><a
-                href="runSweepHamilton-serial.sbatch.html">runSweepHamilton-serial.sbatch</a></strong>
-                - HPC Stage 1 runner (Durham Hamilton)</li>
-                <li><strong><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a></strong>
-                - HPC sweep runner (Durham Hamilton)</li>
-                <li><strong><a
-                href="runSweepSnellius-serial.sbatch.html">runSweepSnellius-serial.sbatch</a></strong>
-                - HPC Stage 1 runner (SURF Snellius)</li>
-                <li><strong><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></strong>
-                - HPC sweep runner (SURF Snellius)</li>
-                <li><strong><a
-                href="runPostProcess-Ncases.sh.html">runPostProcess-Ncases.sh</a></strong>
-                - Post-processing pipeline</li>
-                <li><strong><a
-                href="default.params.html">default.params</a></strong> -
-                Single-case configuration</li>
-                <li><strong><a
-                href="sweep.params.html">sweep.params</a></strong> -
-                Sweep configuration</li>
-                </ul>
-                </div>
-                <h2 id="key-parameters">Key Parameters</h2>
-                <p>All knobs live in <code>default.params</code> (single
-                case) or per-case <code>case.params</code> files and are
-                read at runtime by the simulation; you never edit the
-                source to change a run. The main physical parameters
-                are:</p>
-                <ul>
-                <li><strong>Ohnesorge Number (Oh)</strong>:
-                <code>Oh = mu/sqrt(rho*sigma*R)</code> - ratio of
-                viscous to inertial-capillary forces
-                (<code>OhRatio</code> sets the gas-phase value,
-                <code>Oha = OhRatio*Oh</code>)</li>
-                <li><strong>Bond Number (Bo)</strong>:
-                <code>Bo = rho*g*R^2/sigma</code> - ratio of
-                gravitational to surface tension forces</li>
-                <li><strong>tmax</strong>: Maximum simulation time
-                (dimensionless, based on the capillary time scale)</li>
-                <li><strong>zWall</strong>: Distance from the bubble
-                south pole to the bottom wall (sets the domain
-                size)</li>
-                </ul>
-                <h3 id="adaptive-resolution">Adaptive resolution</h3>
-                <p>Both the mesh and the timestep are adaptive, and
-                every control is a tunable parameter:</p>
-                <ul>
-                <li><strong>Space</strong> — <code>MAXlevel</code>
-                (finest level, e.g. 12 = 4096 cells),
-                <code>MINlevel</code> (far-field coarsening floor; the
-                interface is always kept at <code>MAXlevel</code>),
-                <code>init_grid_level</code> (initial uniform grid), and
-                the wavelet error tolerances <code>fErr</code>,
-                <code>VelErr</code>, <code>KErr</code>.</li>
-                <li><strong>Time</strong> — <code>CFL</code>,
-                <code>TOLERANCE</code> (Poisson/viscous solver), and
-                <code>dtmax</code>. <strong><code>dtmax</code> is a
-                <em>ceiling</em>, not a fixed step.</strong> Surface
-                tension is time-explicit, so <code>tension.h</code>
-                reduces the real step to the capillary-wave limit
-                <code>T = sqrt(rho_m * Delta_min^3 / (pi * sigma))</code>
-                every iteration. The effective timestep is therefore
-                genuinely adaptive and scales with the finest cell size
-                — coarser runs automatically take larger steps. (Earlier
-                versions hard-capped <code>dtmax</code> at
-                <code>1e-5</code>, below the capillary limit, which
-                fixed the step and throttled the run.)</li>
-                </ul>
-                <p>To change resolution, edit
-                <code>default.params</code>; to study its effect, sweep
-                it (e.g. <code>SWEEP_MAXlevel=10,11,12</code> in
-                <code>sweep.params</code>). A legacy positional CLI
-                (<code>./burstingBubble &lt;MAXlevel&gt; &lt;Oh&gt; &lt;Bond&gt; &lt;tmax&gt; &lt;zWall&gt;</code>)
-                is still accepted as a fallback, but the parameter-file
-                interface is preferred.</p>
-                <h2 id="requirements">Requirements</h2>
-                <ul>
-                <li><strong>Basilisk Framework</strong>: Install via the
-                ref-locked script above (upstream docs: <a
-                href="https://basilisk.fr">basilisk.fr</a>)</li>
-                <li><strong>MPI</strong> (optional): For parallel
-                execution
-                <ul>
-                <li>macOS: <code>brew install open-mpi</code></li>
-                <li>Linux:
-                <code>sudo apt-get install libopenmpi-dev</code></li>
-                </ul></li>
-                </ul>
-                <h2 id="two-stage-execution">Two-Stage Execution</h2>
-                <p>The simulation uses a two-stage execution model due
-                to a Basilisk limitation (<code>distance.h</code> is
-                incompatible with MPI):</p>
-                <ol type="1">
-                <li><strong>Stage 1</strong>: Generate restart file
-                (serial or OpenMP)</li>
-                <li><strong>Stage 2</strong>: Run full simulation from
-                restart (supports MPI)</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run both stages (default)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> default.params</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or separately:</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--stage1</span> default.params    <span class="co"># Generate restart</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--stage2</span> <span class="at">--mpi</span> 8 default.params  <span class="co"># Full simulation</span></span></code></pre></div></div>
-                <h2 id="troubleshooting">Troubleshooting</h2>
-                <h3 id="restart-file-not-found">“restart file not
-                found”</h3>
-                <p>Stage 2 requires a restart file from Stage 1. Run
-                Stage 1 first:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--stage1</span> default.params</span></code></pre></div></div>
-                <h3 id="restart-file-is-empty">“restart file is
-                empty”</h3>
-                <p>Stage 1 may have failed silently. Check for: -
-                Compilation errors in the case directory - Memory issues
-                (reduce MAXlevel) - Invalid parameters</p>
-                <h3 id="qcc-not-found">“qcc not found”</h3>
-                <p>Basilisk is not installed. Run the install
-                script:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13</span></code></pre></div></div>
-                <h3 id="parameters-not-updating-on-reruns">Parameters
-                not updating on reruns</h3>
-                <p>The scripts preserve existing
-                <code>case.params</code> and source files for reruns.
-                Use <code>--force</code> to overwrite:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--force</span> default.params</span></code></pre></div></div>
-                <h3 id="hpc-jobs-failing">HPC jobs failing</h3>
-                <ol type="1">
-                <li>Ensure Stage 1 completed locally before submitting
-                Stage 2</li>
-                <li>Check that restart files exist in each case
-                directory</li>
-                <li>Verify SLURM parameters match your allocation</li>
-                </ol>
-                <h2 id="license">License</h2>
-                <p>Copyright (C) 2026 CoMPhy Lab.</p>
-                <p>This project is licensed under the GNU General Public
-                License v3.0. See <a href="LICENSE">LICENSE</a> for
-                details.</p>
-                <h2 id="contact">Contact</h2>
-                <p>For questions or collaboration inquiries, please
-                contact the <a href="https://comphy-lab.org">CoMPhy
-                Lab</a>.</p>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default.params.html">default.params</a></li>
-                <li><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></li>
-                <li><a
-                href="runPostProcess-Ncases.sh.html">runPostProcess-Ncases.sh</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                <li><a
-                href="runSweepHamilton-serial.sbatch.html">runSweepHamilton-serial.sbatch</a></li>
-                <li><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a></li>
-                <li><a
-                href="runSweepSnellius-serial.sbatch.html">runSweepSnellius-serial.sbatch</a></li>
-                <li><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></li>
-                <li><a href="sweep.params.html">sweep.params</a></li>
-                </ul>
-                <h3 id="postprocess">postProcess</h3>
-                <ul>
-                <li><a
-                href="postProcess/Video.py.html">postProcess/Video.py</a></li>
-                <li><a
-                href="postProcess/getData.c.html">postProcess/getData.c</a></li>
-                <li><a
-                href="postProcess/getFacet.c.html">postProcess/getFacet.c</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/burstingBubble.c.html">simulationCases/burstingBubble.c</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/basilisk_version.sh.html">src-local/basilisk_version.sh</a></li>
-                <li><a
-                href="src-local/params.h.html">src-local/params.h</a></li>
-                <li><a
-                href="src-local/parse_params.sh.html">src-local/parse_params.sh</a></li>
-                <li><a
-                href="src-local/sweep_utils.sh.html">src-local/sweep_utils.sh</a></li>
-                </ul>
+                <h1 id="bursting-bubble-simulations">Bursting Bubble Simulations</h1>
+<p>Computational fluid dynamics simulations for bursting bubble studies
+using the Basilisk C framework.</p>
+<h2 id="basilisk-required">Basilisk (Required)</h2>
+<p>First-time install (or reinstall):</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13 <span class="at">--hard</span></span></code></pre></div></div>
+<p>Subsequent runs (reuses existing <code>basilisk/</code> if same
+ref):</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13</span></code></pre></div></div>
+<blockquote>
+<p><strong>Note</strong>: Replace <code>v2026-01-13</code> with the <a href="https://github.com/comphy-lab/basilisk-C/releases" rel="noopener noreferrer">latest release
+tag</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>This repository contains axisymmetric two-phase flow simulations with
+adaptive mesh refinement for studying bubble bursting phenomena. The
+simulations use the Volume-of-Fluid (VOF) method to track the interface
+between the bubble and surrounding fluid, with automatic mesh refinement
+focused on regions of interest.</p>
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="single-simulation">Single Simulation</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Edit parameters</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">vim</span> default.params      <span class="co"># Set CaseNo, Oh, Bond, etc.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run simulation (serial)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run with MPI (4 cores)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
+<h3 id="parameter-sweep">Parameter Sweep</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Configure sweep</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">vim</span> sweep.params        <span class="co"># Set CASE_START, CASE_END, sweep variables</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run sweep (serial)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runParameterSweep.sh</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run sweep with MPI (4 cores per case)</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runParameterSweep.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
+<h2 id="repository-structure">Repository Structure</h2>
+<div class="repository-structure">
+<ul>
+<li><strong><a href="src-local" rel="noopener noreferrer">src-local/</a></strong> - Modular helper
+files
+<ul>
+<li><strong><a href="src-local/parse_params.sh.html" rel="noopener noreferrer">parse_params.sh</a></strong> -
+Parameter parsing utilities (shell layer)</li>
+<li><strong><a href="src-local/sweep_utils.sh.html" rel="noopener noreferrer">sweep_utils.sh</a></strong> - Sweep
+generation utilities</li>
+<li><strong><a href="src-local/basilisk_version.sh.html" rel="noopener noreferrer">basilisk_version.sh</a></strong>
+- Centralized version pinning</li>
+<li><strong><a href="src-local/params.h.html" rel="noopener noreferrer">params.h</a></strong> -
+C-side runtime parameter layer (struct + file parser + CLI overrides +
+validation)</li>
+<li><strong><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">two-phaseVE.h</a></strong> -
+Two-phase VE properties (vendored from MultiRheoFlow)</li>
+<li><strong><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">log-conform-viscoelastic-scalar-2D.h</a></strong>
+- Axisymmetric Oldroyd-B log-conformation</li>
+<li><strong><a href="src-local/log-conform-viscoelastic.h.html" rel="noopener noreferrer">log-conform-viscoelastic.h</a></strong>
+- Tensor log-conformation (optional)</li>
+</ul></li>
+<li><strong><a href="postProcess" rel="noopener noreferrer">postProcess/</a></strong> -
+Post-processing tools and visualization
+<ul>
+<li><strong><a href="postProcess/getData.c.html" rel="noopener noreferrer">getData.c</a></strong>
+- Field extraction on structured grids</li>
+<li><strong><a href="postProcess/getFacet.c.html" rel="noopener noreferrer">getFacet.c</a></strong> - Interface
+geometry extraction</li>
+<li><strong><a href="postProcess/Video.py.html" rel="noopener noreferrer">Video.py</a></strong> -
+Frame-by-frame visualization pipeline</li>
+<li><strong><a href="postProcess/plot_comphy_fields.py.html" rel="noopener noreferrer">plot_comphy_fields.py</a></strong>
+- Split-axi stills (dissipation or tr A, |u|)</li>
+<li><strong><a href="postProcess/plot_comphy_video.py.html" rel="noopener noreferrer">plot_comphy_video.py</a></strong>
+- Same layout as a mathtext MP4</li>
+</ul></li>
+<li><strong><a href="simulationCases" rel="noopener noreferrer">simulationCases/</a></strong> -
+Case-based simulation outputs
+<ul>
+<li><strong><a href="simulationCases/burstingBubble.c.html" rel="noopener noreferrer">burstingBubble.c</a></strong>
+- Newtonian, fixed-ceiling wavelet AMR</li>
+<li><strong><a href="simulationCases/burstingBubble-drillResolution.c.html" rel="noopener noreferrer">burstingBubble-drillResolution.c</a></strong>
+- Newtonian feature-tracking drill</li>
+<li><strong><a href="simulationCases/burstingBubbleVE.c.html" rel="noopener noreferrer">burstingBubbleVE.c</a></strong>
+- Oldroyd-B, usual wavelet AMR</li>
+<li><strong><a href="simulationCases/burstingBubbleVE-drillResolution.c.html" rel="noopener noreferrer">burstingBubbleVE-drillResolution.c</a></strong>
+- Oldroyd-B + drill</li>
+<li><strong><a href="DataFiles" rel="noopener noreferrer">DataFiles/</a></strong> - Input geometry
+data (BoXXXX.dat)</li>
+<li><strong><a href="initialConditions" rel="noopener noreferrer">initialConditions/</a></strong>
+- Young-Laplace and Bo=0 shape generators</li>
+</ul></li>
+<li><strong><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></strong> - Single case
+runner</li>
+<li><strong><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></strong> -
+Parameter sweep runner (local)</li>
+<li><strong><a href="runSweepHamilton-serial.sbatch.html" rel="noopener noreferrer">runSweepHamilton-serial.sbatch</a></strong>
+- HPC Stage 1 runner (Durham Hamilton)</li>
+<li><strong><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a></strong>
+- HPC sweep runner (Durham Hamilton)</li>
+<li><strong><a href="runSweepSnellius-serial.sbatch.html" rel="noopener noreferrer">runSweepSnellius-serial.sbatch</a></strong>
+- HPC Stage 1 runner (SURF Snellius)</li>
+<li><strong><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></strong>
+- HPC sweep runner (SURF Snellius)</li>
+<li><strong><a href="runPostProcess-Ncases.sh.html" rel="noopener noreferrer">runPostProcess-Ncases.sh</a></strong>
+- Post-processing pipeline</li>
+<li><strong><a href="default.params.html" rel="noopener noreferrer">default.params</a></strong> -
+Newtonian single-case configuration</li>
+<li><strong><a href="default-ve.params.html" rel="noopener noreferrer">default-ve.params</a></strong> - Oldroyd-B
+usual-AMR configuration</li>
+<li><strong><a href="default-ve-drill.params.html" rel="noopener noreferrer">default-ve-drill.params</a></strong>
+- Oldroyd-B drill configuration</li>
+<li><strong><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></strong> -
+Sweep configuration</li>
+<li><strong><a href="docs" rel="noopener noreferrer">docs/</a></strong> - Public reports
+(Markdown, LaTeX, PDF)
+<ul>
+<li><strong><a href="initial-conditions" rel="noopener noreferrer">initial-conditions/</a></strong> -
+Young–Laplace and Bo=0 IC report</li>
+</ul></li>
+</ul>
+</div>
+<p>Public reports live in <code>docs/</code>. The generated project
+website is built into <code>.github/docs/</code> and published by GitHub
+Pages.</p>
+<h2 id="key-parameters">Key Parameters</h2>
+<p>All knobs live in <code>default.params</code> (single case) or
+per-case <code>case.params</code> files and are read at runtime by the
+simulation; you never edit the source to change a run. The main physical
+parameters are:</p>
+<ul>
+<li><strong>Ohnesorge Number (Oh)</strong>:
+<code>Oh = mu_s/sqrt(rho*sigma*R)</code> - solvent viscous to
+inertial-capillary forces (<code>OhRatio</code> sets the gas-phase
+value, <code>Oha = OhRatio*Oh</code>)</li>
+<li><strong>Bond Number (Bo)</strong>: <code>Bo = rho*g*R^2/sigma</code>
+- ratio of gravitational to surface tension forces</li>
+<li><strong>Deborah Number (De)</strong>: liquid relaxation time over
+the capillary time. <code>0</code> is Newtonian. Used only by the VE
+solvers.</li>
+<li><strong>Elasto-capillary Number (Ec)</strong>: liquid elastic
+modulus over capillary stress. <code>0</code> is Newtonian. Polymeric
+viscosity is the derived product <code>Oh_p = Ec*De</code>.</li>
+<li><strong>tmax</strong>: Maximum simulation time (dimensionless, based
+on the capillary time scale)</li>
+<li><strong>zWall</strong>: Distance from the bubble south pole to the
+bottom wall (sets the domain size)</li>
+<li><strong>Solver</strong>: which <code>simulationCases/*.c</code>
+entry point to compile. <code>burstingBubble</code> is the Newtonian
+baseline; <code>burstingBubbleVE</code> is usual-AMR Oldroyd-B;
+<code>burstingBubbleVE-drillResolution</code> is Oldroyd-B with the
+singularity drill.</li>
+</ul>
+<h3 id="adaptive-resolution">Adaptive resolution</h3>
+<p>Both the mesh and the timestep are adaptive, and every control is a
+tunable parameter:</p>
+<ul>
+<li><strong>Space</strong> — <code>MAXlevel</code> (finest level,
+e.g.&nbsp;12 = 4096 cells), <code>MINlevel</code> (far-field coarsening
+floor; the interface is always kept at <code>MAXlevel</code>),
+<code>init_grid_level</code> (initial uniform grid), and the wavelet
+error tolerances <code>fErr</code>, <code>VelErr</code>,
+<code>KErr</code>.</li>
+<li><strong>Time</strong> — <code>CFL</code>, <code>TOLERANCE</code>
+(Poisson/viscous solver), and <code>dtmax</code>.
+<strong><code>dtmax</code> is a <em>ceiling</em>, not a fixed
+step.</strong> Surface tension is time-explicit, so
+<code>tension.h</code> reduces the real step to the capillary-wave limit
+<code>T = sqrt(rho_m * Delta_min^3 / (pi * sigma))</code> every
+iteration. The effective timestep is therefore genuinely adaptive and
+scales with the finest cell size — coarser runs automatically take
+larger steps. (Earlier versions hard-capped <code>dtmax</code> at
+<code>1e-5</code>, below the capillary limit, which fixed the step and
+throttled the run.)</li>
+</ul>
+<p>To change resolution, edit <code>default.params</code>; to study its
+effect, sweep it (e.g. <code>SWEEP_MAXlevel=10,11,12</code> in
+<code>sweep.params</code>). A legacy positional CLI
+(<code>./burstingBubble &lt;MAXlevel&gt; &lt;Oh&gt; &lt;Bond&gt; &lt;tmax&gt; &lt;zWall&gt;</code>)
+is still accepted as a fallback, but the parameter-file interface is
+preferred.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Basilisk Framework</strong>: Install via the ref-locked
+script above (upstream docs: <a href="https://basilisk.fr" rel="noopener noreferrer">basilisk.fr</a>)</li>
+<li><strong>MPI</strong> (optional): For parallel execution
+<ul>
+<li>macOS: <code>brew install open-mpi</code></li>
+<li>Linux: <code>sudo apt-get install libopenmpi-dev</code></li>
+</ul></li>
+</ul>
+<h2 id="two-stage-execution">Two-Stage Execution</h2>
+<p>The simulation uses a two-stage execution model due to a Basilisk
+limitation (<code>distance.h</code> is incompatible with MPI):</p>
+<ol type="1">
+<li><strong>Stage 1</strong>: Generate restart file (serial or
+OpenMP)</li>
+<li><strong>Stage 2</strong>: Run full simulation from restart (supports
+MPI)</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run both stages (default)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> default.params</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Or separately:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--stage1</span> default.params    <span class="co"># Generate restart</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--stage2</span> <span class="at">--mpi</span> 8 default.params  <span class="co"># Full simulation</span></span></code></pre></div></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="restart-file-not-found">“restart file not found”</h3>
+<p>Stage 2 requires a restart file from Stage 1. Run Stage 1 first:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--stage1</span> default.params</span></code></pre></div></div>
+<h3 id="restart-file-is-empty">“restart file is empty”</h3>
+<p>Stage 1 may have failed silently. Check for: - Compilation errors in
+the case directory - Memory issues (reduce MAXlevel) - Invalid
+parameters</p>
+<h3 id="qcc-not-found">“qcc not found”</h3>
+<p>Basilisk is not installed. Run the install script:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13</span></code></pre></div></div>
+<h3 id="parameters-not-updating-on-reruns">Parameters not updating on
+reruns</h3>
+<p>The scripts preserve existing <code>case.params</code> and source
+files for reruns. Use <code>--force</code> to overwrite:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--force</span> default.params</span></code></pre></div></div>
+<h3 id="hpc-jobs-failing">HPC jobs failing</h3>
+<ol type="1">
+<li>Ensure Stage 1 completed locally before submitting Stage 2</li>
+<li>Check that restart files exist in each case directory</li>
+<li>Verify SLURM parameters match your allocation</li>
+</ol>
+<h2 id="license">License</h2>
+<p>Copyright (C) 2026 CoMPhy Lab.</p>
+<p>This project is licensed under the GNU General Public License v3.0.
+See <a href="LICENSE" rel="noopener noreferrer">LICENSE</a> for details.</p>
+<h2 id="contact">Contact</h2>
+<p>For questions or collaboration inquiries, please contact the <a href="https://comphy-lab.org" rel="noopener noreferrer">CoMPhy Lab</a>.</p>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default-ve-drill.params.html" rel="noopener noreferrer">default-ve-drill.params</a></li>
+<li><a href="default-ve.params.html" rel="noopener noreferrer">default-ve.params</a></li>
+<li><a href="default.params.html" rel="noopener noreferrer">default.params</a></li>
+<li><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></li>
+<li><a href="runPostProcess-Ncases.sh.html" rel="noopener noreferrer">runPostProcess-Ncases.sh</a></li>
+<li><a href="runRenderVideos.sbatch.html" rel="noopener noreferrer">runRenderVideos.sbatch</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+<li><a href="runSnelliusDrillOhSweep.sbatch.html" rel="noopener noreferrer">runSnelliusDrillOhSweep.sbatch</a></li>
+<li><a href="runSweepHamilton-serial.sbatch.html" rel="noopener noreferrer">runSweepHamilton-serial.sbatch</a></li>
+<li><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a></li>
+<li><a href="runSweepSnellius-serial.sbatch.html" rel="noopener noreferrer">runSweepSnellius-serial.sbatch</a></li>
+<li><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></li>
+<li><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/Video.py.html" rel="noopener noreferrer">postProcess/Video.py</a></li>
+<li><a href="postProcess/VideoFoot.py.html" rel="noopener noreferrer">postProcess/VideoFoot.py</a></li>
+<li><a href="postProcess/conefit.py.html" rel="noopener noreferrer">postProcess/conefit.py</a></li>
+<li><a href="postProcess/dropstats_driver.py.html" rel="noopener noreferrer">postProcess/dropstats_driver.py</a></li>
+<li><a href="postProcess/footplots.py.html" rel="noopener noreferrer">postProcess/footplots.py</a></li>
+<li><a href="postProcess/generate_Bo0_IC.py.html" rel="noopener noreferrer">postProcess/generate_Bo0_IC.py</a></li>
+<li><a href="postProcess/getBase.c.html" rel="noopener noreferrer">postProcess/getBase.c</a></li>
+<li><a href="postProcess/getData.c.html" rel="noopener noreferrer">postProcess/getData.c</a></li>
+<li><a href="postProcess/getDropStats.c.html" rel="noopener noreferrer">postProcess/getDropStats.c</a></li>
+<li><a href="postProcess/getFacet.c.html" rel="noopener noreferrer">postProcess/getFacet.c</a></li>
+<li><a href="postProcess/getFacetMain.c.html" rel="noopener noreferrer">postProcess/getFacetMain.c</a></li>
+<li><a href="postProcess/getJetFoot.c.html" rel="noopener noreferrer">postProcess/getJetFoot.c</a></li>
+<li><a href="postProcess/getStretch.c.html" rel="noopener noreferrer">postProcess/getStretch.c</a></li>
+<li><a href="postProcess/getView2D.c.html" rel="noopener noreferrer">postProcess/getView2D.c</a></li>
+<li><a href="postProcess/monitor_snapshot.py.html" rel="noopener noreferrer">postProcess/monitor_snapshot.py</a></li>
+<li><a href="postProcess/plotJetMetricsTheory.py.html" rel="noopener noreferrer">postProcess/plotJetMetricsTheory.py</a></li>
+<li><a href="postProcess/plot_comphy_fields.py.html" rel="noopener noreferrer">postProcess/plot_comphy_fields.py</a></li>
+<li><a href="postProcess/plot_comphy_video.py.html" rel="noopener noreferrer">postProcess/plot_comphy_video.py</a></li>
+<li><a href="postProcess/render_one.py.html" rel="noopener noreferrer">postProcess/render_one.py</a></li>
+<li><a href="postProcess/render_pair.py.html" rel="noopener noreferrer">postProcess/render_pair.py</a></li>
+<li><a href="postProcess/render_pair_video.py.html" rel="noopener noreferrer">postProcess/render_pair_video.py</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/burstingBubble-drillResolution.c.html" rel="noopener noreferrer">simulationCases/burstingBubble-drillResolution.c</a></li>
+<li><a href="simulationCases/burstingBubble.c.html" rel="noopener noreferrer">simulationCases/burstingBubble.c</a></li>
+<li><a href="simulationCases/burstingBubbleVE-drillResolution.c.html" rel="noopener noreferrer">simulationCases/burstingBubbleVE-drillResolution.c</a></li>
+<li><a href="simulationCases/burstingBubbleVE.c.html" rel="noopener noreferrer">simulationCases/burstingBubbleVE.c</a></li>
+<li><a href="simulationCases/initialConditions/generate_bond_shape.py.html" rel="noopener noreferrer">simulationCases/initialConditions/generate_bond_shape.py</a></li>
+<li><a href="simulationCases/initialConditions/generate_zero_bond.py.html" rel="noopener noreferrer">simulationCases/initialConditions/generate_zero_bond.py</a></li>
+<li><a href="simulationCases/initialConditions/plot_opening_angle.py.html" rel="noopener noreferrer">simulationCases/initialConditions/plot_opening_angle.py</a></li>
+<li><a href="simulationCases/initialConditions/test_shapes.py.html" rel="noopener noreferrer">simulationCases/initialConditions/test_shapes.py</a></li>
+<li><a href="simulationCases/initialConditions/young_laplace.py.html" rel="noopener noreferrer">simulationCases/initialConditions/young_laplace.py</a></li>
+<li><a href="simulationCases/initialConditions/zero_bond.py.html" rel="noopener noreferrer">simulationCases/initialConditions/zero_bond.py</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/adapt_wavelet_limited.h.html" rel="noopener noreferrer">src-local/adapt_wavelet_limited.h</a></li>
+<li><a href="src-local/basilisk_version.sh.html" rel="noopener noreferrer">src-local/basilisk_version.sh</a></li>
+<li><a href="src-local/log-conform-viscoelastic-scalar-2D.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic-scalar-2D.h</a></li>
+<li><a href="src-local/log-conform-viscoelastic.h.html" rel="noopener noreferrer">src-local/log-conform-viscoelastic.h</a></li>
+<li><a href="src-local/params.h.html" rel="noopener noreferrer">src-local/params.h</a></li>
+<li><a href="src-local/parse_params.sh.html" rel="noopener noreferrer">src-local/parse_params.sh</a></li>
+<li><a href="src-local/sweep_utils.sh.html" rel="noopener noreferrer">src-local/sweep_utils.sh</a></li>
+<li><a href="src-local/two-phaseVE.h.html" rel="noopener noreferrer">src-local/two-phaseVE.h</a></li>
+</ul>
+
             </div>
         </main>
 
