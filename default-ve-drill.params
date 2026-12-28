@@ -81,7 +81,7 @@ AErr=1e-3
 # iteration, so the effective timestep is set adaptively at run time.
 
 # Advective CFL number
-CFL=0.1
+CFL=0.5
 
 # Timestep ceiling; the capillary-wave limit sets the real adaptive step
 dtmax=1e-2
