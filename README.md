@@ -89,6 +89,15 @@ vim sweep.params        # Set CASE_START, CASE_END, sweep variables
 
 Public reports live in `docs/`. The generated project website is built into `.github/docs/` and published by GitHub Pages.
 
+## Related
+
+- `papers/SingularJets2026/`: figure files of the Letter on singular jets.
+- `papers/basilisk-drivers/`: solver versions and parameters of the production runs.
+- [bursting-bubble-hybrid](https://github.com/comphy-lab/bursting-bubble-hybrid): Basilisk up to a small neck, then finite
+  elements through closure and into the jet.
+- [singular-bursting-bubbles-paper-figures](https://github.com/comphy-lab/singular-bursting-bubbles-paper-figures): data,
+  scripts and run records of figures.
+
 ## Key Parameters
 
 All knobs live in `default.params` (single case) or per-case `case.params` files and are
