@@ -1,5 +1,9 @@
 # Singular Jets figure files
 
+This folder holds the code and scripts of the Letter "Self-similar Worthington jets",
+[arXiv:2607.08972](https://arxiv.org/abs/2607.08972). The figures of the later full paper are in
+[singular-bursting-bubbles-paper-figures](https://github.com/comphy-lab/singular-bursting-bubbles-paper-figures).
+
 Run `make figures-main` for the main-paper figures or `make figures-supp` for
 the three supplemental figures. The targets place PDFs in `output/`.
 
