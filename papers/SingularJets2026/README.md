@@ -21,3 +21,6 @@ unavailable.
 
 The CSV and text inputs under `data/` are the tabular inputs used by the
 included figure scripts and comparison notebook.
+
+The solver versions and parameters of the simulations are in
+[`papers/basilisk-drivers`](../basilisk-drivers/README.md).
