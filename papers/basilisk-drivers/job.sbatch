@@ -19,8 +19,8 @@
 # this is a single-node, single-task, multi-threaded job.
 #
 # Usage (one job per Oh value in the sweep):
-#   sbatch --job-name=sbb2001 \
-#          --export=ALL,CASE_NO=2001,OH=0.0216,MAXLEVEL=13 \
+#   sbatch --job-name=drill1001 \
+#          --export=ALL,CASE_NO=1001,OH=0.025,MAXLEVEL=15 \
 #          job.sbatch
 #
 # Required env (via --export): CASE_NO, OH

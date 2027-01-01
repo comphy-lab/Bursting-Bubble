@@ -84,20 +84,20 @@ fixed-level reference run bit-for-bit (for A/B validation).
 Validated serial, OpenMP, and MPI: the full regime sweep fires end-to-end and
 pre-focus kinetic energy matches the fixed-level-12 reference to ~1 %.
 
-HIGH-MAXLEVEL WARNING (case 1005, Oh=0.029, MAXlevel=14): the cavity-focus
+HIGH-MAXLEVEL WARNING (a run at Oh=0.029, MAXlevel=14): the cavity-focus
 collapse is a genuine singularity, and chasing it with the full MAXlevel is
 self-defeating — 1/|kappa|max -> 0 demands MAXlevel exactly at the singular
 instant, the CFL condition then chases the diverging focusing velocity in
 ever-smaller cells (dt 2e-6 -> 7e-10 while t froze at 0.46887), and the
 topology change finally blew ke up 5.3 -> 1100 in two steps (sub-grid gas
-wisps at reconnection). The level-12 run (case 1004) stepped straight over
-the same instant. Regularisation knobs (case 1006 onward): drillMaxlevelFocus
+wisps at reconnection). The run at level 12 stepped straight over
+the same instant. Regularisation knobs: drillMaxlevelFocus
 caps the PRE-inception ramp (12 validated; full MAXlevel is released at the
 inception latch, where the jet is fast but smooth), and drillRemoveGasSize
 absorbs sub-grid gas wisps each step (bubbles only — liquid droplets are
 physics, never touched).
 
-POST-LATCH PINCH EVENTS (case 1009, MAXlevel=13): the released full-depth
+POST-LATCH PINCH EVENTS (a run at MAXlevel=13): the released full-depth
 ceiling is GLOBAL, so the entrained satellite / retracting floor remnant
 BELOW the base gets resolved at full depth too — and its own pinch
 singularity reproduces the stalled-run pathology (t frozen at 0.47421, dt -> 7.6e-10,
@@ -155,7 +155,7 @@ include guards; the explicit includes here just make the dependency obvious.)
 /**
 `adapt_wavelet_limited.h` (vendored from the Pairetti Basilisk sandbox, see
 its provenance block) provides adapt_wavelet with a POSITION-DEPENDENT max
-level — the regional ceiling used post-inception (case-1009 lesson).
+level — the regional ceiling used post-inception.
 */
 #include "adapt_wavelet_limited.h"
 
@@ -256,7 +256,7 @@ char nameOut[80], dumpFile[80];
 /**
 ## Jet-base probe constants (match getJetFoot.c exactly)
 
-Geometry-tuned for case 1000: origin(-6,0), L0=10, free surface near z=0.
+Geometry-tuned for origin(-6,0), L0=10, free surface near z=0.
 */
 #define RCAV       1.20    // exclude the flat outer free surface (r spans to L0)
 #define ZSURF_CURV 0.0     // max|k| search restricted below this axial level
@@ -264,7 +264,7 @@ Geometry-tuned for case 1000: origin(-6,0), L0=10, free surface near z=0.
 #define AXIS_BAND  0.04    // inception latch: lowest point must be off the axis
 #define AXIS_TOLERANCE 1e-10 // reconstructed PLIC endpoint lies on r = 0
 
-// Robust arm/fire reconnection latch (case-1006 lesson; see drillProbe):
+// Robust arm/fire reconnection latch (see drillProbe):
 #define ARM_BAND    0.005  // base pinned on-axis (final singular approach)
 #define D_ARM       0.01   // max-|kappa| probe within this of the base = singular approach
 #define LATCH_STEPS 25     // consecutive off-axis steps before firing
@@ -272,7 +272,7 @@ Geometry-tuned for case 1000: origin(-6,0), L0=10, free surface near z=0.
                            // for restarts that jump straight into the jet phase;
                            // the pre-reconnection dimple ring peaked at ~0.11)
 
-// Regional ceiling (case-1009 lesson; see drillMLFun/adapt):
+// Regional ceiling (see drillMLFun/adapt):
 #define DRILL_BASE_BUFFER 0.05  // full-resolution zone starts this far BELOW
                                 // z_base, keeping the base + flux plane inside
 
@@ -428,7 +428,7 @@ event init(t = 0) {
 #endif
 
   /**
-  Restore the drill latch state across restarts (case-1009 lesson): the
+  Restore the drill latch state across restarts: the
   latches were event-local statics and reset on every restore, so a mid-jet
   restart could never re-latch (r_base already off-axis => arming impossible)
   and the focus cap silently re-bound the whole jet. `drillstate` is written
@@ -491,10 +491,10 @@ the proven reference structure. (A separate MPI restart FPE on the dynamic
 level path is still open — see the file header Status note.)
 */
 /**
-### Regional ceiling function (case-1009 lesson)
+### Regional ceiling function
 
 Below the jet base, satellites and the retracting floor remnant undergo
-REPEATED pinch singularities (the case-1009 crash: probe on-axis at
+REPEATED pinch singularities (a run at MAXlevel=13 stalled: probe on-axis at
 z = -1.67 vs z_base = -1.31, dt 1e-5 -> 7.6e-10 with frozen t). Those must
 not be resolved at full depth — they are byproducts, not the observable.
 The jet at/above the base is smooth and carries q_jet(r_jet), so it keeps
@@ -555,11 +555,11 @@ cadence. Probe state is exported to `logWriting` via the `g_*` globals.
 */
 event drillProbe(i++) {
   /**
-  ### Gas-wisp cleanup (regularisation, case-1006 lesson)
+  ### Gas-wisp cleanup (regularisation)
 
   The cavity reconnection sheds sub-grid gas wisps; at high MAXlevel the CFL
-  condition chases the diverging velocity inside them and dt stalls (case
-  1005: dt 2e-6 -> 7e-10 at fixed t=0.46887, then ke 5.3 -> 1100 in two
+  condition chases the diverging velocity inside them and dt stalls (at
+  level 14: dt 2e-6 -> 7e-10 at fixed t=0.46887, then ke 5.3 -> 1100 in two
   steps). Absorb gas components smaller than drillRemoveGasSize^2 cells into
   the liquid each step. bubbles=true touches ONLY gas; shed liquid droplets
   (tip droplet, satellites) are physics and are never removed. This runs
@@ -774,11 +774,11 @@ event drillProbe(i++) {
       }
 
       /**
-      ### Robust arm/fire reconnection latch (case-1006 lesson)
+      ### Robust arm/fire reconnection latch
 
       The classic latch above (max-|k| on axis AND lowest point off axis)
       relies on a transient window between reconnection and the first
-      entrained satellite; in case 1006 that window had zero width — a
+      entrained satellite; in one run that window had zero width — a
       satellite pinned the lowest point on-axis from the first
       post-reconnection step, jetFormed never fired, and the focus cap held
       the whole jet phase at level 12 (the L14 release never happened).
@@ -787,10 +787,10 @@ event drillProbe(i++) {
       satellite- and droplet-proof) with a two-stage arm/fire design,
       because r_base alone is ambiguous: the pre-reconnection dimple ring
       puts the outer-surface base off-axis (up to r ~ 0.11 around t ~ 0.456
-      in case 1006) long before the singular instant.
+      in that run) long before the singular instant.
 
       ARM in the final singular approach — uncapped demand has reached
-      MAXlevel (1/kmax collapsed; in case 1005 this first happened at
+      MAXlevel (1/kmax collapsed; in a run at level 14 this first happened at
       t = 0.46659, ~2e-3 before reconnection, and never during the dimple
       wander) AND the base is pinned on-axis (r_base < ARM_BAND; the dimple
       has r_base >= 0.018 whenever it is off-axis, so the two states are
@@ -828,7 +828,7 @@ event drillProbe(i++) {
       }
 
       /**
-      Pre-inception cap (case-1006 lesson): the cavity-focus collapse is a
+      Pre-inception cap: the cavity-focus collapse is a
       genuine singularity — 1/kmax -> 0 demands MAXlevel exactly at the
       singular instant, where deeper resolution is self-defeating (dt stalls,
       reconnection blows up; see the file header Status note). Cap the focus
@@ -1142,7 +1142,7 @@ event logWriting(i++) {
     // The threshold is ad hoc: a localised transient spike can exceed it and
     // still self-recover, while a genuine divergence also stalls dt — so a
     // relaxed gate plus an external dt/progress watchdog is a legitimate way
-    // to force a run through the singular instant (case-1006 protocol).
+    // to force a run through the singular instant.
     if (ke > params.keStopMax && i > 1e1) {
       fprintf(ferr, "The kinetic energy blew up (ke = %g > keStopMax = %g). Stopping simulation\n",
               ke, params.keStopMax);

@@ -72,7 +72,7 @@ struct SimulationParams {
                               self-recover, while a genuine divergence also
                               stalls dt. Relax deliberately (with a dt/progress
                               watchdog) to force a run through the singularity;
-                              see the case-1005/1006 notes. */
+                              see the note in the driver's header. */
   double keStopMin;      /**< Stop when ke falls below this (dissipated /
                               nothing left to compute) */
 
@@ -103,12 +103,12 @@ struct SimulationParams {
                                   chasing it beyond the level that safely steps
                                   over the topology change stalls dt (CFL chases
                                   diverging u in ever-smaller cells) and blows up
-                                  ke at reconnection (case 1005, MAXlevel=14,
+                                  ke at reconnection (Oh=0.029, MAXlevel=14,
                                   t=0.46887). Cap the focus regime here (12 is
                                   validated) and let the full MAXlevel loose only
                                   after the inception latch, where the slender
                                   jet is fast but smooth. <=0 disables (cap =
-                                  MAXlevel, the pre-case-1006 behaviour). */
+                                  MAXlevel). */
   int drillMaxlevelBelow;    /**< Ceiling for the region BELOW the jet base,
                                   applied from the moment the inception latch
                                   ARMS rather than only after it fires. <=0
