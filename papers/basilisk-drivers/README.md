@@ -124,6 +124,20 @@ They start from a saved state of a run above, after closure of the neck, with `d
 
 Use `params-4.h` as `params.h`. These states are not in this repository.
 
+## Frames near closure, repeated from a saved state
+
+Figs. 2, 3 and C1 show one frame at 1e-4 before or after closure, between two saved states of the run. A short stretch was run
+again with the driver, header and release of that run, and with `tsnap`, `tmax` and `drillTsnapMinFactor` changed; `repeated/` holds the
+parameter files. Put the saved state into the run folder as `restart` and write `drillstate` as in the table.
+
+| Parameters | State at t | `drillstate` | Frame used |
+| --- | --- | --- | --- |
+| `repeated/oh0.025-b` | 0.487031 | `1 0 0 1` | `snapshot-0.487061` |
+| `repeated/oh0.030-b` | 0.493945 | `0 0 0` | `snapshot-0.493984` |
+| `repeated/oh0.035-a` | 0.496016 | `0 1 0 1` | `snapshot-0.496064` |
+
+These states are not in this repository.
+
 ## How the versions were found
 
 The executables of all these runs are kept, outside this repository: six different ones for 19 runs. Each was built again from the driver, a
