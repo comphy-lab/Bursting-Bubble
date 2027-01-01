@@ -14,7 +14,7 @@ Subsequent runs (reuses existing `basilisk/` if same ref):
 curl -sL https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh | bash -s -- --ref=v2026-01-13
 ```
 
-> **Note**: Replace `v2026-01-13` with the [latest release tag](https://github.com/comphy-lab/basilisk-C/releases).
+> **Note**: Replace `v2026-01-13` with the [latest release tag](https://github.com/comphy-lab/basilisk-C/releases). The production runs in [`papers/basilisk-drivers`](papers/basilisk-drivers/README.md) used v2026-07-20.
 
 ## Overview
 

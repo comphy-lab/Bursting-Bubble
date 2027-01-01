@@ -122,7 +122,7 @@ They start from a saved state of a run above, after closure of the neck, with `d
 | `continued-2/oh0.045-L12` | `oh0.045-a` | 0.515000 | none, `-DROLL=250` |
 | `continued-2/oh0.050-L12` | `oh0.050-a` | 0.520625 | none, `-DROLL=250` |
 
-Use `params-4.h` as `params.h`. These states are not in this repository.
+Use `params-4.h` as `params.h`. These states are not in this repository: the run in the column "From" writes them.
 
 ## Frames near closure, repeated from a saved state
 
@@ -136,7 +136,7 @@ parameter files. Put the saved state into the run folder as `restart` and write 
 | `repeated/oh0.030-b` | 0.493945 | `0 0 0` | `snapshot-0.493984` |
 | `repeated/oh0.035-a` | 0.496016 | `0 1 0 1` | `snapshot-0.496064` |
 
-These states are not in this repository.
+These states are not in this repository: the run of the same name writes them. With another number of threads the time of closure can differ a little; take the state as far before it.
 
 ## How the versions were found
 
