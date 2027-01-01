@@ -55,6 +55,9 @@ SWEEP_Oh=0.0100,0.0117,0.0136,0.0158,0.0185,0.0215,0.0251,0.0293,0.0341,0.0398,0
 # SWEEP_dtmax=1e-2,5e-3
 #
 # CFL sensitivity (2 cases): vary the CFL number.
+# At present this sweep does not change the computed flow: at iteration 0
+# navier-stokes/centered.h overwrites the value with 0.8, and vof.h then caps
+# it at 0.5.
 # SWEEP_CFL=0.1,0.2
 #
 # IMPORTANT: CASE_END must equal CASE_START + (Cartesian product size) - 1,
