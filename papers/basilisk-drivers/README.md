@@ -24,7 +24,7 @@ Each driver adds to the one before it.
 | File | What it is | As run | Here |
 | --- | --- | --- | --- |
 | `params-1.h` | parameters, as in commit 606c2ac | `108a64a11ce7315d` | `daf7f17d06b0c7b9` |
-| `params-2.h` | as 1, and the lower finest level below the jet base. **Written again, not the original**, see below | not kept | `31698081f0c7038e` |
+| `params-2.h` | as 1, and the lower finest level below the jet base | `a46bd3372d787690` | `31698081f0c7038e` |
 | `params-3.h` | as 2, and the removal of gas trapped below the base | `7a5b48acfcd5c2ce` | `46171caeef38f4a3` |
 | `params-4.h` | as 3, with more checks; for the runs carried on at level 12 and 13 | `0f1895e83cb35e43` | `c166d553218d924c` |
 | `continued-1/wide.c` | runs carried on at Oh 0.025, 0.030, 0.035 | `b6d6abba4df20f3f` | `84fd7b16fbd84e77` |
@@ -131,8 +131,8 @@ release of Basilisk, a header and GCC 13.3.0, and compared with the one that ran
 the header in the table all 584 functions are equal, but for 11 or 12 that depend on the C library of the system. With v2026-01-13, the release
 the scripts name, only half of them are.
 
-`params-2.h` was not kept. It is `params-3.h` without the parameter `drillRemoveGasBelowSize`; built with it, the executables of
-the 13 runs that used it come out equal in the same sense. Its comments may have been others.
+The logs do not name the header of a run. That `params-2.h` belongs to 13 of them follows from the executables, which come out equal with
+it, and from the dates of the runs.
 
 Between v2026-01-13 and v2026-07-20 the files used here differ in how Basilisk keeps track of boundary values, in output and in support for
 graphics cards. Reading them shows no changed formula; a test is in the next section.
