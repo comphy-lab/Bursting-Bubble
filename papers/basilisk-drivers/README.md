@@ -31,7 +31,7 @@ Each driver adds to the one before it.
 | `continued-1/jetbase.h` | its header, writes the jet base at every step | `e8d81a55067c0b3b` | `498bc3ec0e1ced83` |
 | `continued-2/wide.c` | the same at Oh 0.027, 0.040, 0.045, 0.050, with more output | `c1a6899fa138de21` | `38ffa6ff29de59eb` |
 | `continued-2/jetbase.h` | its header | `74c5ddde0045be60` | `0b71e267a8cfbcd0` |
-| `job.sbatch` | job script, last version, without the names of cluster, queue and account | `b8a6cfc6a3192685` | `e5a79e6e9227c6d9` |
+| `job.sbatch` | job script, last version, without the names of cluster, queue and account | `b8a6cfc6a3192685` | `92ae5826bd63987e` |
 
 `../../src-local/adapt_wavelet_limited.h` is the file of the runs, unchanged (sha256 16564742e0608376).
 
@@ -65,7 +65,8 @@ Basilisk v2026-07-20 and the header in the table are proved for each of these ru
 | `oh0.050-a` | 0.05 | 10 | 15 | 15 | 15 | 14 | `driver-4.c` | `params-2.h` | 96 |
 
 All runs have a gas-to-liquid viscosity ratio of 0.02 and a density ratio of 0.001. The files in `params/` are those
-of the runs; only `CaseNo` is new. The logs of `oh0.030-a`, `oh0.035-a`
+of the runs; only `CaseNo` is not: it was set to 1000 everywhere. It only numbers a run: the driver writes it into the head of a log and nothing else
+depends on it. `job.sbatch` names the run folder after the number you give it. The logs of `oh0.030-a`, `oh0.035-a`
 and `oh0.050-a` show one restart from a saved state each.
 
 The driver aims at the number of cells in the table until it counts the jet as formed. It can do so shortly before closure, while the
