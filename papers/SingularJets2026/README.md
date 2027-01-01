@@ -1,5 +1,9 @@
 # Singular Jets figure files
 
+This folder holds the figure files and scripts of the preprint "Self-similar Worthington jets",
+[arXiv:2607.08972](https://arxiv.org/abs/2607.08972). The figures of the later full paper are in
+[singular-bursting-bubbles-paper-figures](https://github.com/comphy-lab/singular-bursting-bubbles-paper-figures).
+
 Run `make figures-main` for the main-paper figures or `make figures-supp` for
 the three supplemental figures. The targets place PDFs in `output/`.
 
@@ -21,3 +25,6 @@ unavailable.
 
 The CSV and text inputs under `data/` are the tabular inputs used by the
 included figure scripts and comparison notebook.
+
+The solver versions and parameters of the Basilisk runs of the full paper are in
+[`papers/basilisk-drivers`](../basilisk-drivers/README.md).

@@ -1,7 +1,7 @@
 # Basilisk drivers of the production runs
 
 The runs at Bo = 0 and Oh = 0.02 to 0.05 used five versions of
-`simulationCases/burstingBubble-drillResolution.c` that are not on `main`, and one that is.
+`simulationCases/burstingBubble-drillResolution.c` that were never on `main` under that name, and one that was.
 This folder holds the five, the programs of the runs that were carried on at level 12 and 13, the versions of the
 header `params.h`, the parameter file of each run and the job script.
 
