@@ -123,9 +123,11 @@ They start from a saved state of a run above, after closure of the neck, with `d
 `TAU1` and `TAU2` are the times 0.5 and 1 after closure of the neck of that run, for the late frames of Fig. 2: put in your own time of closure. In `continued-1` the state is the one
 0.008 after closure.
 
-Take the saved state of your run of the column "From" nearest to this r_j. In its `log`, t is column 3 and the radius of the jet base column 8; this prints the last time before r_j = 0.083:
+Take the saved state of your run of the column "From" nearest to this r_j. In its `log`, t is column 3 and the radius of the jet base column 8. In the folder of that run, this
+gives the time at which r_j passed 0.083, and then the stored file nearest to that time:
 
-    awk '$3+0 > 0 && $8+0 > 0 && $8+0 < 0.083 {t = $3} END {print t}' log
+    T=$(awk '$3+0 > 0 && $8+0 > 0 && $8+0 < 0.083 {t = $3} END {print t}' log)
+    ls intermediate/snapshot-* | awk -F- -v t=$T '{d = $NF - t; if (d < 0) d = -d; if (NR == 1 || d < m) {m = d; f = $0}} END {print f}'
 
 Then, for `oh0.025-L12`, from the top of this repository, with STATE the file `intermediate/snapshot-TIME` of that run:
 
@@ -153,8 +155,8 @@ parameter files.
 | `repeated/oh0.030-b` | `driver-1.c`, `params-1.h` | 5e-5 after | 0.493945 | `0 0 0` | `snapshot-0.493984` |
 | `repeated/oh0.035-a` | `driver-4.c`, `params-2.h` | 1.5e-4 before | 0.496016 | `0 1 0 1` | `snapshot-0.496064` |
 
-Closure was at t = 0.4871633, 0.4938975 and 0.4961610. With another number of threads it differs a little: take the state at the same time from your closure, and shift `tmax` by
-the difference. Build as in "Repeat a run", in a new folder; then, for `repeated/oh0.025-b`, with STATE that saved state:
+Closure was at t = 0.4871633, 0.4938975 and 0.4961610. With another number of threads it differs a little: take the stored state nearest to the same time from your closure (the
+second command above, with that time as `T`), and shift `tmax` by the difference. Build as in "Repeat a run", in a new folder; then, for `repeated/oh0.025-b`, with STATE that saved state:
 
     cp ../papers/basilisk-drivers/repeated/oh0.025-b.params case.params
     cp STATE restart
