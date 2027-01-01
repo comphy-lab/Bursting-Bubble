@@ -2,6 +2,8 @@
 
 Computational fluid dynamics simulations for bursting bubble studies using the Basilisk C framework.
 
+**If you come from the paper on singular Worthington jets:** the Basilisk runs behind it, with the code, the parameters and the recipe of each, are in [`papers/basilisk-drivers`](papers/basilisk-drivers/README.md).
+
 ## Basilisk (Required)
 
 First-time install (or reinstall):
@@ -14,7 +16,7 @@ Subsequent runs (reuses existing `basilisk/` if same ref):
 curl -sL https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh | bash -s -- --ref=v2026-01-13
 ```
 
-> **Note**: Replace `v2026-01-13` with the [latest release tag](https://github.com/comphy-lab/basilisk-C/releases).
+> **Note**: Replace `v2026-01-13` with the [latest release tag](https://github.com/comphy-lab/basilisk-C/releases). The production runs in [`papers/basilisk-drivers`](papers/basilisk-drivers/README.md) used v2026-07-20.
 
 ## Overview
 
@@ -88,6 +90,13 @@ vim sweep.params        # Set CASE_START, CASE_END, sweep variables
 ```
 
 Public reports live in `docs/`. The generated project website is built into `.github/docs/` and published by GitHub Pages.
+
+## Related
+
+- [`papers/basilisk-drivers`](papers/basilisk-drivers/README.md): solver versions, parameters and recipe of the production runs.
+- [`papers/SingularJets2026`](papers/SingularJets2026/README.md): figure files of the preprint [arXiv:2607.08972](https://arxiv.org/abs/2607.08972).
+- [bursting-bubble-hybrid](https://github.com/comphy-lab/bursting-bubble-hybrid): Basilisk up to a small neck, then finite elements through closure and into the jet.
+- [singular-bursting-bubbles-paper-figures](https://github.com/comphy-lab/singular-bursting-bubbles-paper-figures): data and scripts of the figures of the full paper, with the recipe and the record of every run.
 
 ## Key Parameters
 
