@@ -126,7 +126,7 @@ Use `params-4.h` as `params.h`. These states are not in this repository.
 
 ## Frames near closure, repeated from a saved state
 
-Figs. 2, 3 and C1 show one frame at 1e-4 before or after closure, between two saved states of the run. A short stretch was run
+Figs. 2 and 3 show one frame at 1e-4 before or after closure, between two saved states of the run. A short stretch was run
 again with the driver, header and release of that run, and with `tsnap`, `tmax` and `drillTsnapMinFactor` changed; `repeated/` holds the
 parameter files. Put the saved state into the run folder as `restart` and write `drillstate` as in the table.
 
